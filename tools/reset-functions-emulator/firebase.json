@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "public": "../../dist",
+    "rewrites": [
+      { "source": "/api/accountSnapshot", "function": "accountSnapshot" },
+      { "source": "/api/accountFills", "function": "accountFills" },
+      { "source": "/api/resetTradingData", "function": "resetTradingData" },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  },
+  "firestore": { "rules": ".out/current.rules" },
+  "functions": [{ "source": ".out/functions", "codebase": "default", "runtime": "nodejs22", "ignore": ["node_modules", ".git", "*.log", ".secret.local", ".env.local"] }],
+  "emulators": {
+    "functions": { "port": 5101 }, "hosting": { "port": 5100 }, "firestore": { "port": 8186 }, "auth": { "port": 9199 },
+    "ui": { "enabled": false }, "logging": { "port": 4599 }, "hub": { "port": 4499 }, "singleProjectMode": true
+  }
+}

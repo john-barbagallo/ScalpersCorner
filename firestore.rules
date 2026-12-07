@@ -1,0 +1,550 @@
+rules_version = '2';
+
+// Trading Cockpit — Firestore security rules. Every user's data lives under users/{their uid} and is reachable by THAT
+// user only, and only once admitted (admitted(), below): the owner, plus accounts whose V2.2 membership record
+// (members/{uid}, written only by the members Function; docs/cockpit2/V2_2_MEMBERS.md) is 'active' with a verified
+// address. A stray sign-in (or an account created out-of-band) reads and writes NOTHING. No user can ever reach another
+// user's path. The journal holds P&L + psychology notes and the shadow ledger is the paper
+// exam; neither is ever open.
+//
+// Apply: `firebase deploy --only firestore:rules`  (or Console -> Firestore -> Rules -> paste -> Publish).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The deployment owner's Firebase Auth uid. SELF-HOSTERS: replace REPLACE_WITH_OWNER_UID with your own uid here AND in
+    // functions/members-policy.js (docs/INSTALL.md). The placeholder matches no account: until it is replaced there is no
+    // owner and nobody can be invited (fail-closed). Admitted at every stage, verified email or not.
+    function owner() { return 'REPLACE_WITH_OWNER_UID'; }
+
+    // ADMISSION (docs/cockpit2/V2_2_MEMBERS.md). openSignup() is an OWNER decision, changed only by editing this line and
+    // redeploying the rules (it stays false):
+    //   closed (stage 0/1, shipped): the owner, plus every ACTIVE member. Membership is DATA, not rules text: the members
+    //     Function (Admin SDK) writes members/{uid} when the owner invites an address, marks it 'active' when the invitee
+    //     redeems the invite through the reset link sent to that address, and 'suspended' / 'revoked' when the owner says so.
+    //     A suspended or revoked member is refused on their very next request, still-valid ID token or not.
+    //   stage 2: openSignup() true: any account with a verified email address (not planned)
+    function openSignup() { return false; }
+    // a password account whose address Firebase has verified (the ID token's own claims; a client cannot set them)
+    function verifiedEmail() {
+      return request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('firebase', {}).get('sign_in_provider', '') == 'password';
+    }
+    // the caller's own membership record says 'active' (written only by the members Function)
+    function activeMember() {
+      return exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.status == 'active';
+    }
+    function admitted() {
+      return request.auth.uid == owner()
+        || (verifiedEmail() && (openSignup() || activeMember()));
+    }
+    // the signed-in user, on their OWN path, admitted at the current stage
+    function isMember(userId) {
+      return request.auth != null && request.auth.uid == userId && admitted();
+    }
+
+    // Shape gate for a persisted raw fill (see the fills collection below). Defense-in-depth for any
+    // client-side create; the server writes via Admin (which bypasses this — see the note on that block).
+    function validFill() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['id', 'contractId', 'action', 'qty', 'price', 'timestamp'])
+        && d.id is number
+        && d.contractId is number
+        && d.action is string
+        && d.qty is number
+        && d.price is number
+        && d.timestamp is string;
+    }
+
+    // SERVER RESET generation (docs/cockpit2/SERVER_RESET_ARCHITECTURE.md). users/{uid}/meta/reset is written ONLY by
+    // the resetTradingData Function (Admin SDK). A client CREATE/UPDATE of trading data must carry the CURRENT
+    // generation, so a tab or build that predates a reset can never write old records back:
+    //   * no reset ever (meta/reset absent): `gen` absent or 0 — today's clients keep working unchanged
+    //   * after a reset: meta/reset.state == 'done' AND gen == meta/reset.generation AND genAt == request.time (an old
+    //     build sends no gen/genAt -> denied, also on UPDATE of a post-reset record; while a reset is running, sealing
+    //     or failed every client write is denied). The Shadow Ledger rules are unchanged (it is not reset — ruling A/J).
+    function resetMeta(userId) { return /databases/$(database)/documents/users/$(userId)/meta/reset; }
+    // ruling G: after a reset every create/update must ALSO carry genAt == request.time (a serverTimestamp written by
+    // THIS write) — a merged document can never inherit it, so an older build's update of a post-reset record is denied
+    function currentGen(userId) {
+      let p = resetMeta(userId);
+      return exists(p)
+        ? get(p).data.state == 'done'
+          && request.resource.data.get('gen', -1) == get(p).data.generation
+          && request.resource.data.get('genAt', null) == request.time
+        : request.resource.data.get('gen', 0) == 0;
+    }
+
+    // §25 IMPORT-OFF + MANUAL-ONLY RESET (server-enforced; the client switch is display only):
+    //   * a broker round-trip draft ('tradovate-roundtrip') can never be CREATED — broker import is off, so a stale tab
+    //     holding drafts fetched before cannot write them;
+    //   * once any reset exists, a CSV-synced entry (deterministic id 'csv-…', the S4 Journal sync) can never be
+    //     CREATED — an old Performance CSV, a restored device backup or a stale tab cannot recreate erased trades. After a
+    //     reset, trades are entered by hand (logTrade). Reset-aware CSV sync needs its own ruling (server tombstones).
+    // (sec LOW-3) by shape, not one value: a broker source, or broker-import fields without the CSV source
+    function importFields(d) { return d.keys().hasAny(['importedTripKey', 'importedFillIds', 'importedFillId', 'csvSource']); }
+    // UNIVERSAL FUTURES Slice 2 (PREPARED, NOT DEPLOYED): the CSV-sourced Journal kinds. 'tradovate-csv' as always;
+    // 'ninjatrader-csv' = NinjaTrader Executions (namespaced 'ninjatrader:<ID>' fill ids, src/import/identity.js), and it
+    // must say so in its provenance (csvSource.platform). Every rule below that named 'tradovate-csv' names this list.
+    function csvSources() { return ['tradovate-csv', 'ninjatrader-csv']; }
+    // (NinjaTrader completion, PREPARED; security review M1/M2/L3) a CSV record must have its OWN platform's shape — checked
+    // positively, never by searching for the other platform's: trip key 'label|symbol|<first fill>|<last fill>' (four
+    // parts, its two ids EQUAL to the first and last of importedFillIds), every checked id in the platform's charset
+    // (Tradovate: digits; NinjaTrader: 'ninjatrader:' + the client's NATIVE_ID_RE), at most 1000 fills, no single-fill
+    // import field. Rules cannot iterate a list: the ids between the first and the last are the client's to check.
+    // (Gate 1 compatibility fix 2026-11-20) the key's parts are read FROM THE END: the account label is the trader's own
+    // text and may itself hold '|' (production accepts such Tradovate records today), so a label with '|' is allowed; the
+    // symbol and the two fill ids are still the last three parts and the ids must still EQUAL the first and last fill.
+    function csvIdsOk(d, idRe) {
+      let k = d.get('importedTripKey', null);
+      let f = d.get('importedFillIds', null);
+      let p = k is string ? k.split('[|]') : [];
+      return k is string && f is list && f.size() > 0 && f.size() <= 1000
+        && f[0] is string && f[f.size() - 1] is string
+        && f[0].matches(idRe) && f[f.size() - 1].matches(idRe)
+        && p.size() >= 4 && p[p.size() - 3].size() > 0
+        && k.size() > p[p.size() - 3].size() + p[p.size() - 2].size() + p[p.size() - 1].size() + 3
+        && p[p.size() - 2] == f[0] && p[p.size() - 1] == f[f.size() - 1]
+        && !d.keys().hasAny(['importedFillId']);
+    }
+    function csvPlatformOk(d) {
+      let s = d.get('source', '');
+      let platformKey = d.get('csvSource', null) is map && d.csvSource.keys().hasAny(['platform']);
+      return s == 'ninjatrader-csv'
+        ? (platformKey && d.csvSource.get('platform', '') == 'ninjatrader' && csvIdsOk(d, 'ninjatrader:[A-Za-z0-9][A-Za-z0-9_.-]{0,63}'))
+        : s == 'tradovate-csv'
+          ? (!platformKey && csvIdsOk(d, '[0-9]{1,30}'))
+          : !platformKey;
+    }
+    function brokerDraft() {
+      let d = request.resource.data;
+      return d.get('source', '') in ['tradovate-roundtrip', 'tradovate-fill']
+        || (d.keys().hasAny(['importedTripKey', 'importedFillIds', 'importedFillId']) && !(d.get('source', '') in csvSources()));
+    }
+    // after a reset: any CSV- or import-shaped entry (id in any case, the CSV source, or import fields)
+    function csvAfterReset(userId, docId) {
+      return exists(resetMeta(userId))
+        && (docId.lower().matches('csv-.*') || request.resource.data.get('source', '') in csvSources() || importFields(request.resource.data));
+    }
+
+    // IMMUTABLE PROVENANCE (review ruling 2026-10-26, Journal & Performance release): what an entry IS and where it came
+    // from is fixed when it is created. No update may add, change or remove any of these fields — an imported, CSV or
+    // manual entry can never be re-labelled as another kind, re-attributed to another broker account, or given import
+    // identities it was not created with. Every client update path only touches the outcome, its timestamps, the reset
+    // generation and (a manual trade's own edit) its trade figures; a missing field stays missing.
+    function provenanceUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['source', 'importedTripKey', 'importedFillIds', 'importedFillId', 'csvSource', 'accountId', 'attribution', 'accountLabel', 'manualVersion', 'createdAt', 'evalId']);
+    }
+
+    // V1.1 CSV TRADE CONFIRMATION (src/journal/csvConfirm.js). A CSV round trip's own figures — what the Performance CSV
+    // states — are fixed once stored: no update may change them (the owner confirms IN PLACE and never retypes them).
+    function csvFiguresUnchanged() {
+      return !(resource.data.get('source', '') in csvSources())
+        || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['roundTrip', 'instrument', 'direction', 'ts', 'strategy', 'sizeSuggestion', 'schemaVersion', 'syncedAt']);
+    }
+    function numOrNull(m, k) { return m.get(k, null) == null || m.get(k, null) is number; }
+    // the confirmation: only on a CSV round trip, for the CSV reading it was computed from (fingerprint), revision + 1,
+    // stamped with THIS write's server time; never removed once present. Either a confirmation (rules answer yes/no,
+    // outcome recorded) or "the same trade as a manual trade" (duplicateOf, no outcome).
+    function validCsvConfirm(c, userId, docId) {
+      let old = resource.data;
+      let d = request.resource.data;
+      return c is map
+        && c.keys().hasOnly(['version', 'fingerprint', 'revision', 'confirmedAt', 'stopPrice', 'fees', 'pointValue', 'points', 'riskPts', 'riskUsd', 'grossPnl', 'netPnl', 'resultR', 'rBasis', 'ruleAdherence', 'duplicateOf', 'distinctFrom'])
+        && c.keys().hasAll(['version', 'fingerprint', 'revision', 'confirmedAt', 'ruleAdherence', 'duplicateOf', 'distinctFrom'])
+        && c.version == 1
+        && old.get('source', '') in csvSources()
+        && c.fingerprint is string && c.fingerprint == old.csvSource.fingerprint
+        && c.revision == old.get('csvConfirm', {'revision': 0}).get('revision', 0) + 1
+        && c.confirmedAt == request.time
+        && numOrNull(c, 'stopPrice') && numOrNull(c, 'fees') && numOrNull(c, 'pointValue') && numOrNull(c, 'points')
+        && numOrNull(c, 'riskPts') && numOrNull(c, 'riskUsd') && numOrNull(c, 'grossPnl') && numOrNull(c, 'netPnl') && numOrNull(c, 'resultR')
+        && (c.get('rBasis', null) == null || c.get('rBasis', null) in ['stop', 'entered'])
+        && c.distinctFrom is list && c.distinctFrom.size() <= 20
+        && (c.duplicateOf == null
+          // a confirmation: its gross IS the CSV's, and the outcome carries the same rules answer
+          ? (c.ruleAdherence is bool && d.outcomeRecorded == true && c.grossPnl == old.roundTrip.grossPnl && d.outcome.ruleAdherence == c.ruleAdherence)
+          // "the same trade as a manual trade": that record is another of the owner's journal entries, a manual trade
+          : (c.duplicateOf is string && c.duplicateOf.size() > 0 && c.duplicateOf.size() <= 128 && c.duplicateOf != docId
+            && c.ruleAdherence == null && d.outcomeRecorded == false
+            && get(/databases/$(database)/documents/users/$(userId)/journal/$(c.duplicateOf)).data.get('source', '') == 'manual-entry'));
+    }
+    // a confirmed CSV round trip's outcome changes only together with a new confirmation (an older build's outcome form
+    // cannot quietly rewrite it); a confirmation is never removed
+    function csvConfirmOk(userId, docId) {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let had = resource.data.keys().hasAny(['csvConfirm']);
+      return changed.hasAny(['csvConfirm'])
+        ? validCsvConfirm(request.resource.data.csvConfirm, userId, docId)
+        : (!had || !changed.hasAny(['outcome', 'outcomeRecorded', 'setupTag']));
+    }
+
+    // V2.2 EVALUATION WORKSPACES (src/workspace/evaluations.js; docs/cockpit2/V2_2_WORKSPACES.md). Once the user's evaluation
+    // list users/{uid}/workspace/evaluations exists, every journal / session CREATE carries evalId == its activeId, and only
+    // records of the CURRENT evaluation may be updated or deleted: an archived evaluation can never become current again
+    // (wsStep), so its records are read-only for ever. A record from before the list (no evalId) is writable only once the
+    // owner has assigned it to the current evaluation (users/{uid}/evalAssignments/{collection~docId}). Before the list
+    // exists (legacy mode), records carry no evalId and the V2.1 rules apply unchanged.
+    function wsPath(userId) { return /databases/$(database)/documents/users/$(userId)/workspace/evaluations; }
+    function wsOn(userId) { return exists(wsPath(userId)); }
+    function activeEval(userId) { return get(wsPath(userId)).data.activeId; }
+    function evalOnCreate(userId) {
+      return wsOn(userId)
+        ? request.resource.data.get('evalId', '') == activeEval(userId)
+        : !request.resource.data.keys().hasAny(['evalId']);
+    }
+    function assignPath(userId, col, docId) { return /databases/$(database)/documents/users/$(userId)/evalAssignments/$(col + '~' + docId); }
+    function evalWritable(userId, col, docId) {
+      return !wsOn(userId)
+        || resource.data.get('evalId', '') == activeEval(userId)
+        || (!resource.data.keys().hasAny(['evalId']) && exists(assignPath(userId, col, docId))
+          && get(assignPath(userId, col, docId)).data.evalId == activeEval(userId));
+    }
+
+    // users/{uid}/journal/{docId} — the member's own. Delete stays allowed (the per-entry delete; deleting can never restore
+    // anything); create/update must be of the current reset generation.
+    match /users/{userId}/journal/{docId} {
+      allow read: if isMember(userId);
+      allow delete: if isMember(userId) && evalWritable(userId, 'journal', docId);
+      allow create: if isMember(userId) && currentGen(userId) && !brokerDraft() && !csvAfterReset(userId, docId)
+        && !request.resource.data.keys().hasAny(['csvConfirm']) && evalOnCreate(userId)
+        && csvPlatformOk(request.resource.data);
+      // an update may never turn an entry into a broker draft, nor add import fields after a reset (an entry keeps what
+      // it was created with)
+      allow update: if isMember(userId) && currentGen(userId) && evalWritable(userId, 'journal', docId)
+        && (!brokerDraft() || resource.data.get('source', '') in ['tradovate-roundtrip', 'tradovate-fill'])
+        && (!exists(resetMeta(userId)) || !importFields(request.resource.data) || importFields(resource.data))
+        && provenanceUnchanged()
+        && csvFiguresUnchanged()
+        && csvConfirmOk(userId, docId);
+    }
+
+    // users/{uid}/shadow/{eventId} — R5 Shadow Ledger. APPEND-ONLY: the member may read + CREATE events
+    // (calls/exits); UPDATE and DELETE are denied at the database — the ledger is immutable by law
+    // (docs/SHADOW_LEDGER_LAW.md rule 2). Corrections are new linked events, never edits.
+    match /users/{userId}/shadow/{eventId} {
+      allow read, create: if isMember(userId);
+      allow update, delete: if false;
+    }
+
+    // users/{uid}/fills/{fillId} — persisted RAW Tradovate fills, keyed by the Tradovate fill id. A fill is an
+    // immutable fact (never changes once it happened), so this collection is APPEND-ONLY BY NATURE — the same
+    // posture as the shadow ledger, not an exception to it. The account function persists fills on each read so
+    // an unconfirmed round-trip cannot vanish when Tradovate's /fill/list window rolls off.
+    //
+    // IMPORTANT: that function writes via the Firebase Admin SDK, which BYPASSES these rules entirely. The
+    // append-only guarantee for the server path therefore rests on the SERVER's create-only, validated logic
+    // (functions/tradovate.js — it only creates ids not already present, and never updates/deletes), NOT on
+    // these rules. The rules below are the client-facing contract + defense in depth: the member may READ (the
+    // data export + the derivation union need this) and CREATE a well-formed fill; UPDATE and DELETE are denied.
+    // §25: clients never create fills (no app code does; broker import is off). Raw fills are written only by the
+    // server's Admin SDK, which is itself import-off (functions/import-policy.js).
+    match /users/{userId}/fills/{fillId} {
+      allow read: if isMember(userId);
+      allow create, update, delete: if false;
+    }
+
+    // users/{uid}/meta/reset — the reset generation + content-free audit record. The member may READ it (every new build
+    // reads it to learn the generation); only the Function writes it. meta/brokerState (the content-free position state
+    // written by accountSnapshot) and the tombstones (users/{uid}/resetTombstones) are server-only: no client read/write.
+    match /users/{userId}/meta/{docId} {
+      allow read: if isMember(userId) && docId == 'reset';
+      allow write: if false;
+    }
+
+    // users/{uid}/sessions/{tradeDate} — SESSION DECLARATIONS (Session Management & Risk Intelligence V1, owner decision
+    // 2026-10-27): one document per ES trade date holding the owner's session plan and the owner-CONFIRMED end-of-session
+    // declaration, with the CSV evidence and the Journal comparison kept beside it. The member's own. Shape-checked; the
+    // document's identity (trade date, source, version, createdAt) is fixed at create; every create/update carries the
+    // current reset generation like the journal. No client delete: a session is corrected by reopening it.
+    // (The HOLD reset release must add this store to its targets, backup and receipt before it ships.)
+    function isMoneyOrNull(m, k) { return m.get(k, null) == null || (m.get(k, null) is int && m.get(k, 0) >= -10000000000 && m.get(k, 0) <= 10000000000); }
+    function validPlan(p) {
+      return p is map && p.keys().hasOnly(['note', 'instrument', 'balanceCents', 'savedAt'])
+        && p.get('note', '') is string && p.get('note', '').size() <= 500
+        && (p.get('instrument', null) == null || p.get('instrument', null) in ['ES', 'MES', 'NQ', 'MNQ', 'YM', 'MYM', 'RTY', 'M2K', 'GC', 'MGC', 'SI', 'SIL', 'CL', 'MCL', 'NG', 'MNG'])
+        && (p.get('balanceCents', null) == null || (p.get('balanceCents', 0) is int && p.get('balanceCents', 0) > 0 && p.get('balanceCents', 0) <= 10000000000))
+        && (p.get('savedAt', null) == null || p.get('savedAt', null) is timestamp);
+    }
+    function validDeclaration(x) {
+      return x is map && x.keys().hasOnly(['status', 'trades', 'losses', 'grossCents', 'feesCents', 'netCents', 'netDerived', 'basis', 'fromCsv', 'revision', 'confirmedAt'])
+        && x.status in ['complete', 'reopened']
+        && x.trades is int && x.trades >= 0 && x.trades <= 200
+        && x.losses is int && x.losses >= 0 && x.losses <= x.trades
+        && isMoneyOrNull(x, 'grossCents') && isMoneyOrNull(x, 'netCents')
+        && (x.get('feesCents', null) == null || (x.get('feesCents', 0) is int && x.get('feesCents', 0) >= 0 && x.get('feesCents', 0) <= 10000000000))
+        && x.get('netDerived', false) is bool
+        && x.basis in ['manual', 'csv-prefill']
+        && x.get('fromCsv', []) is list && x.get('fromCsv', []).size() <= 2 && x.get('fromCsv', []).toSet().difference(['trades', 'gross'].toSet()).size() == 0
+        && x.revision is int && x.revision >= 1
+        && (x.get('confirmedAt', null) == null || x.get('confirmedAt', null) is timestamp);
+    }
+    // (the rules engine evaluates at most 1000 expressions per request: these checks are kept flat and cheap)
+    function intOrNull(m, k) { return m.get(k, 0) == null || m.get(k, 0) is int; }
+    function boolOrNull(m, k) { return m.get(k, false) == null || m.get(k, false) is bool; }
+    // what the CSV showed (csvEvidenceOf) and the Journal at confirmation (sessionDoc.confirmPatch): every field typed
+    function validCsvEvidence(e) {
+      return e is map && e.keys().hasOnly(['trades', 'losersMin', 'winnersGross', 'breakEvenGross', 'grossCents', 'provisional', 'accounts', 'unproven', 'feesEntered'])
+        && intOrNull(e, 'trades') && intOrNull(e, 'losersMin') && intOrNull(e, 'winnersGross') && intOrNull(e, 'breakEvenGross')
+        && intOrNull(e, 'grossCents') && intOrNull(e, 'provisional') && intOrNull(e, 'accounts') && intOrNull(e, 'unproven') && boolOrNull(e, 'feesEntered');
+    }
+    function validJournalSnap(j) {
+      return j is map && j.keys().hasOnly(['records', 'withOutcome', 'pending', 'losses', 'netCents', 'netComplete', 'user', 'broker', 'unverified'])
+        && intOrNull(j, 'records') && intOrNull(j, 'withOutcome') && intOrNull(j, 'pending') && intOrNull(j, 'losses')
+        && intOrNull(j, 'netCents') && boolOrNull(j, 'netComplete') && intOrNull(j, 'user') && intOrNull(j, 'broker') && intOrNull(j, 'unverified');
+    }
+    // discrepancies retained at confirmation: comma-separated 'key:kind' codes from a closed set (sessionDoc.js), one regex
+    function validDiscrepancies(x) {
+      return x is string && x.size() <= 600
+        && x.matches('^(((live-counts|journal-(trades|pending|losses|net|unverified)|csv(-unproven|-trades|-losses|-gross)?):(conflict|missing|unverified))(,((live-counts|journal-(trades|pending|losses|net|unverified)|csv(-unproven|-trades|-losses|-gross)?):(conflict|missing|unverified)))*)?$');
+    }
+    // a declaration CONFIRMED by this write carries the server time; a plan saved by this write too
+    function sessionTimesNow(d, changed) {
+      return (!changed.hasAny(['declaration']) || d.get('declaration', null) == null || d.declaration.status != 'complete' || d.declaration.get('confirmedAt', null) == request.time)
+        && (!changed.hasAny(['plan']) || d.get('plan', null) == null || d.plan.get('savedAt', null) == request.time);
+    }
+    // a saved plan is replaced, never cleared
+    function planKept(d) {
+      return resource.data.get('plan', null) == null || d.get('plan', null) != null;
+    }
+    // update: fixed identity, server times, a declaration never removed and its revision only moving forward
+    function sessionUpdateOk() {
+      let d = request.resource.data;
+      let changed = d.diff(resource.data).affectedKeys();
+      return !changed.hasAny(['tradeDate', 'source', 'sessionVersion', 'createdAt', 'evalId'])
+        && sessionTimesNow(d, changed) && planKept(d)
+        && (resource.data.get('declaration', null) == null
+          || (d.get('declaration', null) != null && (!changed.hasAny(['declaration']) || d.declaration.revision > resource.data.declaration.revision)));
+    }
+    // changed: the fields this write sets (create: every field; update: the affected keys). A field the write does not
+    // change was validated when it was written, so it is not re-checked (keeps every write far below the engine's limit
+    // of 1000 evaluated expressions)
+    function validSession(dateId, changed) {
+      let d = request.resource.data;
+      // V2.2: a workspace document's id is '<evalId>_<trade date>' (one per evaluation and day); a legacy one's the date
+      return dateId.matches('^(e-[0-9a-f]{16}_)?[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.keys().hasOnly(['tradeDate', 'source', 'sessionVersion', 'createdAt', 'updatedAt', 'plan', 'declaration', 'csvEvidence', 'journalAtConfirm', 'discrepancies', 'gen', 'genAt', 'evalId'])
+        && (d.get('evalId', null) == null ? d.tradeDate == dateId : d.tradeDate is string && dateId == d.evalId + '_' + d.tradeDate)
+        && d.source == 'session-declaration' && d.sessionVersion == 1
+        && d.createdAt is timestamp && d.updatedAt == request.time
+        && (!changed.hasAny(['plan']) || d.get('plan', null) == null || validPlan(d.plan))
+        && (!changed.hasAny(['declaration']) || d.get('declaration', null) == null || validDeclaration(d.declaration))
+        && (!changed.hasAny(['csvEvidence']) || d.get('csvEvidence', null) == null || validCsvEvidence(d.csvEvidence))
+        && (!changed.hasAny(['journalAtConfirm']) || d.get('journalAtConfirm', null) == null || validJournalSnap(d.journalAtConfirm))
+        && (!changed.hasAny(['discrepancies']) || validDiscrepancies(d.get('discrepancies', '')));
+    }
+    match /users/{userId}/sessions/{dateId} {
+      allow read: if isMember(userId);
+      allow create: if isMember(userId) && currentGen(userId) && evalOnCreate(userId) && validSession(dateId, request.resource.data.keys().toSet()) && request.resource.data.createdAt == request.time
+        && sessionTimesNow(request.resource.data, request.resource.data.keys().toSet());
+      allow update: if isMember(userId) && currentGen(userId) && evalWritable(userId, 'sessions', dateId) && validSession(dateId, request.resource.data.diff(resource.data).affectedKeys()) && sessionUpdateOk();
+      allow delete: if false;
+    }
+
+    // MEMBERSHIP (docs/cockpit2/V2_2_MEMBERS.md). members/{uid}: an account may READ its own record (nothing else); only
+    // the members Function writes it. invites, adminAudit and rateLimits are server-only: no client read or write at all.
+    // users/{uid}/workspace/evaluations — the evaluation list (src/workspace/evaluations.js). Created once at revision 1;
+    // every change moves the revision forward by one, keeps every evaluation, and either keeps the current one or makes a
+    // NEW one current while the previous one is archived. Never deleted.
+    function validWs(d) {
+      return d.keys().hasOnly(['schema', 'revision', 'activeId', 'evaluations', 'updatedAt'])
+        && d.schema == 1 && d.revision is int && d.updatedAt == request.time
+        && d.evaluations is map && d.evaluations.size() >= 1 && d.evaluations.size() <= 200
+        && d.activeId is string && d.activeId.matches('^e-[0-9a-f]{16}$')
+        && d.activeId in d.evaluations && d.evaluations[d.activeId].status == 'active'
+        && d.evaluations[d.activeId].get('archivedAt', null) == null;
+    }
+    function wsStep() {
+      let d = request.resource.data;
+      let o = resource.data;
+      // (sec review L1) only the current entry and the new one may change: an archived evaluation's entry is frozen
+      return d.revision == o.revision + 1
+        && d.evaluations.keys().hasAll(o.evaluations.keys())
+        && d.evaluations.diff(o.evaluations).affectedKeys().hasOnly([o.activeId, d.activeId])
+        && (d.activeId == o.activeId
+          || (!(d.activeId in o.evaluations) && d.evaluations[o.activeId].status == 'archived'
+            && d.evaluations[o.activeId].get('archivedAt', null) is string));
+    }
+    match /users/{userId}/workspace/{docId} {
+      allow read: if isMember(userId) && docId == 'evaluations';
+      allow create: if isMember(userId) && docId == 'evaluations' && validWs(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if isMember(userId) && docId == 'evaluations' && validWs(request.resource.data) && wsStep();
+      allow delete: if false;
+    }
+    // users/{uid}/evalAssignments/{collection~docId} — which evaluation a record from before the list belongs to (on evidence
+    // the owner reviewed, or the owner's own choice). Only for a record that exists and carries no evalId of its own; the
+    // target is an evaluation in the list (or null: back to unassigned); the trail of every step only grows. Never deleted.
+    function validAssign(userId, aid) {
+      let d = request.resource.data;
+      return wsOn(userId)
+        && d.keys().hasOnly(['collection', 'docId', 'evalId', 'basis', 'evidence', 'revision', 'trail', 'updatedAt'])
+        && d.collection in ['journal', 'sessions'] && d.docId is string && d.docId.size() > 0 && d.docId.size() <= 400
+        && aid == d.collection + '~' + d.docId
+        && (d.evalId == null || (d.evalId is string && d.evalId in get(wsPath(userId)).data.evaluations))
+        && d.basis in ['evidence', 'owner'] && d.evidence is string && d.evidence.size() <= 200
+        && d.revision is int && d.trail is list && d.trail.size() >= 1 && d.trail.size() <= 50
+        && d.trail[d.trail.size() - 1].evalId == d.evalId
+        && d.updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(userId)/$(d.collection)/$(d.docId))
+        && !get(/databases/$(database)/documents/users/$(userId)/$(d.collection)/$(d.docId)).data.keys().hasAny(['evalId']);
+    }
+    match /users/{userId}/evalAssignments/{aid} {
+      allow read: if isMember(userId);
+      allow create: if isMember(userId) && validAssign(userId, aid) && request.resource.data.revision == 1 && request.resource.data.trail.size() == 1;
+      // (sec M1 / fin MEDIUM-5) an assignment to an ARCHIVED evaluation is final: its totals never change afterwards
+      allow update: if isMember(userId) && validAssign(userId, aid)
+        && (resource.data.evalId == null || get(wsPath(userId)).data.evaluations[resource.data.evalId].status == 'active')
+        && request.resource.data.revision == resource.data.revision + 1
+        && request.resource.data.collection == resource.data.collection && request.resource.data.docId == resource.data.docId
+        && request.resource.data.trail.size() == resource.data.trail.size() + 1
+        && request.resource.data.trail[0:resource.data.trail.size()] == resource.data.trail;
+      allow delete: if false;
+    }
+
+    match /members/{memberId} {
+      allow read: if request.auth != null && request.auth.uid == memberId;
+      allow write: if false;
+    }
+    match /invites/{inviteId} {
+      allow read, write: if false;
+    }
+    match /adminAudit/{entryId} {
+      allow read, write: if false;
+    }
+    match /rateLimits/{key} {
+      allow read, write: if false;
+    }
+
+    // OWNER PROOF (docs/cockpit2/AUTH_ONBOARDING.md §3): the owner may READ this path (nothing is ever stored here); every other
+    // account is refused. The app reads it before offering the owner's pre-scoping device copy of the Trade Review Lab, so that
+    // copy is never offered to another account on the same browser.
+    match /ownerProof/{docId} {
+      allow read: if request.auth != null && request.auth.uid == owner();
+      allow write: if false;
+    }
+
+    // CLOUD TRADING HISTORY (P0 — PREPARED, NOT DEPLOYED; docs/cockpit2/CLOUD_HISTORY_P0.md). One history per
+    // users/{uid}/histories/{th-…} (the history file's own portable id):
+    //   head      identity, import order, shape, verified checkpoint. Created 'uploading' at revision 0; every update moves
+    //             the revision by exactly 1; uploading -> ready -> (ready | archived); archived is final. Never deleted
+    //             by a client (erase / reset is server-side).
+    //   imports/{evidenceId}          IMMUTABLE evidence of one imported file, keyed by the SHA-256 of its own body (the
+    //             file's importId — SHA-256 of its text — is inside): create-only. Readers verify every hash.
+    //   imports/{importId}/chunks/{n} IMMUTABLE parts of that evidence (<= 200,000 characters each): create-only
+    //   records/{kind~key}            one editable item. Created at rev 1; every change rev + 1 IN THE SAME transaction as a
+    //             head revision (getAfter): an edit can never be written without the checkpoint that verifies it, and a
+    //             stale device (old rev) is refused instead of overwriting. Removal = a tombstone (deleted: true).
+    // All: the owner / an active member on their own path (isMember), the current reset generation (a write during a reset
+    // is refused), the current evaluation once workspaces exist (an archived evaluation's history is read-only).
+    function histPath(userId, hid) { return /databases/$(database)/documents/users/$(userId)/histories/$(hid); }
+    function hex64(s) { return s is string && s.matches('^[0-9a-f]{64}$'); }
+    function histOpen(userId, hid) {
+      let h = get(histPath(userId, hid)).data;
+      return h.status in ['uploading', 'ready'] && (!wsOn(userId) || h.get('evalId', '') == activeEval(userId));
+    }
+    function headShapeOk(d, hid) {
+      return d.keys().hasOnly(['schema', 'archiveId', 'evalId', 'status', 'revision', 'device', 'createdAt', 'updatedAt', 'savedAt',
+          'schemaVersion', 'importOrder', 'shapeJson', 'orphanJson', 'checkpointJson', 'payloadSha256', 'gen', 'genAt', 'resetAck'])
+        && d.schema == 1 && d.archiveId == hid && d.revision is int && d.status in ['uploading', 'ready', 'archived']
+        && d.device is string && d.device.size() <= 40
+        && (!d.keys().hasAny(['importOrder']) || (d.importOrder is list && d.importOrder.size() <= 5000))
+        && (!d.keys().hasAny(['shapeJson']) || (d.shapeJson is string && d.shapeJson.size() <= 20000))
+        && (!d.keys().hasAny(['orphanJson']) || (d.orphanJson is string && d.orphanJson.size() <= 200000))
+        && (!d.keys().hasAny(['checkpointJson']) || (d.checkpointJson is string && d.checkpointJson.size() <= 200000))
+        && (!d.keys().hasAny(['payloadSha256']) || hex64(d.payloadSha256));
+    }
+    match /users/{userId}/histories/{hid} {
+      allow read: if isMember(userId);
+      allow create: if isMember(userId) && hid.matches('^th-[0-9a-f]{32}$') && currentGen(userId) && evalOnCreate(userId)
+        && headShapeOk(request.resource.data, hid) && request.resource.data.status == 'uploading' && request.resource.data.revision == 0
+        // P1 reset guard (security review M3): after a server reset a head must DECLARE the reset it was created after
+        // (resetAck; the client's reset guard copies pre-reset trades only on the owner's explicit re-import). A
+        // declaration, not a proof: it stops an older or careless build, not a deliberately modified client
+        && (!exists(resetMeta(userId)) || request.resource.data.get('resetAck', -1) == get(resetMeta(userId)).data.generation);
+      allow update: if isMember(userId) && currentGen(userId) && headShapeOk(request.resource.data, hid)
+        && resource.data.status in ['uploading', 'ready'] && (!wsOn(userId) || resource.data.get('evalId', '') == activeEval(userId))
+        && request.resource.data.revision == resource.data.revision + 1
+        && request.resource.data.archiveId == resource.data.archiveId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.get('evalId', '') == resource.data.get('evalId', '')
+        && request.resource.data.get('resetAck', -1) == resource.data.get('resetAck', -1)
+        && (request.resource.data.status == 'archived' || request.resource.data.status == 'ready')
+        && (request.resource.data.status != 'ready' || (request.resource.data.keys().hasAll(['importOrder', 'shapeJson', 'checkpointJson', 'payloadSha256'])))
+        // security review M1: once ready, the import list only grows (no import is ever dropped or reordered); re-check
+        // NEW-1: by at most 3 per change, each a new, existing evidence id (a bad entry can never be appended for ever)
+        && (resource.data.status != 'ready'
+          || (request.resource.data.importOrder.size() >= resource.data.importOrder.size()
+            && request.resource.data.importOrder.size() <= resource.data.importOrder.size() + 3
+            && request.resource.data.importOrder[0:resource.data.importOrder.size()] == resource.data.importOrder
+            && newEvidenceOk(userId, hid, request.resource.data.importOrder, resource.data.importOrder.size())
+            && newEvidenceOk(userId, hid, request.resource.data.importOrder, resource.data.importOrder.size() + 1)
+            && newEvidenceOk(userId, hid, request.resource.data.importOrder, resource.data.importOrder.size() + 2)));
+      allow delete: if false;
+
+      match /imports/{evidenceId} {
+        allow read: if isMember(userId);
+        allow create: if isMember(userId) && currentGen(userId) && hex64(evidenceId) && histOpen(userId, hid)
+          && request.resource.data.keys().hasOnly(['importId', 'accountLabel', 'bytes', 'sha256', 'chunkCount', 'device', 'gen', 'genAt'])
+          && hex64(request.resource.data.importId) && request.resource.data.sha256 == evidenceId
+          && request.resource.data.accountLabel is string && request.resource.data.accountLabel.size() > 0 && request.resource.data.accountLabel.size() <= 80
+          && request.resource.data.chunkCount is int && request.resource.data.chunkCount >= 1 && request.resource.data.chunkCount <= 250
+          && request.resource.data.bytes is int && request.resource.data.bytes >= 0;
+        allow update, delete: if false;
+
+        match /chunks/{n} {
+          allow read: if isMember(userId);
+          allow create: if isMember(userId) && currentGen(userId) && histOpen(userId, hid)
+            && request.resource.data.keys().hasOnly(['i', 'data', 'sha256', 'gen', 'genAt'])
+            // security review H2: only under existing evidence, and only within its declared part count
+            && exists(/databases/$(database)/documents/users/$(userId)/histories/$(hid)/imports/$(evidenceId))
+            && request.resource.data.i is int && request.resource.data.i >= 0
+            && request.resource.data.i < get(/databases/$(database)/documents/users/$(userId)/histories/$(hid)/imports/$(evidenceId)).data.chunkCount
+            && n == string(request.resource.data.i)
+            && request.resource.data.data is string && request.resource.data.data.size() <= 200000
+            && hex64(request.resource.data.sha256);
+          allow update, delete: if false;
+        }
+      }
+
+      match /records/{rid} {
+        allow read: if isMember(userId);
+        allow create: if isMember(userId) && currentGen(userId) && histOpen(userId, hid) && recordShapeOk(request.resource.data)
+          && request.resource.data.rid == rid
+          && request.resource.data.rev == 1
+          && (get(histPath(userId, hid)).data.status == 'uploading'
+            ? request.resource.data.headRev == 1
+            : getAfter(histPath(userId, hid)).data.revision == request.resource.data.headRev
+              && request.resource.data.headRev == get(histPath(userId, hid)).data.revision + 1);
+        allow update: if isMember(userId) && currentGen(userId) && histOpen(userId, hid) && recordShapeOk(request.resource.data)
+          && request.resource.data.rev == resource.data.rev + 1
+          && request.resource.data.kind == resource.data.kind && request.resource.data.key == resource.data.key
+          && request.resource.data.rid == rid
+          && getAfter(histPath(userId, hid)).data.revision == request.resource.data.headRev
+          && request.resource.data.headRev == get(histPath(userId, hid)).data.revision + 1;
+        allow delete: if false;
+      }
+    }
+    // entry i of a head's new import list (if present): a 64-hex evidence id that exists and is not already listed before it
+    function newEvidenceOk(userId, hid, l, i) {
+      return i >= l.size()
+        || (hex64(l[i]) && !(l[i] in l[0:i])
+          && exists(/databases/$(database)/documents/users/$(userId)/histories/$(hid)/imports/$(l[i])));
+    }
+    function recordShapeOk(d) {
+      return d.keys().hasOnly(['rid', 'kind', 'key', 'json', 'pos', 'rev', 'headRev', 'deleted', 'device', 'gen', 'genAt'])
+        && d.rid is string
+        && d.kind is string && d.kind.size() > 0 && d.kind.size() <= 80
+        && d.key is string && d.key.size() <= 400
+        && d.json is string && d.json.size() <= 60000
+        && d.rev is int && d.headRev is int && d.deleted is bool
+        && (!d.keys().hasAny(['pos']) || d.pos is int)
+        && d.device is string && d.device.size() <= 40;
+    }
+
+    // Deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Every text file is checked out with LF line endings, on every platform: the integrity pins in the
+# test suites (sha256 of docs, schema and firestore.rules) assume the LF bytes.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.ico binary

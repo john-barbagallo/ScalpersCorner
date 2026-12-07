@@ -1,0 +1,280 @@
+/* PREMIUM COCKPIT V1 (2026-11-20) — the desks: header, session band, layout control, panel headings, desk grid.
+   Semantic tokens only (src/ui/theme/tokens.css). One memorable element: the session band (where now sits against
+   today's trading window). Everything around it stays quiet: graphite surfaces, one blue, sentence-case headings. */
+
+/* ── desk header ── */
+.desk-head { display: grid; gap: var(--sp-3); padding: var(--sp-4); background: var(--c-surface-1); border: 1px solid var(--c-line); border-radius: var(--r-card); box-shadow: var(--shadow-card); min-width: 0; }
+@media (min-width: 900px) { .desk-head { padding: var(--sp-4) var(--sp-5); } }
+.desk-head__row { display: flex; align-items: flex-start; gap: var(--sp-3); flex-wrap: wrap; min-width: 0; }
+.desk-head__icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent); }
+.desk-head__titles { min-width: 0; flex: 1 1 14rem; }
+.desk-head__t { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: -0.015em; line-height: 1.15; color: var(--c-text); }
+.desk-head__sub { margin: 2px 0 0; color: var(--c-muted); font-size: var(--fs-sm); line-height: var(--lh-text); max-width: 72ch; }
+.desk-head__tools { flex: none; position: relative; margin-left: auto; }
+.desk-head__ctx { min-width: 0; }
+.desk-head__ctx .today-session.tdy-ctx { gap: var(--sp-2); }
+
+/* the identity of a desk that lives inside an existing view (Review desk = the Lab, Performance desk = Insights) */
+.desk-tag { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--c-accent); letter-spacing: 0; }
+
+/* ── session band: 06:00–18:00 ET, today's window drawn from the window gate, a marker at now ── */
+.sband { display: grid; gap: 6px; }
+.sband__track { position: relative; height: 10px; border-radius: var(--r-pill); background: var(--c-surface-3); }
+.sband__win { position: absolute; top: 0; bottom: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-accent) 32%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 70%, transparent); }
+.sband--open .sband__win { background: color-mix(in srgb, var(--c-accent) 62%, transparent); }
+.sband__now { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--c-text); box-shadow: 0 0 0 2px var(--c-surface-1); }
+.sband__scale { position: relative; display: flex; justify-content: space-between; height: 1.3em; font-size: var(--fs-xs); color: var(--c-faint); font-variant-numeric: tabular-nums; }
+.sband__tick { position: absolute; top: 0; transform: translateX(-50%); color: var(--c-muted); font-weight: var(--fw-semibold); }
+@media (max-width: 379px) { .sband__scale > span:first-child, .sband__scale > span:last-child { visibility: hidden; } }
+
+/* ── "Customize layout": a disclosure; a popover from 600px, in the flow on a phone ── */
+.desk-cust { position: relative; }
+.desk-cust__sum { list-style: none; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--h-ctl-sm); padding: 0 var(--sp-3); border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-muted); cursor: pointer; user-select: none; }
+.desk-cust__sum::-webkit-details-marker { display: none; }
+.desk-cust__sum:hover { color: var(--c-text); background: var(--c-surface-2); }
+.desk-cust[open] > .desk-cust__sum { color: var(--c-text); border-color: var(--c-accent); }
+@media (max-width: 599px), (pointer: coarse) { .desk-cust__sum { min-height: var(--h-touch); } }
+.desk-cust__body { position: absolute; right: 0; top: calc(100% + 6px); z-index: var(--z-popover); width: min(23rem, calc(100vw - 32px)); display: grid; gap: var(--sp-2);
+  background: var(--c-surface-1); border: 1px solid var(--c-line); border-radius: var(--r-card); box-shadow: var(--shadow-overlay); padding: var(--sp-3); text-align: left; }
+@media (max-width: 599px) { .desk-cust__body { position: static; width: auto; margin-top: var(--sp-2); box-shadow: none; } .desk-head__tools { flex-basis: 100%; margin-left: 0; } }
+.desk-cust__h { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-text); }
+.desk-cust__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.desk-cust__row { display: flex; align-items: center; gap: var(--sp-2); justify-content: space-between; padding: 2px 0; border-bottom: 1px solid var(--c-line); min-width: 0; }
+.desk-cust__show { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--c-text); min-height: var(--h-ctl-sm); cursor: pointer; min-width: 0; }
+.desk-cust__mv { display: inline-flex; gap: 2px; flex: none; }
+.desk-cust__btn { --btn-h: var(--h-ctl-sm); font-size: var(--fs-xs); }
+@media (max-width: 599px), (pointer: coarse) { .desk-cust__btn { --btn-h: var(--h-touch); } .desk-cust__show { min-height: var(--h-touch); } }
+.desk-cust__fixed, .desk-cust__where { margin: 0; font-size: var(--fs-xs); color: var(--c-muted); line-height: var(--lh-text); }
+.desk-cust__foot { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+/* ── panel heading: icon tile + sentence-case title + meta ── */
+.pnl-h { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.pnl-h__icon { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--c-surface-2); color: var(--c-accent); }
+.pnl-h__t, .panel .pnl-h__t, .panel h2.pnl-h__t { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); line-height: var(--lh-tight); color: var(--c-text); text-transform: none; letter-spacing: 0; min-width: 0; }
+.pnl-h__meta { margin-left: auto; font-size: var(--fs-xs); color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pnl-h--quiet .pnl-h__t { color: var(--c-muted); }
+.panel h2.tdy-review__title { display: flex; align-items: center; gap: var(--sp-2); }
+
+/* ── desk grid: lead | state + upkeep | optional panels (third column from 1500px) ── */
+.tdy.desk { max-width: none; }
+.desk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.desk-col { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.desk-slot { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+@media (min-width: 900px) {
+  .desk-grid--scalper { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sp-5); }
+  .desk-grid--scalper .desk-col--lead { grid-row: span 2; }
+  .desk-grid--scalper .desk-col, .desk-grid--scalper .desk-slot { gap: var(--sp-5); }
+}
+@media (min-width: 1500px) {
+  .desk-grid--scalper:not(.desk-grid--two) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr); }
+  .desk-grid--scalper:not(.desk-grid--two) .desk-col--lead { grid-row: auto; }
+}
+
+/* ── Recent trading days (Scalper desk) ── */
+.tdy-recent__t { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.tdy-recent__t th, .tdy-recent__t td { padding: 6px 4px; border-bottom: 1px solid var(--c-line); text-align: left; vertical-align: middle; }
+.tdy-recent__t thead th { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--c-muted); }
+.tdy-recent__t tbody th { font-weight: var(--fw-medium); white-space: nowrap; color: var(--c-text); }
+.tdy-recent__t .tdy-recent__num { text-align: right; white-space: nowrap; }
+.tdy-recent__acct { color: var(--c-muted); overflow-wrap: anywhere; }
+.tdy-recent__t .tdy-recent__bar { width: 30%; }
+.tdy-recent__axis { position: relative; display: block; height: 8px; background: linear-gradient(var(--c-line-strong), var(--c-line-strong)) center / 1px 100% no-repeat; }
+.tdy-recent__fill { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--c-pos); }
+.tdy-recent__fill--neg { background: var(--c-neg); }
+.tdy-recent__go { margin: 0; }
+@media (max-width: 379px) { .tdy-recent__t .tdy-recent__bar { display: none; } }
+
+/* ── Performance desk: the trader-ordered cards ── */
+.db-cust { margin-left: auto; }
+.db-slot { display: flex; flex-direction: column; min-width: 0; }
+.db-slot > * { flex: 1 1 auto; }
+@media (min-width: 1100px) { .db-slot[data-panel='find'], .db-slot[data-panel='disc'] { grid-column: 1 / -1; } }
+.db-allhidden { margin: 0; }
+
+/* ── cohesion: one label voice across the app — sentence case, no tracking (status badges such as LONG / SHORT keep
+   their form). Text-transform only: what a screen reader reads is unchanged. ── */
+.size-card__cap, .reads-out__cap, .sl-tile__l, .sl-eq-title, .chart-stat__label, .lab-local, .td-facts dt, .today-card__eyebrow,
+.jr-outcome__h, .lab-latest__figs dt, .perf-card__l, .perf-trade__facts dt, .mt-group legend, .pf-stat__label, .cc__sub,
+.ex-kpi__label, .acct-ro, .sc-summary__h, .sc-strip__k, .lab-showing__k, .size-card__label {
+  text-transform: none; letter-spacing: 0;
+}
+.sc-summary__h, .today-card__eyebrow, .jr-outcome__h, .cc__sub { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.view-head h2 { letter-spacing: -0.015em; }
+
+/* Performance desk figures: see "final polish" below (results / measures / not known) */
+
+/* long import warning lists: a short scroll box, never the whole page */
+.lab-problems__scroll { max-height: 11rem; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--r-sm); }
+.lab-problems__scroll:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+/* ── review fixes (2026-11-20) ── */
+/* three columns from 1400px (the 1440 desktop gets the full desk) */
+@media (min-width: 1400px) {
+  .desk-grid--scalper:not(.desk-grid--two) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.9fr); }
+  .desk-grid--scalper:not(.desk-grid--two) .desk-col--lead { grid-row: auto; }
+}
+/* the window edge is the full accent (>= 3:1 on the track in both themes) */
+.sband__win { box-shadow: inset 0 0 0 1.5px var(--c-accent); }
+.sband__end--off { visibility: hidden; }
+.sband__caption { display: none; margin: 0; font-size: var(--fs-xs); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 599px) { .sband__scale { display: none; } .sband__caption { display: block; } }
+/* phones: the Customize control is an icon on the title row; its body opens in the flow below */
+@media (max-width: 599px) {
+  .desk-head__tools { flex-basis: auto; margin-left: auto; }
+  .desk-cust__sum { padding: 0; width: var(--h-touch); justify-content: center; }
+  .desk-cust__sum > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .desk-cust[open] .desk-cust__body { position: absolute; right: 0; left: auto; width: min(23rem, calc(100vw - 32px)); box-shadow: var(--shadow-overlay); }
+  .desk-head__sub { font-size: var(--fs-xs); }
+}
+.desk-cust__btn { min-width: var(--h-ctl-sm); }
+@media (max-width: 599px), (pointer: coarse) { .desk-cust__btn { min-width: var(--h-touch); } }
+.desk-cust__show--locked { color: var(--c-muted); cursor: default; }
+.desk-cust__lock { font-size: var(--fs-xs); color: var(--c-faint); }
+/* Recent trading days: the net state under each gross; the not-counted note wraps on narrow phones */
+.tdy-recent__net { display: block; font-size: var(--fs-xs); color: var(--c-muted); font-weight: var(--fw-regular); }
+.tdy-recent__fill--pale { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; color: var(--c-faint); }
+@media (max-width: 379px) { .tdy-recent__nc { display: block; white-space: normal; } .tdy-recent__t .tdy-recent__num { white-space: normal; } .tdy-recent__t tbody th { white-space: normal; } }
+/* Performance desk cards size to their content (an evidence-waiting card is not stretched to a tall empty box) */
+.db .db-more { align-items: start; }
+/* view headings carry one icon */
+.view-head h2 { display: flex; align-items: center; gap: var(--sp-2); }
+.view-head__icon { color: var(--c-accent); flex: none; }
+/* 200% text: the not-counted note sits under the trip count at every width; Customize rows wrap */
+.tdy-recent__nc { display: block; white-space: normal; }
+.desk-cust__row { flex-wrap: wrap; }
+.desk-cust__show { flex: 1 1 10rem; }
+.tdy-recent__wrap { overflow-x: auto; overscroll-behavior-x: contain; max-width: 100%; border-radius: var(--r-sm); }
+.tdy-recent__wrap:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.pnl-h { flex-wrap: wrap; }
+.pnl-h__meta { white-space: normal; }
+
+/* ── final polish (2026-11-20): the desk header as one status strip, what needs you as flags, a compact phone header ── */
+/* the current state: one strip of cells (time and trade date · account · session window · broker), never stacked chips.
+   A simulated or stale broker read keeps its own warning chip. */
+.desk-stat { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 0; border: 1px solid var(--c-line); border-radius: var(--r-ctl); background: var(--c-surface-2); overflow: hidden; }
+.desk-stat > .desk-stat__i { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 4px; margin: 0; min-height: 2.25rem; padding: 4px var(--sp-3); font-size: var(--fs-sm); line-height: 1.35; color: var(--c-muted); box-shadow: 1px 0 0 var(--c-line); min-width: 0; overflow-wrap: anywhere; }
+.desk-stat > .desk-stat__i b { color: var(--c-text); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.desk-stat > .today-pill:not(.broker-chip--sim):not(.broker-chip--stale) { border: 0; border-radius: 0; background: transparent; }
+.desk-stat > .today-pill--open { color: var(--c-pos); }
+.desk-stat > .broker-chip { font-weight: var(--fw-medium); }
+.desk-stat > .broker-chip--sim, .desk-stat > .broker-chip--stale { border-radius: 0; }
+.desk-stat .tdy-ctx__line { font-size: var(--fs-sm); }
+.desk-head__note { margin: 0; font-size: var(--fs-xs); color: var(--c-muted); line-height: var(--lh-text); }
+
+/* what needs you now: a running voluntary pause (the trader's own — quiet, never an alarm or a lock) and evidence that
+   waits for an answer (the established attention cue: amber left edge) */
+.desk-flags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.desk-flag { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-ctl); background: var(--c-surface-2); border: 1px solid var(--c-line); box-shadow: inset 3px 0 0 var(--c-accent); font-size: var(--fs-sm); line-height: 1.4; color: var(--c-text); min-width: 0; }
+.desk-flag--evidence { box-shadow: inset 3px 0 0 var(--c-warn); }
+.desk-flag__icon { flex: none; display: inline-grid; place-items: center; color: var(--c-accent); }
+.desk-flag--evidence .desk-flag__icon { color: var(--c-warn); }
+.desk-flag__t { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+/* the way to it: a compact secondary (outlined) button at the end of the line — never a second primary */
+.desk-flag__go { --btn-h: var(--h-ctl-sm); flex: none; align-self: center; padding: 0 var(--sp-3); font-size: var(--fs-sm); font-weight: var(--fw-semibold); white-space: nowrap; }
+@media (max-width: 599px), (pointer: coarse) { .desk-flag__go { --btn-h: var(--h-touch); min-height: var(--h-touch); } }
+/* 200% text / narrow: the action drops under the text rather than squeezing it */
+@media (max-width: 299px) { .desk-flag { flex-wrap: wrap; } }
+
+/* "About this desk" (phones): the explanation one tap away, not in the first screen */
+.desk-head__about > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: var(--h-touch); font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-accent); }
+.desk-head__about[open] { display: grid; gap: var(--sp-1); }
+
+@media (max-width: 599px) {
+  .desk-head { padding: var(--sp-3); gap: var(--sp-2); }
+  .desk-head__row { align-items: center; flex-wrap: nowrap; }
+  .desk-head__icon { width: 32px; height: 32px; border-radius: 8px; }
+  .desk-head__t { font-size: var(--fs-xl); }
+  /* the strip reads as two short lines of text on a phone, no boxes */
+  .desk-stat { border: 0; background: transparent; gap: 2px var(--sp-3); overflow: visible; }
+  .desk-stat > .desk-stat__i { min-height: 0; padding: 0; box-shadow: none; font-size: var(--fs-sm); }
+  .desk-stat > .broker-chip--sim, .desk-stat > .broker-chip--stale { padding: 2px var(--sp-2); border-radius: var(--r-pill); }
+  .desk-flag { padding: 6px var(--sp-2) 6px var(--sp-3); }
+  .desk-head__about > summary { min-height: var(--h-touch); margin: -6px 0; }
+}
+
+/* ── Performance desk, final polish (2026-11-20): results first and large, measures quieter, what is not known grouped
+   once, the evidence summary with its counted / imported meter, the cumulative chart given the lead ── */
+.db-figs { display: grid; gap: var(--sp-2); min-width: 0; }
+.db .db-kpis--hero { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.db .db-kpis--hero .db-kpi { padding: var(--sp-3) var(--sp-4); gap: 4px; }
+.db .db-kpis--hero .db-kpi__l { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-muted); }
+.db .db-kpis--hero .db-kpi__v { font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: -0.015em; }
+.db .db-kpis--hero .db-kpi__n { font-size: var(--fs-sm); }
+.db .db-kpis--sec { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); background: var(--c-surface-1); }
+.db .db-kpis--sec .db-kpi { background: var(--c-surface-1); }
+@media (min-width: 1100px) { .db .db-kpis--sec:not(.db-kpis--few) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1440px) { .db .db-kpis--sec:not(.db-kpis--few) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.db .db-kpis--sec .db-kpi__v { font-size: var(--fs-lg); }
+.db .db-kpi--na .db-kpi__v { color: var(--c-muted); font-weight: var(--fw-semibold); }
+.db .db-kpis--hero .db-kpi--na .db-kpi__v { font-size: var(--fs-xl); }
+.db .db-kpi__n { font-size: var(--fs-xs); color: var(--c-muted); }
+@media (min-width: 900px) { .db .db-kpis--sec .db-kpi__n { font-size: var(--fs-sm); line-height: 1.4; } }
+/* the four outcome measures while none is counted: one compact group, the reason said once */
+.db-na { display: grid; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); border: 1px dashed var(--c-line-strong); border-radius: var(--r-card); min-width: 0; }
+.db-na__h { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-text); }
+.db-na__list { margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.db .db-na__list .db-kpi { flex-direction: row; align-items: baseline; gap: 6px; padding: 4px var(--sp-2); box-shadow: none; background: var(--c-surface-2); border-radius: var(--r-pill); }
+.db .db-na__list .db-kpi__l { font-size: var(--fs-sm); color: var(--c-text); }
+.db .db-na__list .db-kpi__v { font-size: var(--fs-sm); color: var(--c-muted); font-weight: var(--fw-medium); }
+.db-na__why { margin: 0; font-size: var(--fs-xs); color: var(--c-muted); line-height: var(--lh-text); }
+/* the evidence summary: the attention cue (amber left edge), its headline larger, a counted / imported meter */
+.db .db-evidence { border-left: 3px solid var(--c-warn); }
+.db .db-evidence__h { display: block; margin-bottom: 2px; font-size: var(--fs-lg); line-height: var(--lh-tight); color: var(--c-text); }
+.db-evidence__meter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.db-evidence__meter b { color: var(--c-text); }
+.db-evidence__bar { flex: 1 1 10rem; max-width: 22rem; height: 8px; border-radius: var(--r-pill); background: var(--c-surface-3); box-shadow: inset 0 0 0 1px var(--c-line-strong); overflow: hidden; }
+.db-evidence__bar > span { display: block; height: 100%; background: var(--c-accent); border-radius: inherit; }
+/* charts: a heading with its icon, the cumulative curve leads on a desktop, supporting lines readable */
+.db .db-chart__head { justify-content: flex-start; align-items: center; }
+.db .db-chart__stamp { margin-left: auto; }
+.db-chart__icon { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--c-surface-2); color: var(--c-accent); }
+.db .db-chart--main { padding: var(--sp-3) var(--sp-4); }
+.db .db-chart--main .db-chart__sub { font-size: var(--fs-sm); line-height: 1.45; max-width: 78ch; }
+@media (min-width: 1100px) { .db .db-two { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } .db .db-chart--main .db-chart__sub { min-height: 0; } }
+.db .db-axis { font-size: 0.75rem; fill: var(--c-muted); }
+.db .db-gridline { stroke: var(--c-line); stroke-dasharray: 2 3; }
+/* phones: the band and its window caption on one line */
+@media (max-width: 599px) {
+  .sband { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-2); }
+  .sband__caption { white-space: nowrap; }
+}
+/* phones from 360px: results two-up (round trips across the row under them), measures two-up */
+@media (min-width: 360px) and (max-width: 599px) {
+  .db .db-kpis--hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db .db-kpis--hero > .db-kpi:last-child { grid-column: 1 / -1; }
+  .db .db-kpis--hero .db-kpi { padding: var(--sp-2) var(--sp-3); }
+  .db .db-kpis--hero .db-kpi__v { font-size: var(--fs-xl); }
+  .db .db-kpis--sec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Recent trading days: words never break inside themselves ("not cou|nted"); the note under the count, the bar narrower */
+.tdy-recent__t th, .tdy-recent__t td { overflow-wrap: normal; word-break: normal; }
+.tdy-recent__t .tdy-recent__bar { width: 22%; }
+.tdy-recent__nc { font-size: var(--fs-xs); white-space: nowrap; }
+@media (max-width: 379px) { .tdy-recent__nc { white-space: normal; } }
+/* the status strip fills its row on a wider screen */
+@media (min-width: 600px) { .desk-stat > .desk-stat__i { flex: 1 1 auto; } }
+/* the charts that wait for counted round trips: one quiet disclosure, the reason in its summary */
+.db .db-wait { border: 1px dashed var(--c-line-strong); border-radius: var(--r-card); padding: 0 var(--sp-3); }
+.db .db-wait > summary { font-size: var(--fs-sm); color: var(--c-text); font-weight: var(--fw-semibold); }
+.db .db-wait[open] { padding-bottom: var(--sp-3); }
+/* review fixes (final polish): text-size-aware wrapping, the advisory line on phones, a disclosure marker, chart text */
+.desk-flag { flex-wrap: wrap; }
+.desk-flag__t { flex: 1 1 10rem; }
+.desk-head__adv { margin: 1px 0 0; font-size: var(--fs-xs); color: var(--c-muted); }
+.desk-head__about > summary { gap: 6px; list-style: none; }
+.desk-head__about > summary::-webkit-details-marker { display: none; }
+.desk-head__about > summary::before { content: ''; width: 0.45em; height: 0.45em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.12s; }
+.desk-head__about[open] > summary::before { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .desk-head__about > summary::before { transition: none; } }
+/* phones: the window state is in the strip (state + countdown) and the band's own label; no third copy beside the band */
+@media (max-width: 599px) { .sband { grid-template-columns: minmax(0, 1fr); } .sband__caption { display: none; } }
+.db .db-axis { font-size: 0.8125rem; }
+.db .db-axis--row { fill: var(--c-text); }
+.db-na { border-color: var(--c-faint); }
+.db .db-wait { border-color: var(--c-faint); }
+/* a closed Customize disclosure lays out nothing (WebKit still sized its hidden body; at 200% text on a phone it widened the
+   title row past the screen — a11y run 2026-11-20) */
+.desk-cust:not([open]) > .desk-cust__body { display: none; }
+/* the table's scroll region contains its visually-hidden text too (an absolutely positioned hidden span escaped it and
+   widened the page at 200% text on a 390 phone) */
+.tdy-recent__wrap { position: relative; }

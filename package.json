@@ -1,0 +1,35 @@
+{
+  "name": "scalperscorner-community",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "description": "ScalpersCorner Community Edition: a self-hostable, advisory-only decision-support app for futures day traders.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check:dist": "node tools/check-prod-artifact.js",
+    "verify": "node tools/release/verify-release.mjs",
+    "check:rules": "node tools/rules-stage/rules-stage.js check",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "firebase": "^12.15.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "fake-indexeddb": "6.2.5",
+    "jsdom": "^25.0.1",
+    "vite": "^6.0.7",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
+}

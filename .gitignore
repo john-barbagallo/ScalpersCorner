@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local env / secrets (none used in T1, but never commit them)
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# API probe raw output (may contain fetched market data; transient, regenerated per run)
+tools/api/probe-output.json
+
+# Databento spike raw samples (purchased market data — never commit)
+tools/databento/samples/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+.vitest/
+
+# Databento local data store (purchased market data + derived bars) — never commit
+data/
+
+# Headless run artifacts (regenerated per run; stats also captured in docs/HEADLESS_RUN.md)
+tools/headless/*.json
+
+# Candidate trial artifacts (regenerated; stats captured in docs/registry/BATCH1_RESULTS.md)
+tools/candidates/*.json
+
+# Firebase deploy cache (regenerable — never needs backup)
+.firebase/
+
+# Erase emulator harness output (synthetic-uid rule copies, emulator logs)
+tools/erase-emulator/.out/
+
+# Functions emulator secrets (never commit)
+.secret.local
+functions/.secret.local
+tools/reset-functions-emulator/.out/
+
+# Members emulator harness output (temporary functions tree, synthetic rules copy, logs)
+tools/members-emulator/.out/
+
+# verification receipts
+verify-out/

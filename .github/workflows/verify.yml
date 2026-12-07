@@ -1,0 +1,47 @@
+# Verification only: no deploy step, no stored credentials, read-only token. Everything here is also one local command: tools/release/verify-release.mjs.
+name: verify
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-suites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts --prefix functions
+      - run: node tools/release/verify-release.mjs --list
+      - run: node tools/release/check-calendar.mjs
+      - run: node tools/release/check-dependencies.mjs
+      - run: node tools/release/check-advisories.mjs
+        if: always()
+      # unit and production-config with complete accounting; the step after it fails the job on any of them
+      - run: node tools/release/verify-release.mjs --run unit,production-config --out verify-out || true
+      - run: node -e "const r=require('./verify-out/receipt.json').results;const bad=['unit','production-config'].filter(k=>!r[k]||r[k].status!=='pass');console.log(bad);process.exit(bad.length?1:0)"
+      - run: npm run build && npm run check:dist
+        env: { VITE_FIREBASE_PROJECT_ID: demo-scalperscorner }
+  emulator-suites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts --prefix functions
+      - run: npm install -g firebase-tools@15.22.4
+      - run: node tools/release/verify-release.mjs --run emulator-cloud,emulator-cloud-new-files,emulator-workspace,emulator-journal,emulator-plan,emulator-auth,emulator-members-rules,emulator-members-http,emulator-erase,emulator-reset-functions --out verify-out || true
+      # the step above records every emulator suite; this one fails the job if any of them failed
+      - run: node -e "const r=require('./verify-out/receipt.json').results;const bad=Object.entries(r).filter(([k,v])=>k.startsWith('emulator-')&&v.status!=='pass').map(([k])=>k);console.log(bad);process.exit(bad.length||Object.keys(r).length<10?1:0)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verify-out, path: verify-out }

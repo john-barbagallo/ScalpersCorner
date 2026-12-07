@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.env
+.env.*
+# Firebase local emulator / runtime config
+.firebase/
+.runtimeconfig.json
+ui-debug.log
+firebase-debug.log
+
+# Functions emulator secrets (synthetic values only; created and deleted by tools/reset-functions-emulator)
+.secret.local

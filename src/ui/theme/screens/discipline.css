@@ -1,0 +1,59 @@
+/* V1.9 Discipline loop: Reflect & commit (day's review), the next step (Today / Insights), the commitments panel.
+   Tokens only; the same left-border accent as a finding (.ex-find__item) marks the owner's own words. */
+
+/* Reflect & commit card (Journal › CSV trades, under the day's review) */
+.rc { display: flex; flex-direction: column; gap: var(--sp-3); }
+.rc__form { display: flex; flex-direction: column; gap: var(--sp-2); }
+.rc__form .dn__text textarea { min-height: 3.2em; }
+.rc__fold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--c-accent); }
+.rc__fold > :not(summary) { margin-top: var(--sp-2); }
+.cm__back { margin: 0; }
+.dnx__done { display: flex; flex-direction: column; gap: var(--sp-1); }
+.dnx__done > p { margin: 0; }
+.rc__ctx { margin: 0; border-left: 2px solid var(--c-accent); padding-left: var(--sp-2); overflow-wrap: anywhere; }
+.rc__commit { display: flex; flex-direction: column; gap: var(--sp-2); border-top: 1px solid var(--c-line); padding-top: var(--sp-2); }
+.rc__h { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.rc__active { margin: 0; font-size: var(--fs-md); overflow-wrap: anywhere; border-left: 2px solid var(--c-owner, var(--c-accent)); padding-left: var(--sp-2); }
+
+/* the commitment form */
+.cf { display: flex; flex-direction: column; gap: var(--sp-2); }
+.cf__text textarea { min-height: 3.2em; }
+.cf__choices { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.cf__set { min-width: 0; }
+
+/* the next step (Today stage 3 and the commitments panel) */
+.dnx { display: flex; flex-direction: column; gap: var(--sp-1); border-left: 2px solid var(--c-owner, var(--c-accent)); padding-left: var(--sp-2); min-width: 0; }
+.dnx > p { margin: 0; overflow-wrap: anywhere; }
+.dnx__k { font-size: var(--fs-md); }
+.dnx__text { font-size: var(--fs-md); color: var(--c-text); }
+.dnx__ev, .dnx__src { font-size: var(--fs-sm); }
+.dnx__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: var(--sp-1) 0 0; }
+.dnx__acts > button { min-height: 44px; }
+.dnx__more { font-size: var(--fs-sm); }
+.dnx__more > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.dnx--none { border-left-color: var(--c-line); }
+@media (max-width: 599px) { .dnx__acts > .tdy-act { flex: 1 1 40%; } }
+
+/* Insights › Discipline › Commitments */
+.cm { display: flex; flex-direction: column; gap: var(--sp-3); }
+.cm > p, .cm > h3 { margin: 0; }
+.cm__h { font-size: var(--fs-md); font-weight: var(--fw-semibold); border-top: 1px solid var(--c-line); padding-top: var(--sp-3); }
+.cm__next { padding: var(--sp-2) 0; }
+.cm__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.cm-item { display: flex; flex-direction: column; gap: var(--sp-1); border-left: 2px solid var(--c-owner, var(--c-accent)); padding-left: var(--sp-2); min-width: 0; }
+.cm-item > p { margin: 0; overflow-wrap: anywhere; }
+.cm-item__t { font-size: var(--fs-md); }
+.cm-item--past { border-left-color: var(--c-line); }
+.cm__counts { font-size: var(--fs-md); overflow-wrap: anywhere; }
+.cm__months { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
+.cm__rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+/* a wrapping row (not a grid): at 200% text on a 320 px phone two no-wrap cells would widen a grid past the screen */
+.cm-row { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: baseline; padding: var(--sp-2) 0 var(--sp-2) var(--sp-2); border-left: 2px solid var(--c-line-strong); border-bottom: 1px solid var(--c-line); min-width: 0; }
+/* the answer word carries the meaning — never the P&L colours (financial / UX review) */
+.cm-row--followed, .cm-row--not_followed { border-left-color: var(--c-owner, var(--c-accent)); }
+.cm-row__day { font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+.cm-row__ans { font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.cm-row__text { flex: 1 1 100%; font-size: var(--fs-md); overflow-wrap: anywhere; min-width: 0; }
+.cm-row__note { flex: 1 1 100%; font-size: var(--fs-sm); overflow-wrap: anywhere; min-width: 0; }
+.cm-row__ev { flex: 1 1 100%; overflow-wrap: anywhere; min-width: 0; }
+.cm__earlier select { min-height: 44px; max-width: 100%; }

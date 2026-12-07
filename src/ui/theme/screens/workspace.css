@@ -1,0 +1,7 @@
+/* V1.5 screen layer: shared workspace context bar and drill-down. Semantic tokens only (src/ui/theme/tokens.css). */
+
+/* a drill-down filter (e.g. one trading date opened from Insights): always visible, says how many records it hides */
+.ex-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin: var(--sp-2) 0; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--c-accent); border-radius: var(--r-pill); background: var(--c-accent-soft); font-size: var(--fs-sm); }
+.ex-filter__chip { min-width: 0; overflow-wrap: anywhere; }
+.ex-filter button.ex-filter__clear { font-size: var(--fs-sm); }
+@media (max-width: 599px) { .ex-filter { border-radius: var(--r-card); } }

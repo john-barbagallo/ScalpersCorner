@@ -1,0 +1,235 @@
+/* V1.5 screen layer: Check (SessionCheckView.jsx and session step components). Semantic tokens only (src/ui/theme/tokens.css). */
+
+/* ---- hierarchy: the Session status column is FIRST in reading order (phones: top of the page). Wide screens put it
+   in the right-hand column, sticky, scrolling on its own when taller than the viewport. ---- */
+.sc-summary { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.sc-summary .cc { margin-bottom: 0; }
+@media (min-width: 901px) {
+  .sc-grid > .sc-steps { grid-column: 1; grid-row: 1; }
+  .sc-grid > .sc-summary {
+    grid-column: 2; grid-row: 1;
+    max-height: calc(100vh - var(--header-live, var(--header-h)) - var(--sp-5));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+}
+@media (max-width: 900px) {
+  .sc-grid { gap: var(--sp-3); }
+}
+
+/* ---- overall status: compact, left-aligned, one box (no large dashed banner) ---- */
+.verdict--compact { text-align: left; padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-3); border-width: 1px; border-left-width: 4px; border-style: solid; }
+.verdict--compact.verdict--incomplete { border-style: solid; border-color: var(--c-line); border-left-color: var(--c-warn); background: var(--c-warn-soft); }
+.verdict--compact.verdict--failed { border-color: var(--c-line); border-left-color: var(--c-neg); background: var(--c-neg-soft); }
+.verdict--compact.verdict--complete { border-color: var(--c-line); border-left-color: var(--c-pos); background: var(--c-pos-soft); }
+.verdict--compact .verdict__value { font-size: var(--fs-xl); margin-top: 0; }
+.verdict--compact.verdict--incomplete .verdict__value { color: var(--c-text); }
+.verdict--compact .verdict__counts { font-size: var(--fs-sm); margin-top: var(--sp-1); }
+.verdict--compact .verdict__advisory { margin-top: var(--sp-2); padding-top: var(--sp-2); border-top-color: var(--c-line); }
+
+/* ---- the one next-action button ---- */
+.sc-next { margin: 0 0 var(--sp-3); }
+.sc-next__btn { width: 100%; min-height: var(--h-touch); justify-content: center; text-align: center; white-space: normal; overflow-wrap: normal; hyphens: auto; }
+
+.sc-summary__h { margin: 0 0 var(--sp-2); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--c-muted); }
+.sc-summary .sc-actions { margin-top: var(--sp-3); }
+
+/* ---- limits, risk & plan inside the status column: one column of flat sections, not three mini tiles ---- */
+.sc-summary .cc__head { margin-bottom: var(--sp-2); }
+.sc-summary .cc__h { font-size: var(--fs-md); }
+.sc-summary .cc__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sc-summary .cc__col { background: transparent; border: 0; border-radius: 0; padding: var(--sp-3) 0; border-top: 1px solid var(--c-line); }
+.sc-summary .cc__col:first-child { border-top: 0; padding-top: 0; }
+.sc-summary .cc__col:last-child { padding-bottom: 0; }
+
+/* ---- "How this check works": the long rules, closed by default ---- */
+.sc-how { margin: 0 0 var(--sp-3); font-size: var(--fs-sm); color: var(--c-muted); }
+.sc-how > summary { display: list-item; min-height: var(--h-touch); line-height: var(--h-touch); color: var(--c-text); font-weight: var(--fw-semibold); cursor: pointer; } /* keeps the disclosure triangle */
+/* 2026-11-14 (Session Check V3 gate): the post-session import entry, one quiet line under "How this check works" -
+   a link, not an alert or a step (it never competes with the status strip's restriction warning) */
+.sc-after-import { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-1); margin: calc(-1 * var(--sp-2)) 0 var(--sp-3); font-size: var(--fs-sm); color: var(--c-muted); }
+.sc-after-import__k { font-weight: var(--fw-semibold); color: var(--c-text); }
+.sc-after-import .sc-link-btn { min-height: var(--h-touch); margin-left: 0; }
+.sc-after-import--acts { row-gap: var(--sp-2); column-gap: var(--sp-2); margin-top: 0; } /* window shut: the actions are buttons */
+.sc-how > p { margin: 0 0 var(--sp-2); max-width: 70ch; }
+
+/* V1.5 integration pass: one representation per status on a phone.
+   The step strip is a single compact row (state icons + short names, still the jump links); the session-check list
+   under the overall status reads as a list, not a stack of boxed cards; reasons stay visible, in secondary text. */
+@media (max-width: 599px) {
+  .sc-progress { margin-bottom: var(--sp-2); }
+  .sc-progress ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-1); } /* the list is the grid (index.css splits it in 2 below 560px) */
+  .sc-progress a, .sc-progress button { min-height: var(--h-touch); padding: var(--sp-1); flex-direction: column; justify-content: center; align-items: center; gap: 2px; text-align: center; }
+  .sc-progress__n { display: none; }
+  .sc-progress__label { font-size: var(--fs-xs); line-height: 1.15; overflow-wrap: anywhere; }
+  .sc-summary .verdict__label { display: none; }
+  .sc-summary .verdict__advisory { font-size: var(--fs-xs); }
+}
+.sc-summary .gate-list { gap: 0; }
+.sc-summary .gate-list .gate { border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: transparent; padding: var(--sp-2) 0; }
+.sc-summary .gate-list .gate:first-child { border-top: 0; }
+.sc-summary .gate__reason { font-size: var(--fs-sm); color: var(--c-muted); }
+.sc-limits { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+
+/* V1.7 the past session from the CSV: one closed section after the steps (review only, never part of the check) */
+.sc-past { padding: 0; }
+.sc-past > .sc-past__sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); padding: var(--sp-3) var(--sp-4); min-height: 44px; cursor: pointer; list-style-position: inside; }
+.sc-past__t, .panel h2.sc-past__t { display: inline; margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--c-text); letter-spacing: 0; text-transform: none; }
+.sc-past__line { font-size: var(--fs-sm); color: var(--c-muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 0; }
+.sc-past__badge { font-size: var(--fs-xs); color: var(--c-csv); }
+.sc-past[open] > .sc-past__sum { border-bottom: 1px solid var(--c-line); }
+.sc-past > .aftr { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+/* the owner's last note: their words, set apart from the check's own lines */
+.sc-lesson { margin: 0; font-size: var(--fs-sm); color: var(--c-text); overflow-wrap: anywhere; border-left: 2px solid var(--c-line-strong); padding-left: var(--sp-2); }
+.sc-lesson__k { color: var(--c-muted); }
+.sc-lesson__src { color: var(--c-muted); font-size: var(--fs-xs); }
+
+/* V1.9 the owner's commitment for this session — the same quiet block as the last note; display only */
+.sc-commit { margin: 0; }
+.sc-commit__p { border-left-color: var(--c-owner, var(--c-accent)); }
+.sc-commit__one { display: block; margin: 2px 0; }
+.sc-commit__k { color: var(--c-text); font-weight: var(--fw-semibold); }
+
+/* ======================================================================================================================
+   SESSION CHECK V3 (2026-11-14): one step at a time. Phones: step list, safety strip, the step, then the status column.
+   Tablets: step list across the top, the step beside the sticky status column. Wide screens: a step rail, the step, and
+   the status column. Every step stays mounted; only the active one is shown (nothing typed depends on which is shown).
+   ====================================================================================================================== */
+.sc--v3 .sc-step--inactive { display: none; }
+.sc--v3 .sc-grid--v3 {
+  display: grid; gap: var(--sp-3); align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nav" "main" "aside";
+}
+.sc--v3 .sc-grid--v3 > .sc-stepper { grid-area: nav; min-width: 0; }
+.sc--v3 .sc-grid--v3 > .sc-steps { grid-area: main; min-width: 0; scroll-margin-top: calc(var(--header-live, var(--header-h)) + var(--sp-2)); }
+.sc--v3 .sc-grid--v3 > .sc-summary { grid-area: aside; }
+.sc--v3 .sc-steps:focus { outline: none; }
+@media (min-width: 901px) {
+  .sc--v3 .sc-grid--v3 { grid-template-columns: minmax(0, 1fr) minmax(290px, 350px); grid-template-areas: "nav nav" "main aside"; gap: var(--sp-4); }
+  .sc--v3 .sc-grid--v3 > .sc-summary { position: sticky; top: calc(var(--header-live, var(--header-h)) + var(--sp-3)); }
+}
+@media (min-width: 1240px) {
+  .sc--v3 .sc-grid--v3 { grid-template-columns: 210px minmax(0, 1fr) minmax(300px, 360px); grid-template-areas: "nav main aside"; }
+  .sc--v3 .sc-grid--v3 > .sc-stepper { position: sticky; top: calc(var(--header-live, var(--header-h)) + var(--sp-3)); }
+  .sc--v3 .sc-stepper ol { grid-template-columns: minmax(0, 1fr); }
+  .sc--v3 .sc-stepper button { min-height: 56px; }
+}
+
+/* ---- the step list ---- */
+.sc-stepper ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+.sc-stepper button {
+  width: 100%; min-height: var(--h-touch); display: flex; align-items: center; gap: var(--sp-2); text-align: left;
+  padding: var(--sp-2); border: 1px solid var(--c-line); border-radius: var(--r-ctl); background: var(--c-surface-1); color: var(--c-text);
+  font: inherit; cursor: pointer; touch-action: manipulation;
+}
+.sc-stepper button:hover { border-color: var(--c-accent); }
+.sc-stepper button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.sc-stepper__item--current button { border-color: var(--c-accent); background: var(--c-accent-soft); box-shadow: inset 3px 0 0 var(--c-accent); }
+.sc-stepper__n {
+  flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-pill);
+  border: 2px solid var(--c-line-strong); font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.sc-stepper__item--pass .sc-stepper__n { border-color: var(--c-pos); color: var(--c-pos); }
+.sc-stepper__item--fail .sc-stepper__n { border-color: var(--c-neg); color: var(--c-neg); }
+.sc-stepper__item--incomplete .sc-stepper__n { border-color: var(--c-warn); border-style: dashed; color: var(--c-text); }
+.sc-stepper__item--wait .sc-stepper__n { border-color: var(--c-warn); color: var(--c-warn); }
+.sc-stepper__item--current .sc-stepper__n { background: var(--c-accent); border-color: var(--c-accent); border-style: solid; color: var(--c-on-accent); }
+.sc-stepper__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.sc-stepper__full { font-weight: 600; font-size: var(--fs-md); overflow-wrap: anywhere; }
+.sc-stepper__short { display: none; }
+.sc-stepper__word { font-size: var(--fs-xs); color: var(--c-muted); overflow-wrap: anywhere; }
+.sc-stepper__item--fail .sc-stepper__word { color: var(--c-neg); }
+@media (max-width: 599px) {
+  .sc-stepper ol { gap: var(--sp-1); }
+  .sc-stepper button { flex-direction: column; justify-content: center; gap: 2px; padding: var(--sp-1) 2px; text-align: center; min-height: 52px; }
+  .sc-stepper__full, .sc-stepper__word { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sc-stepper__short { display: block; font-size: var(--fs-xs); font-weight: 600; overflow-wrap: anywhere; }
+  .sc-stepper__item--current button { box-shadow: inset 0 -3px 0 var(--c-accent); }
+}
+
+/* ---- where am I + the safety strip (above every step) ---- */
+.sc-where { margin: 0 0 var(--sp-2); font-size: var(--fs-md); color: var(--c-muted); }
+.sc-where b { color: var(--c-text); }
+.sc-strip { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); align-items: center; margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface-1); font-size: var(--fs-sm); }
+.sc-strip__item { display: inline-flex; flex-wrap: wrap; gap: 0 var(--sp-1); align-items: baseline; padding-left: var(--sp-2); border-left: 3px solid var(--c-line-strong); min-width: 0; overflow-wrap: anywhere; }
+.sc-strip__k { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--c-muted); }
+.sc-strip__item--pass { border-left-color: var(--c-pos); }
+.sc-strip__item--fail { border-left-color: var(--c-neg); }
+.sc-strip__item--incomplete, .sc-strip__item--wait { border-left-color: var(--c-warn); }
+.sc-strip__alert, .sc-strip__warn { flex-basis: 100%; min-height: var(--h-touch); text-align: left; font-weight: 700; border-radius: var(--r-ctl); padding: var(--sp-2) var(--sp-3); cursor: pointer; white-space: normal; }
+.sc-strip__alert { background: var(--c-neg-soft); border: 1px solid var(--c-neg); color: var(--c-text); }
+/* the restriction leads the check (2026-11-14): full width, first under the header, on every step */
+/* Review V2: the three ATR-related numbers said once; today's CSV counts announced on the top line */
+.sc-atr-legend { margin: 0 0 var(--sp-2); }
+.sc-after-import__csv { font-weight: var(--fw-semibold); }
+.sc-restrict-top { display: block; width: 100%; margin: 0 0 var(--sp-3); border-width: 2px; }
+.sc-strip__warn { background: var(--c-warn-soft); border: 1px solid var(--c-warn); color: var(--c-text); }
+
+/* ---- step frame ---- */
+.sc--v3 .sc-step__h:focus { outline: none; }
+.sc--v3 .sc-step__h:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.sc-step__lead { margin: 0 0 var(--sp-3); color: var(--c-muted); font-size: var(--fs-md); max-width: 70ch; }
+.sc-stepnav { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--c-line); }
+.sc-stepnav button { min-height: var(--h-touch); white-space: normal; touch-action: manipulation; }
+.sc-stepnav__next { margin-left: auto; }
+@media (max-width: 599px) {
+  .sc-stepnav { flex-direction: column-reverse; align-items: stretch; }
+  .sc-stepnav__next, .sc-stepnav__back { width: 100%; justify-content: center; margin: 0; }
+}
+
+/* ---- Mindset: ratings ---- */
+.sc-rates { display: grid; gap: var(--sp-3); }
+.sc-rate { margin: 0; min-width: 0; padding: var(--sp-2) var(--sp-3) var(--sp-3); border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface-1); }
+.sc-rate--blocking { border-color: var(--c-neg); background: var(--c-neg-soft); }
+.sc-rate__legend { padding: 0 var(--sp-1); font-weight: 700; font-size: var(--fs-base); }
+.sc-rate__rule { font-weight: 400; color: var(--c-muted); font-size: var(--fs-sm); }
+.sc-rate__opts { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--sp-1); margin-top: var(--sp-2); }
+.sc-rate__opt { position: relative; display: grid; place-items: center; min-height: var(--h-touch); border: 1px solid var(--c-control-border); border-radius: var(--r-ctl);
+  background: var(--c-surface-2); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; }
+.sc-rate__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sc-rate__opt:hover { border-color: var(--c-accent); }
+.sc-rate__opt:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.sc-rate__opt--on { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent); }
+.sc-rate__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin-top: var(--sp-2); font-size: var(--fs-sm); }
+.sc-rate__val { font-weight: 600; }
+.sc-rate__block { color: var(--c-neg); font-weight: 600; }
+.sc-rate__clear { margin-left: auto; }
+@media (max-width: 599px) { .sc-rate__opts { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.sc-blocking { margin: var(--sp-3) 0 0; padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--c-neg); background: var(--c-neg-soft); border-radius: var(--r-sm); }
+
+/* ---- the summary ---- */
+.sc-final__overall { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border-left: 4px solid var(--c-warn); background: var(--c-warn-soft); border-radius: var(--r-sm); overflow-wrap: anywhere; }
+.sc-final__overall--complete { border-left-color: var(--c-pos); background: var(--c-pos-soft); }
+.sc-final__overall--failed { border-left-color: var(--c-neg); background: var(--c-neg-soft); }
+.sc-final__rows, .sc-final__acts { list-style: none; margin: 0; padding: 0; }
+.sc-final__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-2); align-items: start; padding: var(--sp-2) 0; border-top: 1px solid var(--c-line); }
+.sc-final__row:first-child { border-top: 0; }
+.sc-final__row--pass .sc-final__icon { color: var(--c-pos); }
+.sc-final__row--fail .sc-final__icon { color: var(--c-neg); }
+.sc-final__row--incomplete .sc-final__icon, .sc-final__row--wait .sc-final__icon { color: var(--c-warn); }
+.sc-final__name, .sc-final__line { margin: 0; overflow-wrap: anywhere; }
+.sc-final__line { font-size: var(--fs-sm); color: var(--c-muted); }
+.sc-final__word { font-size: var(--fs-sm); color: var(--c-muted); }
+.sc-final__row--fail .sc-final__word { color: var(--c-neg); font-weight: 600; }
+.sc-final__edit { min-height: var(--h-touch); }
+.sc-final__h { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-md); }
+.sc-final__act { padding: var(--sp-1) 0 var(--sp-1) var(--sp-3); border-left: 3px solid var(--c-warn); margin-bottom: var(--sp-2); overflow-wrap: anywhere; }
+.sc-final__act--blocked { border-left-color: var(--c-neg); }
+.sc-final__act--wait { border-left-color: var(--c-line-strong); }
+.sc-final__after, .sc-final__advisory, .sc-final__none { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); }
+.sc-final__advisory { color: var(--c-muted); }
+.sc-past-wrap { margin-top: var(--sp-3); }
+.sc-strip__close { color: var(--c-warn); }
+/* a11y review (2026-11-14): no scroll anchoring while steps swap (H1); 44px rating buttons at 320 (M1); short step labels
+   never break mid-word and the number grows with text size (L1) */
+.sc--v3 .sc-steps { overflow-anchor: none; }
+@media (max-width: 599px) {
+  .sc-rate { padding-left: var(--sp-2); padding-right: var(--sp-2); }
+  .sc-rate__opts { gap: 3px; }
+  .sc-stepper__short { overflow-wrap: normal; word-break: keep-all; font-size: var(--fs-xs); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sc-stepper li, .sc-stepper button { min-width: 0; }
+  .sc-stepper button { overflow: hidden; }
+}
+.sc-stepper__n { width: 1.75em; height: 1.75em; }

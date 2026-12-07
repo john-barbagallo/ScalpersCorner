@@ -1,0 +1,133 @@
+/* V1.5 screen layer: Journal (JournalPanel, CsvExecutions, JournalSync). Semantic tokens only (src/ui/theme/tokens.css). */
+
+/* ───────────── Journal › CSV trades (CsvExecutions) ───────────── */
+.ex-trades .ex-source { margin: var(--sp-1) 0 var(--sp-2); }
+.ex-tools { display: grid; gap: var(--sp-1) var(--sp-3); align-items: start; }
+.ex-tools .ex-search { margin: 0; }
+.ex-tools .ex-legend { margin: 0; }
+.ex-legend > summary { min-height: var(--h-ctl-sm); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.ex-legend > .ex-note { margin: 0 0 var(--sp-2); }
+@media (min-width: 720px) {
+  .ex-tools { grid-template-columns: minmax(0, 1fr) auto; }
+  .ex-tools .ex-legend[open] { grid-column: 1 / -1; }
+}
+
+/* a trading date: date · trips, gross on the right, then its status mix (once per group, never per row) */
+.ex-trades .ex-group { margin-top: var(--sp-2); }
+.ex-trades .ex-group__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); min-height: var(--h-touch); align-items: baseline; }
+.ex-group__day { min-width: 0; font-size: var(--fs-md); }
+.ex-group__mix { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--c-muted); overflow-wrap: anywhere; }
+.ex-group__mix:empty { display: none; }
+.ex-trades .ex-list { padding: 0 0 var(--sp-1); }
+
+/* a round trip: one dense, aligned row (time · trade · prices · gross); the detail opens on request */
+.ex-trades .ex-trip { padding: 0; border-top: 1px solid var(--c-line); }
+.ex-trip__row { display: flex; align-items: stretch; min-width: 0; }
+button.ex-trip__btn {
+  --btn-h: var(--h-touch);
+  flex: 1 1 auto; min-width: 0; display: grid; align-items: baseline; text-align: left;
+  grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'what what gross' 'time px tags';
+  gap: 0 var(--sp-2); padding: var(--sp-2) var(--sp-3); border: 0; border-radius: 0; background: none;
+  font-size: var(--fs-sm); font-weight: var(--fw-regular); line-height: var(--lh-tight);
+}
+button.ex-trip__btn:hover:not(:disabled) { background: var(--c-surface-3); }
+button.ex-trip__btn:focus-visible { outline: 2px solid var(--c-focus); outline-offset: -2px; }
+.ex-trip__time { grid-area: time; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-trip__what { grid-area: what; min-width: 0; overflow-wrap: anywhere; }
+.ex-trip__px { grid-area: px; color: var(--c-muted); font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.ex-trip__gross { grid-area: gross; text-align: right; }
+.ex-trip__tags { grid-area: tags; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1); margin: 0; }
+.ex-trip--open { background: var(--c-surface-3); }
+.ex-trip__enrich { flex: none; align-self: center; padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+@media (min-width: 720px) {
+  button.ex-trip__btn { grid-template-columns: minmax(10rem, 1.2fr) 5rem minmax(9rem, 1fr) minmax(0, 1fr) 6.5rem; grid-template-areas: 'what time px tags gross'; align-items: center; }
+  .ex-trip__tags { justify-content: flex-start; }
+}
+
+/* the compact tags: short words, a coloured edge; the legend says what each means */
+.ex-tag { display: inline-block; font-size: var(--fs-xs); font-weight: var(--fw-medium); line-height: 1.3; padding: 1px var(--sp-2); border-radius: var(--r-pill); border: 1px solid var(--c-line-strong); color: var(--c-text); white-space: nowrap; }
+.ex-tag--proven, .ex-tag--enriched { border-color: var(--c-pos); }
+.ex-tag--owner { border-color: var(--c-owner); color: var(--c-owner); }
+.ex-tag--check, .ex-tag--journal { border-color: var(--c-warn); background: var(--c-warn-soft); }
+.ex-tag--edge, .ex-tag--provisional, .ex-tag--ineligible { border-color: var(--c-neg); background: var(--c-neg-soft); }
+.ex-tag--device { border-style: dashed; }
+.ex-legend dt .ex-tag { white-space: normal; }
+
+.ex-trip__detail { padding: 0 var(--sp-3) var(--sp-3); }
+.ex-detail { margin: 0; display: grid; gap: var(--sp-1); font-size: var(--fs-sm); }
+.ex-detail > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--sp-2); }
+.ex-detail dt { color: var(--c-muted); }
+.ex-detail dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ex-detail .ex-chip { margin-right: var(--sp-1); }
+@media (max-width: 419px) { .ex-detail > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* ───────────── Journal › Entries (JournalPanel) ───────────── */
+.jr-csvtodo { padding: var(--sp-2) var(--sp-3); }
+.jr-csvtodo__bar { display: grid; gap: var(--sp-1) var(--sp-3); align-items: center; }
+.jr-csvtodo p.jr-csvtodo__lead { margin: 0; }
+.jr-csvtodo__why { color: var(--c-muted); }
+.jr-csvtodo__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.jr-csvtodo .jr-csvtodo__actions button { margin: 0; }
+@media (min-width: 900px) { .jr-csvtodo__bar { grid-template-columns: minmax(0, 1fr) auto; } }
+.journal-panel .jr-list { gap: var(--sp-1); }
+.journal-panel .jr__head { gap: 2px; padding: var(--sp-2) var(--sp-3); }
+.journal-panel .jr-day { margin-bottom: var(--sp-3); }
+.journal-panel .jr-day__h { font-size: var(--fs-md); margin: var(--sp-3) 0 var(--sp-2); }
+.journal-panel .jr__result { margin-left: auto; }
+.journal-panel .jr-totals { font-size: var(--fs-sm); }
+
+/* ───────────── Journal sync ───────────── */
+.jsync__flatline { margin: 0; font-size: var(--fs-sm); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-2); }
+.jsync__more > summary { min-height: var(--h-ctl-sm); display: flex; align-items: center; color: var(--c-accent); font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+.jsync__more[open] > summary { margin-bottom: var(--sp-1); }
+.jsync__more { display: grid; gap: var(--sp-1); }
+.jsync__flat-h:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.jsync__flat, .jsync__flat-h { scroll-margin-top: calc(var(--header-live, var(--header-h)) + var(--sp-4)); }
+/* phones: a row with an Enrich action wraps it onto its own line; tags may wrap (reflow at 320px, WCAG 1.4.10) */
+@media (max-width: 719px) {
+  .ex-trip__row { flex-wrap: wrap; }
+  button.ex-trip__btn { flex: 1 1 100%; min-width: 0; }
+  .ex-trip__enrich { align-self: flex-start; margin: 0 0 var(--sp-2) var(--sp-3); min-height: var(--h-touch); }
+  .ex-tag { white-space: normal; }
+}
+
+/* V1.6 day note (one trading day of one account label; this device only) */
+.dn { display: flex; flex-direction: column; gap: var(--sp-2); }
+.dn__plan { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.dn__plan > legend { padding: 0; margin-bottom: var(--sp-1); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.dn__opt { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 44px; font-size: var(--fs-sm); }
+.dn__text { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
+.dn__text textarea { width: 100%; min-height: 4.5em; font: inherit; }
+.dn__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+
+/* V1.6.1 the day's review (CsvExecutions DayReview): the day's result, then its next actions — one primary at most */
+.ex-dayrev { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-3) 0; padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--c-line); border-left: 3px solid var(--c-accent); border-radius: var(--r-card); background: var(--c-surface-1); }
+.ex-dayrev > * { margin: 0; }
+.ex-dayrev__h { font-size: var(--fs-lg); font-weight: var(--fw-semibold); line-height: 1.3; overflow-wrap: anywhere; }
+.ex-dayrev__figs { font-size: var(--fs-md); color: var(--c-muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ex-dayrev__gross { font-size: var(--fs-2xl); font-weight: var(--fw-bold); }
+.ex-dayrev .ex-money { white-space: normal; overflow-wrap: anywhere; } /* larger text: a figure wraps rather than run off the screen */
+.ex-dayrev__meta b { color: var(--c-text); }
+.ex-dayrev__note { font-size: var(--fs-md); color: var(--c-text); }
+.ex-dayrev__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.ex-dayrev__acts > button { min-height: 44px; }
+.ex-dayrev__scope { flex: 1 1 14rem; min-width: 0; }
+
+/* V1.7 the day's findings: what the CSV shows, each with its exact trades */
+.ex-find { display: flex; flex-direction: column; gap: var(--sp-2); border-top: 1px solid var(--c-line); padding-top: var(--sp-2); }
+.ex-find > * { margin: 0; }
+.ex-find__h { font-size: var(--fs-md); font-weight: var(--fw-semibold); margin: 0; }
+.ex-find__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.ex-find__item { display: flex; flex-direction: column; gap: var(--sp-1); padding-left: var(--sp-2); border-left: 2px solid var(--c-accent); min-width: 0; }
+.ex-find__item > p { margin: 0; overflow-wrap: anywhere; }
+.ex-find__t { font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--c-text); }
+.ex-find__d { font-size: var(--fs-sm); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.ex-find__warn { color: var(--c-warn); }
+.ex-find__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.ex-find__acts > button { min-height: 44px; }
+.ex-setups { display: flex; flex-direction: column; gap: var(--sp-1); border-top: 1px dashed var(--c-line); padding-top: var(--sp-2); }
+.ex-setups > p { margin: 0; overflow-wrap: anywhere; }
+.ex-setups__t { font-size: var(--fs-sm); color: var(--c-text); }
+.ex-filter--find { margin-top: var(--sp-2); }
+.dn__ctx { margin: 0 0 var(--sp-2); }

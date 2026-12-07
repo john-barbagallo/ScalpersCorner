@@ -1,0 +1,118 @@
+/* V1.5 screen layer: Insights (ExecutionPanel and the Discipline panels). Semantic tokens only (src/ui/theme/tokens.css). */
+
+/* Level 1: the scope line, then the key figures */
+.ex-panel > .ex-source { margin: var(--sp-1) 0 var(--sp-2); }
+.ex-panel .ex-scope { color: var(--c-muted); margin-bottom: var(--sp-2); }
+.ex-panel .ex-scope b { color: var(--c-text); }
+.ex-panel .ex-kpis { gap: var(--sp-2); }
+.ex-panel .ex-kpi { padding: var(--sp-2) var(--sp-3); }
+.ex-panel .ex-kpi__v { font-size: var(--fs-xl); line-height: var(--lh-tight); }
+@media (min-width: 1100px) { .ex-panel .ex-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+/* Larger text (200% at 320px): a figure never spills out of its tile or off the screen (V1.6 release ruling). The row
+   keeps its designed 2 / 3 / 6 columns while a tile is at least 7rem wide; when larger text makes 7rem wider than
+   that, the row takes fewer, wider tiles. A figure wider than a whole row wraps rather than run off-screen. */
+.ex-panel .ex-kpis { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(7rem, calc((100% - var(--sp-2)) / 2 - 0.5px))), 1fr)); }
+@media (min-width: 720px) { .ex-panel .ex-kpis { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(7rem, calc((100% - 2 * var(--sp-2)) / 3 - 0.5px))), 1fr)); } }
+@media (min-width: 1100px) { .ex-panel .ex-kpis { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(7rem, calc((100% - 5 * var(--sp-2)) / 6 - 0.5px))), 1fr)); } }
+.ex-panel .ex-kpi__v.ex-money { white-space: normal; }
+
+.ex-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-3); }
+.ex-actions .lab-btn { --btn-h: var(--h-ctl); }
+
+/* the long explanations, on request */
+.ex-more { margin-top: var(--sp-2); }
+.ex-more > summary { min-height: var(--h-ctl-sm); display: flex; align-items: center; color: var(--c-accent); font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+.ex-more > .ex-note:first-of-type { margin-top: var(--sp-1); }
+.ex-method { margin-top: var(--sp-3); }
+
+/* Level 2: each trading date opens its trades in Journal › CSV trades */
+.ex-panel .ex-day__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: baseline; }
+.ex-panel .ex-day__top .ex-money { text-align: right; }
+.ex-panel button.ex-day__open { grid-column: 1 / -1; justify-self: start; font-size: var(--fs-sm); }
+@media (min-width: 600px) {
+  .ex-panel .ex-day__top { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .ex-panel button.ex-day__open { grid-column: auto; justify-self: end; }
+}
+
+/* V1.6 Insights › Patterns: a topic switch, groups that open their trades, the up / down session table, reliability */
+.pt-topics { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-1); }
+.pt-panel .ex-bucket.pt-group { grid-template-columns: minmax(0, 1fr) auto; }
+.pt-panel button.pt-open { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 600px) {
+  .pt-panel .ex-bucket.pt-group { grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; }
+  .pt-panel .ex-bucket.pt-group > .ex-money, .pt-panel .ex-bucket.pt-group > .ex-sub { grid-column: 1 / 3; }
+  .pt-panel button.pt-open { grid-column: 3; grid-row: 1 / span 2; justify-self: end; align-self: center; }
+}
+.pt-table-wrap { max-width: 100%; }
+.pt-table thead th { overflow-wrap: normal; }
+.pt-topics__label { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-muted); align-self: center; }
+.pt-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.pt-table th, .pt-table td { padding: var(--sp-1) var(--sp-2); border-top: 1px solid var(--c-line); text-align: right; vertical-align: top; }
+.pt-table thead th { border-top: none; color: var(--c-muted); font-weight: var(--fw-semibold); }
+.pt-table th[scope="row"] { text-align: left; font-weight: var(--fw-regular, 400); color: var(--c-text); overflow-wrap: anywhere; }
+.pt-rel { list-style: none; margin: 0; padding: 0; }
+.pt-rel__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--c-line); }
+.pt-rel__item:first-child { border-top: none; }
+.pt-rel__why { grid-column: 1 / -1; margin: 0; }
+.pt-rel__tag { white-space: normal; text-align: center; }
+.pt-rel__tag--reliable { border-color: var(--c-pos); }
+.pt-rel__tag--building { border-color: var(--c-warn); background: var(--c-warn-soft); }
+.pt-rel__tag--unavailable { border-style: dashed; }
+
+/* Insights layer tabs: short labels on phones (the long label stays the accessible name) */
+@media (max-width: 599px) {
+  .seg-tabs .tabs__tab { position: relative; }
+  .seg-tabs .tabs__long { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .seg-tabs .tabs__short { display: inline; }
+  /* the three Insights layers wrap rather than scroll out of sight (WebKit counted the hidden scroll as page width) */
+  .seg-tabs[aria-label='Insight layers'] { flex-wrap: wrap; overflow-x: visible; }
+}
+
+/* V2.4 Insights › Trading intelligence: statement first, then the groups, what was left out, and the sessions */
+.in-panel .ex-card + .ex-card, .in-panel .in-cmp { margin-top: var(--sp-3); }
+.in-statement { margin: 0 0 var(--sp-2); line-height: var(--lh-body, 1.5); }
+.in-statement--association { font-weight: var(--fw-semibold); }
+.in-statement--insufficient, .in-statement--empty { color: var(--c-muted); }
+.in-findings { margin: var(--sp-1) 0 var(--sp-2); padding-left: 1.25rem; }
+.in-findings > li + li { margin-top: var(--sp-2); }
+.in-table th[scope="row"] { min-width: 7rem; }
+.in-panel .pt-table-wrap { overflow-x: auto; }
+.in-reasons { margin: var(--sp-1) 0 0; padding-left: 1.25rem; font-size: var(--fs-sm); }
+.in-reasons > li + li { margin-top: var(--sp-1); }
+.in-group-actions { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); align-items: center; }
+.in-drill { width: 100%; }
+.in-sessions { list-style: none; margin: var(--sp-1) 0 0; padding: 0; }
+.in-session { border-top: 1px solid var(--c-line); padding: var(--sp-2) 0; }
+.in-session__head { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: baseline; }
+.in-facts { display: grid; grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr); gap: 2px var(--sp-3); margin: var(--sp-1) 0 0; font-size: var(--fs-sm); }
+.in-facts > div { display: contents; }
+.in-facts dt { color: var(--c-muted); }
+.in-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 380px) { .in-facts { grid-template-columns: minmax(0, 1fr); } .in-facts dd { margin-bottom: var(--sp-1); } }
+
+/* narrow screens: each group is a small stack of "label  value" lines (the table stays a table for screen readers) */
+@media (max-width: 560px) {
+  .in-table--groups thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .in-table--groups, .in-table--groups tbody, .in-table--groups tr { display: block; width: 100%; }
+  .in-table--groups tr { border-top: 1px solid var(--c-line); padding: var(--sp-1) 0; }
+  .in-table--groups th[scope="row"] { display: block; border: none; padding: 0 0 2px; font-weight: var(--fw-semibold); }
+  .in-table--groups td { display: flex; justify-content: space-between; gap: var(--sp-3); border: none; padding: 1px 0; }
+  .in-table--groups td::before { content: attr(data-label); color: var(--c-muted); text-align: left; }
+}
+.in-statement { font-size: var(--fs-base); }
+
+/* UX review: alt text keeps the visual label out of the accessible name where supported (the cell has its column header) */
+@media (max-width: 560px) { .in-table--groups td::before { content: attr(data-label); content: attr(data-label) / ""; } }
+.in-panel .in-sub { margin: 0; }
+.in-panel .in-define { margin-top: 0; }
+.in-session__date { font-size: var(--fs-base); margin: 0; font-weight: var(--fw-semibold); }
+.in-panel details > summary { min-height: var(--h-touch); }
+.in-coverage > summary { color: var(--c-text); font-weight: var(--fw-regular, 400); }
+.in-cmp--waiting .in-statement { margin-bottom: var(--sp-1); }
+
+/* blind run (375px): a stacked group table never runs past the card edge */
+@media (max-width: 560px) {
+  .in-table--groups { width: 100%; max-width: 100%; box-sizing: border-box; table-layout: fixed; }
+  .in-table--groups th[scope="row"], .in-table--groups td { box-sizing: border-box; max-width: 100%; padding-left: 0; padding-right: 0; min-width: 0; }
+  .in-table--groups td > * , .in-table--groups td { overflow-wrap: anywhere; }
+}

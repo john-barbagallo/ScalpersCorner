@@ -1,0 +1,149 @@
+/*! IBM Plex Sans (c) 2017 IBM Corp. - SIL Open Font License 1.1 (src/ui/theme/fonts/IBM-Plex-OFL.txt, shipped as /fonts/IBM-Plex-OFL.txt).
+    IBM's own unmodified split files from @ibm/plex-sans-variable 1.0.0 (provenance: src/ui/theme/fonts/README.md). */
+/* SCALPERS CORNER DESIGN TOKENS — Concept C "Clean Financial Workspace" (owner + review approval 2026-11-01).
+   Two layers: PRIMITIVES (raw values, never used by components) and SEMANTIC tokens (what components use).
+   Dark is the default; light is set by <html data-theme="light"> (src/ui/theme/theme.js). Every text token is held at
+   >= 4.5:1 on every surface it sits on (measured in the browser audit). No colour literal belongs outside this file. */
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/IBMPlexSansVar-Roman-Latin1.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/IBMPlexSansVar-Roman-Pi.woff2') format('woff2');
+  unicode-range: U+0E3F, U+2000-200D, U+2010-2012, U+2015-2016, U+2028-2029, U+202F, U+2032-2033, U+203C-203E, U+2042, U+2047-2049, U+2051, U+2053, U+2056, U+2058-205B, U+205D-205E, U+2070, U+2074-2079, U+2080-2089, U+20BC, U+20BE, U+20C0-20C1, U+20C3-20C4, U+2113, U+2116, U+2126, U+212E, U+2150-2151, U+2153-215E, U+2190-2199, U+21A9-21AA, U+21B0-21B3, U+21B6-21B7, U+21BA-21BB, U+21C4, U+21C6, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2236, U+2248, U+2260, U+2264-2265, U+25CA, U+2713, U+274C, U+2B0E-2B11, U+2E3A-2E3B, U+ECE0, U+EFCC, U+FEFF, U+FFFD;
+}
+/* metric-matched fallback while Plex loads (swap without a layout jump) */
+@font-face {
+  font-family: 'Plex Fallback';
+  src: local('Segoe UI'), local('Arial'), local('Helvetica Neue'), local('Roboto');
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
+}
+
+:root {
+  /* ---- primitives ---- */
+  --blue-300: #8fb0ff; --blue-400: #6b95ff; --blue-600: #1f57e6; --blue-700: #1a49c4;
+  --ink-950: #0b0e12; --ink-900: #12161c; --ink-850: #181d25; --ink-800: #1f252e; --ink-750: #242b35; --ink-700: #343d4a;
+  --ink-400: #87919f; --ink-300: #a0aab7; --ink-100: #e7ebf0;
+  --paper-0: #ffffff; --paper-50: #f5f6f8; --paper-100: #f0f2f5; --paper-150: #e7eaef; --paper-200: #e0e4ea; --paper-300: #c9d0da;
+  --slate-600: #5d6774; --slate-700: #4a5563; --slate-950: #0f1620;
+
+  /* ---- semantic: dark (default) ---- */
+  --c-bg: var(--ink-950);
+  --c-surface-1: var(--ink-900);
+  --c-surface-2: var(--ink-850);
+  --c-surface-3: var(--ink-800);
+  --c-line: var(--ink-750);
+  --c-line-strong: var(--ink-700);
+  --c-control-border: #6a7482;           /* inputs, selects, textareas: >= 3:1 on every surface (WCAG 1.4.11) */
+  --c-text: var(--ink-100);
+  --c-muted: var(--ink-300);
+  --c-faint: var(--ink-400);
+  --c-accent: var(--blue-400);            /* Scalpers blue (dark) #6B95FF */
+  --c-accent-hover: var(--blue-300);
+  --c-on-accent: #08101f;
+  --c-accent-soft: #16223b;
+  --c-pos: #3fbf86;
+  --c-neg: #ff6b6b;
+  --c-warn: #e9b649;
+  --c-on-warn: #1a1300;
+  --c-warn-soft: #2b2412;
+  --c-pos-soft: #10291e;
+  --c-neg-soft: #33171a;
+  --c-info-soft: #16202e;
+  --c-owner: #bb9cff;                     /* confirmed by you */
+  --c-csv: #93a9c9;                       /* from your CSV */
+  --c-grade-aplus: #5fd4c4;               /* A+ grade: teal, never the owner-confirmed purple */
+  --c-grade-a: var(--blue-400);
+  --c-grade-b: #e9b649;
+  --c-focus: var(--blue-400);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a0aab7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5L12 15l5.5-5.5'/%3E%3C/svg%3E");
+  --c-scrim: rgb(4 7 12 / 0.62);
+  --c-shadow: rgb(0 0 0 / 0.5);
+  /* Premium Cockpit V1: graphite depth — a faint top highlight and a soft contact shadow, never a glow */
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.035), 0 1px 3px rgb(0 0 0 / 0.38);
+  --shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+
+  /* ---- type (rem: follows the reader's text-size setting) ---- */
+  --font-sans: 'IBM Plex Sans', 'Plex Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --fs-xs: 0.75rem;      /* 12  captions, legends — the floor */
+  --fs-sm: 0.8125rem;    /* 13  table rows, secondary */
+  --fs-md: 0.875rem;     /* 14  controls, dense body */
+  --fs-body: 0.9375rem;  /* 15  body on desktop (16 on phones, below) */
+  --fs-base: 1rem;       /* 16  inputs (no iOS zoom), phone body */
+  --fs-lg: 1.125rem;     /* 18  card titles */
+  --fs-xl: 1.25rem;      /* 20  section titles, secondary figures */
+  --fs-2xl: 1.5rem;      /* 24  page titles, verdicts */
+  --fs-3xl: 2rem;        /* 32  the headline figure */
+  --fs-4xl: 3.25rem;     /* 52  the session clock */
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --lh-text: 1.5; --lh-tight: 1.25;
+
+  /* ---- space, shape, size, layers, motion ---- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --r-sm: 4px; --r-ctl: 6px; --r-card: 10px; --r-pill: 999px;
+  --h-ctl: 40px; --h-ctl-sm: 32px; --h-touch: 44px; --header-h: 56px;
+  --z-raised: 1; --z-sticky: 10; --z-popover: 15; --z-nav: 20; --z-sheet: 30; --z-dialog: 40; --z-toast: 50;
+  --dur-fast: 120ms; --dur: 200ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- legacy names (pre-C rules), mapped onto the semantic layer ---- */
+  --bg: var(--c-bg); --panel: var(--c-surface-1); --panel-2: var(--c-surface-2); --border: var(--c-line);
+  --text: var(--c-text); --muted: var(--c-muted); --accent: var(--c-accent);
+  --go: var(--c-pos); --nogo: var(--c-neg); --gate-pass: var(--c-pos); --gate-fail: var(--c-neg);
+  --aplus: var(--c-grade-aplus); --a: var(--c-grade-a); --b: var(--c-grade-b); --none: var(--c-faint);
+}
+
+/* ---- semantic: light ---- */
+:root[data-theme='light'] {
+  --c-bg: var(--paper-50);
+  --c-surface-1: var(--paper-0);
+  --c-surface-2: var(--paper-100);
+  --c-surface-3: var(--paper-150);
+  --c-line: var(--paper-200);
+  --c-line-strong: var(--paper-300);
+  --c-control-border: #7d8794;
+  --c-text: var(--slate-950);
+  --c-muted: var(--slate-700);
+  --c-faint: var(--slate-600);
+  --c-accent: var(--blue-600);            /* Scalpers blue (light) #1F57E6 */
+  --c-accent-hover: var(--blue-700);
+  --c-on-accent: #ffffff;
+  --c-accent-soft: #e6edfd;
+  --c-pos: #08734a;
+  --c-neg: #c42b2b;
+  --c-warn: #8f5a00;
+  --c-on-warn: #ffffff;
+  --c-warn-soft: #fff2d6;
+  --c-pos-soft: #e3f4ec;
+  --c-neg-soft: #fbe7e7;
+  --c-info-soft: #eaf0fb;
+  --c-owner: #6a3fb5;
+  --c-csv: #45618a;
+  --c-grade-aplus: #0f766e;
+  --c-grade-a: var(--blue-600);
+  --c-grade-b: #8f5a00;
+  --c-focus: var(--blue-600);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5L12 15l5.5-5.5'/%3E%3C/svg%3E");
+  --c-scrim: rgb(15 22 32 / 0.45);
+  --c-shadow: rgb(16 24 40 / 0.12);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 1px rgb(16 24 40 / 0.04);
+  --shadow-overlay: 0 16px 40px rgb(16 24 40 / 0.18);
+  color-scheme: light;
+}
+
+@media (max-width: 599px) { :root { --fs-body: 1rem; } }
+@media (min-width: 600px) and (max-height: 500px) { :root { --header-h: 44px; } }
+@media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur: 0ms; } }

@@ -1,0 +1,1534 @@
+{
+ "unit": {
+  "functions/cors.test.js": {
+   "tests": 2,
+   "names": "2b3f788aa362a303"
+  },
+  "functions/fill-identity.test.js": {
+   "tests": 12,
+   "names": "bf9f82277ba45d23"
+  },
+  "functions/fills-store.test.js": {
+   "tests": 7,
+   "names": "c63fc5e2aa15c254"
+  },
+  "functions/import-off.test.js": {
+   "tests": 19,
+   "names": "53740189194b8fbd"
+  },
+  "functions/members-core.test.js": {
+   "tests": 65,
+   "names": "798ca9a5f9d9309c"
+  },
+  "functions/members-cors.test.js": {
+   "tests": 6,
+   "names": "9d345e520f946a87"
+  },
+  "functions/members-policy.test.js": {
+   "tests": 8,
+   "names": "dc28c30f5275c834"
+  },
+  "functions/no-fault-hooks.test.js": {
+   "tests": 15,
+   "names": "2855c766c7f59422"
+  },
+  "functions/release-holds.test.js": {
+   "tests": 3,
+   "names": "3702cbf28cc9e1c4"
+  },
+  "functions/reset-core.test.js": {
+   "tests": 63,
+   "names": "b2bc39d718653c25"
+  },
+  "functions/reset.test.js": {
+   "tests": 3,
+   "names": "df69191fe6892a7e"
+  },
+  "functions/sc037.test.js": {
+   "tests": 6,
+   "names": "57ac782eb7eee7e1"
+  },
+  "functions/tradovate-core.test.js": {
+   "tests": 41,
+   "names": "910835f2224dfdd3"
+  },
+  "src/account/account-isolation.test.jsx": {
+   "tests": 34,
+   "names": "02e12f220b1cdfcb"
+  },
+  "src/account/balance.test.js": {
+   "tests": 13,
+   "names": "f86656374d4c29bc"
+  },
+  "src/account/brokerStatus.test.js": {
+   "tests": 5,
+   "names": "05981142b2c69714"
+  },
+  "src/account/dayLosses.test.js": {
+   "tests": 11,
+   "names": "8c3c9dfd805541bc"
+  },
+  "src/account/fill-verification.test.js": {
+   "tests": 12,
+   "names": "52da1d6675756809"
+  },
+  "src/account/import-off-counts.test.js": {
+   "tests": 4,
+   "names": "67d8a1de0fedd018"
+  },
+  "src/account/import-reversal.test.js": {
+   "tests": 6,
+   "names": "b1de462a55d3d83b"
+  },
+  "src/account/import.test.js": {
+   "tests": 8,
+   "names": "94713010759ad514"
+  },
+  "src/account/reconcile.test.js": {
+   "tests": 16,
+   "names": "f0d5c610f7a0db2c"
+  },
+  "src/account/reset-counts.test.jsx": {
+   "tests": 32,
+   "names": "cf22566002de9273"
+  },
+  "src/account/sc037-dayLosses.test.js": {
+   "tests": 3,
+   "names": "fe9d70ac8b832590"
+  },
+  "src/account/sizing-safety.test.jsx": {
+   "tests": 30,
+   "names": "5bcaa8e7eec7d5f4"
+  },
+  "src/account/tradeCount.test.js": {
+   "tests": 14,
+   "names": "06a33ec18a0668a3"
+  },
+  "src/auth/authFlows.test.js": {
+   "tests": 14,
+   "names": "3b105e2d8f1689f3"
+  },
+  "src/auth/inviteRules.test.js": {
+   "tests": 17,
+   "names": "0a14ea84a3ce0760"
+  },
+  "src/auth/membersApi.test.js": {
+   "tests": 8,
+   "names": "f5da50e739055709"
+  },
+  "src/backup/deviceNotes.compat.test.js": {
+   "tests": 5,
+   "names": "d0528f5bad872c24"
+  },
+  "src/backup/deviceNotes.test.js": {
+   "tests": 29,
+   "names": "dbb5080d41cb9b41"
+  },
+  "src/backup/restoreDrill.test.js": {
+   "tests": 4,
+   "names": "8e2ee0bba77acd1a"
+  },
+  "src/cloudHistory/boundaryClear.test.js": {
+   "tests": 4,
+   "names": "203444816fc9b2bd"
+  },
+  "src/cloudHistory/codec.test.js": {
+   "tests": 7,
+   "names": "c66a91dbf871fde0"
+  },
+  "src/cloudHistory/conflictText.test.js": {
+   "tests": 5,
+   "names": "08e6bd252e750306"
+  },
+  "src/cloudHistory/indexes.test.js": {
+   "tests": 3,
+   "names": "484383fb5f54abfa"
+  },
+  "src/cloudHistory/integrity.test.js": {
+   "tests": 33,
+   "names": "a9eb4c5b8d017d07"
+  },
+  "src/cloudHistory/integrityReview.test.js": {
+   "tests": 18,
+   "names": "7006281e39cd0386"
+  },
+  "src/cloudHistory/leadership.test.js": {
+   "tests": 5,
+   "names": "1b82f04b3a35e1d1"
+  },
+  "src/cloudHistory/openedCopies.test.js": {
+   "tests": 1,
+   "names": "4f72c7984c88a56f"
+  },
+  "src/cloudHistory/p1.test.js": {
+   "tests": 27,
+   "names": "0c5ebacc946d741e"
+  },
+  "src/cloudHistory/p2.test.js": {
+   "tests": 25,
+   "names": "6782e1ee4ed10e27"
+  },
+  "src/cloudHistory/p3.test.js": {
+   "tests": 39,
+   "names": "b8c58349e82794a0"
+  },
+  "src/cloudHistory/review.test.js": {
+   "tests": 7,
+   "names": "27ef6d6f139348c7"
+  },
+  "src/cloudHistory/sync.test.js": {
+   "tests": 12,
+   "names": "0bd68d67d97c9f72"
+  },
+  "src/dashboard/calendar.test.js": {
+   "tests": 9,
+   "names": "f5b2579f1f7a883d"
+  },
+  "src/dashboard/discipline.test.js": {
+   "tests": 4,
+   "names": "94bda569f5ad6c60"
+  },
+  "src/dashboard/fees.test.js": {
+   "tests": 12,
+   "names": "c4dbc22ff2155a67"
+  },
+  "src/dashboard/model.test.js": {
+   "tests": 19,
+   "names": "f8b3906f90bdc312"
+  },
+  "src/dashboard/perf.test.js": {
+   "tests": 6,
+   "names": "be78ccdc296368bc"
+  },
+  "src/dashboard/range.test.js": {
+   "tests": 8,
+   "names": "4e5d011adc007a00"
+  },
+  "src/discipline/disciplineStore.test.js": {
+   "tests": 16,
+   "names": "d1bc1d51d29f6bcd"
+  },
+  "src/discipline/evidence.test.js": {
+   "tests": 6,
+   "names": "9e82f69ffe0ddd82"
+  },
+  "src/discipline/select.test.js": {
+   "tests": 12,
+   "names": "dab9b19959e9d33b"
+  },
+  "src/engine/evaluate.test.js": {
+   "tests": 9,
+   "names": "2450676016768fe7"
+  },
+  "src/engine/gates.test.js": {
+   "tests": 37,
+   "names": "a1b13205e853b88f"
+  },
+  "src/engine/reads/crossover.test.js": {
+   "tests": 8,
+   "names": "22d74a8c8b72f81d"
+  },
+  "src/engine/reads/reads.test.js": {
+   "tests": 57,
+   "names": "ff1d67cf07b908ab"
+  },
+  "src/engine/reads/regime.test.js": {
+   "tests": 12,
+   "names": "8ede05fa4625fab8"
+  },
+  "src/engine/sizing.test.js": {
+   "tests": 9,
+   "names": "c19226e24a63b818"
+  },
+  "src/erase/backup.test.js": {
+   "tests": 10,
+   "names": "635e28c87e333825"
+  },
+  "src/erase/erase.test.js": {
+   "tests": 60,
+   "names": "653b9bf00c8e230e"
+  },
+  "src/erase/switch-sync.test.js": {
+   "tests": 3,
+   "names": "a632547cc163ad76"
+  },
+  "src/erase/writeGen.test.js": {
+   "tests": 9,
+   "names": "c0e496005d467b14"
+  },
+  "src/execution/execution.test.js": {
+   "tests": 34,
+   "names": "eaf78284c9f22d12"
+  },
+  "src/export/serialize.test.js": {
+   "tests": 10,
+   "names": "03d07fa5c4ce5007"
+  },
+  "src/export/sessions-export.test.js": {
+   "tests": 2,
+   "names": "9f4fd056fb06d702"
+  },
+  "src/feed/vix.test.js": {
+   "tests": 6,
+   "names": "3bf14c6c707032df"
+  },
+  "src/feed/vixCalendar.test.js": {
+   "tests": 21,
+   "names": "b29f7c125c76b453"
+  },
+  "src/feed/vixStatus.test.js": {
+   "tests": 14,
+   "names": "c0552517343a541d"
+  },
+  "src/guard/guard.test.js": {
+   "tests": 39,
+   "names": "2427407b27d630ec"
+  },
+  "src/import/adapters.test.js": {
+   "tests": 29,
+   "names": "ca9f56d58bb91c81"
+  },
+  "src/import/import-core.test.js": {
+   "tests": 16,
+   "names": "39e84408c35816f5"
+  },
+  "src/import/nt-cross-platform.test.js": {
+   "tests": 11,
+   "names": "94b442997e4ba24e"
+  },
+  "src/import/nt-decisions.test.js": {
+   "tests": 10,
+   "names": "b9d0a4477406bbbb"
+  },
+  "src/import/nt-identity.test.js": {
+   "tests": 23,
+   "names": "d67c21644a70549f"
+  },
+  "src/import/nt-pcfix1.test.js": {
+   "tests": 11,
+   "names": "4e89c9b092d5df09"
+  },
+  "src/import/ntSummary.test.js": {
+   "tests": 11,
+   "names": "fe627a96aebccb4c"
+  },
+  "src/import/save-path.test.js": {
+   "tests": 23,
+   "names": "2eaea222481e0293"
+  },
+  "src/instruments/futures.test.js": {
+   "tests": 65,
+   "names": "77bf92dda3823299"
+  },
+  "src/intel/findingStore.test.js": {
+   "tests": 6,
+   "names": "b4a49626c9fc9400"
+  },
+  "src/intel/findings.test.js": {
+   "tests": 18,
+   "names": "b107edc1ffddf2c7"
+  },
+  "src/intel/intel.test.js": {
+   "tests": 42,
+   "names": "b323db684bceba27"
+  },
+  "src/intel/observationBackup.test.js": {
+   "tests": 22,
+   "names": "260df80d3d4cdff2"
+  },
+  "src/intel/weekReview.fees.test.js": {
+   "tests": 9,
+   "names": "292719b83333e6da"
+  },
+  "src/intel/weekReview.test.js": {
+   "tests": 13,
+   "names": "7bab088f32c86347"
+  },
+  "src/journal/addCsvTrips.test.js": {
+   "tests": 8,
+   "names": "005c10ac0887bb7a"
+  },
+  "src/journal/calibration-provenance.test.jsx": {
+   "tests": 18,
+   "names": "416bd047bccd3551"
+  },
+  "src/journal/calibration.test.js": {
+   "tests": 19,
+   "names": "0e2d4b421265da2f"
+  },
+  "src/journal/charts.test.js": {
+   "tests": 15,
+   "names": "aa0027d6a54cf4c6"
+  },
+  "src/journal/csvConfirm.test.js": {
+   "tests": 41,
+   "names": "97cb354358bb4675"
+  },
+  "src/journal/csvSync.test.js": {
+   "tests": 35,
+   "names": "3edcca0bdb50db78"
+  },
+  "src/journal/dayNoteStore.test.js": {
+   "tests": 5,
+   "names": "5843b3ec2ee116cd"
+  },
+  "src/journal/filter-drafts.test.jsx": {
+   "tests": 8,
+   "names": "e2d9fe740e24133a"
+  },
+  "src/journal/flatStore.test.js": {
+   "tests": 5,
+   "names": "063d30c49c49fbd4"
+  },
+  "src/journal/importRoundTrip-identity.test.js": {
+   "tests": 3,
+   "names": "80047b8fb6d00ef5"
+  },
+  "src/journal/journal-consistency.test.jsx": {
+   "tests": 15,
+   "names": "c1f760c072490f50"
+  },
+  "src/journal/journalSources.test.js": {
+   "tests": 13,
+   "names": "ea8b2f2f45e8c38e"
+  },
+  "src/journal/labHandoff.test.js": {
+   "tests": 12,
+   "names": "daaac5897758999f"
+  },
+  "src/journal/manualTrade-firestore.test.js": {
+   "tests": 6,
+   "names": "8e11b1b191fc19db"
+  },
+  "src/journal/manualTrade.test.js": {
+   "tests": 43,
+   "names": "6d6a44a09a789a71"
+  },
+  "src/journal/missing-r.test.jsx": {
+   "tests": 24,
+   "names": "893c24cb98e14bef"
+  },
+  "src/journal/ntJournal.test.js": {
+   "tests": 19,
+   "names": "810aefb6bc9e3d3b"
+  },
+  "src/journal/outcomeSign.test.js": {
+   "tests": 6,
+   "names": "15cc020d489dd70b"
+  },
+  "src/journal/performance.test.js": {
+   "tests": 17,
+   "names": "5ecf05b68e978688"
+  },
+  "src/journal/provenance.test.js": {
+   "tests": 12,
+   "names": "e5de6314c44eb34a"
+  },
+  "src/journal/recordOutcome-tx.test.js": {
+   "tests": 4,
+   "names": "0d890e50e8cb5ac3"
+  },
+  "src/journal/sc034.test.js": {
+   "tests": 4,
+   "names": "8aec4cc4f8f8f802"
+  },
+  "src/journal/sc035.test.js": {
+   "tests": 4,
+   "names": "92d3caf4b62d6d37"
+  },
+  "src/journal/sourceMix.test.js": {
+   "tests": 2,
+   "names": "a7ad9ea04404a7b4"
+  },
+  "src/journal/stale-outcome.test.jsx": {
+   "tests": 22,
+   "names": "178c813bf7d29fa9"
+  },
+  "src/journal/strict-numeric.test.js": {
+   "tests": 10,
+   "names": "35f677f7f8694f05"
+  },
+  "src/onboarding/onboardingState.test.jsx": {
+   "tests": 5,
+   "names": "db1661b44d9032cb"
+  },
+  "src/playbook/playbook.test.jsx": {
+   "tests": 6,
+   "names": "067c9733ef55353a"
+  },
+  "src/review/acceptance-equivalence.test.js": {
+   "tests": 84,
+   "names": "80e09c9bcb59fddc"
+  },
+  "src/review/afterTrade.test.js": {
+   "tests": 4,
+   "names": "d001e3bbb27e5a4a"
+  },
+  "src/review/analytics.test.js": {
+   "tests": 29,
+   "names": "4d99e4bb123e3ef0"
+  },
+  "src/review/archive.test.js": {
+   "tests": 37,
+   "names": "1abf9b34bc52fab4"
+  },
+  "src/review/bundleCharts.test.js": {
+   "tests": 12,
+   "names": "5c8f1e344fd5a133"
+  },
+  "src/review/candlePack.test.js": {
+   "tests": 9,
+   "names": "e05d32cfa98fa3c2"
+  },
+  "src/review/candlePackLimits.test.js": {
+   "tests": 5,
+   "names": "441f6f44baa44cec"
+  },
+  "src/review/candles.test.js": {
+   "tests": 26,
+   "names": "8c8f08090f4b48ad"
+  },
+  "src/review/chart-foundation.test.js": {
+   "tests": 17,
+   "names": "41f1d303b0f05672"
+  },
+  "src/review/chartAttachments.test.js": {
+   "tests": 35,
+   "names": "a3cbef30260eb08e"
+  },
+  "src/review/csv.test.js": {
+   "tests": 8,
+   "names": "4a5a1aa426d982b7"
+  },
+  "src/review/daily-workflow.test.js": {
+   "tests": 10,
+   "names": "a7607416f5a25192"
+  },
+  "src/review/dayFindings.test.js": {
+   "tests": 13,
+   "names": "4b5da7e5899e31b8"
+  },
+  "src/review/dayNet.test.js": {
+   "tests": 5,
+   "names": "fe5a0c210c06afa7"
+  },
+  "src/review/execMetrics.test.js": {
+   "tests": 43,
+   "names": "fd1d007973a66248"
+  },
+  "src/review/executionSnapshot.test.js": {
+   "tests": 15,
+   "names": "a65729022ff19b88"
+  },
+  "src/review/feeGate.test.js": {
+   "tests": 25,
+   "names": "5b2abf464d6fe899"
+  },
+  "src/review/feeRates.backup.test.js": {
+   "tests": 9,
+   "names": "3a8bb19ae8539bb7"
+  },
+  "src/review/feeRates.test.js": {
+   "tests": 36,
+   "names": "aa24dbbd2cd82d5b"
+  },
+  "src/review/feeReuse.test.jsx": {
+   "tests": 14,
+   "names": "6b66eda777d22ffe"
+  },
+  "src/review/feeReview.test.js": {
+   "tests": 25,
+   "names": "7a1feb11b1a568fc"
+  },
+  "src/review/feeReviewFixes.test.jsx": {
+   "tests": 8,
+   "names": "cbdf377892393509"
+  },
+  "src/review/feeView.test.js": {
+   "tests": 30,
+   "names": "8160d5bb70608807"
+  },
+  "src/review/flatBoundaryKey.test.js": {
+   "tests": 20,
+   "names": "e9fa6e6b5eb3dc92"
+  },
+  "src/review/histories.test.js": {
+   "tests": 38,
+   "names": "238b72ff06e5866a"
+  },
+  "src/review/historyBundle.test.js": {
+   "tests": 9,
+   "names": "efc1dd3d179e7513"
+  },
+  "src/review/ideas.test.js": {
+   "tests": 14,
+   "names": "3472effb6ce3c81e"
+  },
+  "src/review/identity.test.js": {
+   "tests": 11,
+   "names": "b392646e4bdaebcc"
+  },
+  "src/review/importCoverage.test.js": {
+   "tests": 13,
+   "names": "91bab63502208f73"
+  },
+  "src/review/importReview.test.js": {
+   "tests": 12,
+   "names": "5f3e66182e33dbf8"
+  },
+  "src/review/journalCandidates.test.js": {
+   "tests": 30,
+   "names": "d6fa59c9e70382b0"
+  },
+  "src/review/lifecycle-v21.test.js": {
+   "tests": 15,
+   "names": "6c9e7dc546b443f0"
+  },
+  "src/review/localHistory.test.js": {
+   "tests": 35,
+   "names": "f79c8d4a34f6a26c"
+  },
+  "src/review/overlap-oldsave.test.js": {
+   "tests": 1,
+   "names": "d33d2c4298c2ada1"
+  },
+  "src/review/overlap.test.js": {
+   "tests": 35,
+   "names": "e9e88b61e8795176"
+  },
+  "src/review/package.test.js": {
+   "tests": 10,
+   "names": "783654dd618a6713"
+  },
+  "src/review/patterns.test.js": {
+   "tests": 25,
+   "names": "e3be5ae776ecfd77"
+  },
+  "src/review/patternsEvidence.test.js": {
+   "tests": 10,
+   "names": "127dc90d24160998"
+  },
+  "src/review/performance.test.js": {
+   "tests": 47,
+   "names": "e67f2849f0f6157f"
+  },
+  "src/review/performanceAnalytics.test.js": {
+   "tests": 60,
+   "names": "9e38840262ac0c1a"
+  },
+  "src/review/platformSummary.test.js": {
+   "tests": 25,
+   "names": "6c2c4056ae6b5f86"
+  },
+  "src/review/provisional.test.js": {
+   "tests": 17,
+   "names": "5e4646d062303e8c"
+  },
+  "src/review/ratesElsewhere.test.js": {
+   "tests": 2,
+   "names": "74701505df860fac"
+  },
+  "src/review/reconstruct-perf.test.js": {
+   "tests": 4,
+   "names": "4df564e426089815"
+  },
+  "src/review/reconstruct.test.js": {
+   "tests": 19,
+   "names": "8a6640425cedc752"
+  },
+  "src/review/reentry-consistency.test.js": {
+   "tests": 8,
+   "names": "af0f36a61d342cb6"
+  },
+  "src/review/reportFigures.test.js": {
+   "tests": 4,
+   "names": "ed51d5ba6342d290"
+  },
+  "src/review/reportedTrades.test.js": {
+   "tests": 24,
+   "names": "c31f1b9bbfe5bd9c"
+  },
+  "src/review/restoreIdentity.test.js": {
+   "tests": 3,
+   "names": "639de70bb146842b"
+  },
+  "src/review/s7-trade-ideas.test.js": {
+   "tests": 24,
+   "names": "0fcd280585d91897"
+  },
+  "src/review/store.test.js": {
+   "tests": 9,
+   "names": "9f969cb8d69e1132"
+  },
+  "src/review/time.test.js": {
+   "tests": 17,
+   "names": "0ddef5659b0f5895"
+  },
+  "src/review/tradeDateFees.test.js": {
+   "tests": 13,
+   "names": "b416ee65618e62f7"
+  },
+  "src/review/tradeDetail.test.js": {
+   "tests": 13,
+   "names": "3f5216a90699bea9"
+  },
+  "src/review/v12-perf-intel.test.js": {
+   "tests": 38,
+   "names": "e907ac0ea5172102"
+  },
+  "src/review/v12-release-gate.test.js": {
+   "tests": 14,
+   "names": "ae01105ba1b463c0"
+  },
+  "src/risk/riskIntelligence.test.js": {
+   "tests": 13,
+   "names": "ecd99989f70a3bda"
+  },
+  "src/session/atr-input-integrity.test.js": {
+   "tests": 21,
+   "names": "55858c42ae9f4acb"
+  },
+  "src/session/budgetSize.test.js": {
+   "tests": 43,
+   "names": "87c88073a883f39d"
+  },
+  "src/session/commandCenter.test.js": {
+   "tests": 3,
+   "names": "bb1f5cda8e983e4c"
+  },
+  "src/session/countSources.test.js": {
+   "tests": 27,
+   "names": "c05f3d21227d6fc8"
+  },
+  "src/session/decimalInput.test.js": {
+   "tests": 49,
+   "names": "fc16a197cb7cfd53"
+  },
+  "src/session/declaration.test.js": {
+   "tests": 26,
+   "names": "53f0739b88bd8a01"
+  },
+  "src/session/declarationFees.test.jsx": {
+   "tests": 13,
+   "names": "8dd62924aef4c684"
+  },
+  "src/session/discipline.test.js": {
+   "tests": 28,
+   "names": "e605659fcb8d4ed8"
+  },
+  "src/session/engineInputs.test.js": {
+   "tests": 4,
+   "names": "d6a636ba735ba5e3"
+  },
+  "src/session/entryStore.test.js": {
+   "tests": 18,
+   "names": "8f5e514889b3b230"
+  },
+  "src/session/guidedCheck.test.js": {
+   "tests": 6,
+   "names": "46c50ed27873c8be"
+  },
+  "src/session/limitAudit.backup.test.js": {
+   "tests": 7,
+   "names": "1cd9c398eeddac9f"
+  },
+  "src/session/marketCalendar-2027.test.js": {
+   "tests": 10,
+   "names": "aa336832ef27ab23"
+  },
+  "src/session/marketCalendar.test.js": {
+   "tests": 13,
+   "names": "73516dd4b472ee61"
+  },
+  "src/session/planInstruments.test.js": {
+   "tests": 10,
+   "names": "4f41df414cc2f3c2"
+  },
+  "src/session/readinessSummary.test.js": {
+   "tests": 8,
+   "names": "744ab3c63a9a4ea2"
+  },
+  "src/session/session.test.js": {
+   "tests": 21,
+   "names": "66092907924ac12a"
+  },
+  "src/session/sessionReconcile.test.js": {
+   "tests": 13,
+   "names": "457f120dc1dbf82a"
+  },
+  "src/session/setup-risk-v4.test.js": {
+   "tests": 14,
+   "names": "22794a340b27ae21"
+  },
+  "src/session/stopBasis.test.js": {
+   "tests": 12,
+   "names": "cc1e0bc5fa074ee1"
+  },
+  "src/session/v32-risk-declaration.test.jsx": {
+   "tests": 22,
+   "names": "b2d690a1d3cdcd06"
+  },
+  "src/session/windowStatus.test.js": {
+   "tests": 4,
+   "names": "481cacd1d070ae26"
+  },
+  "src/shadow/grade.test.js": {
+   "tests": 14,
+   "names": "a629bc92de348913"
+  },
+  "src/shadow/law-golden.test.jsx": {
+   "tests": 9,
+   "names": "8f3dcea86e334cfb"
+  },
+  "src/shadow/paper.test.js": {
+   "tests": 47,
+   "names": "7f18c81ed174c672"
+  },
+  "src/shadow/sc016.test.js": {
+   "tests": 5,
+   "names": "292488403c2f8736"
+  },
+  "src/shadow/schema.test.js": {
+   "tests": 7,
+   "names": "0139985fecb860b2"
+  },
+  "src/shadow/stats.test.js": {
+   "tests": 6,
+   "names": "0916b490b0c6dd93"
+  },
+  "src/storage/recordGuard.test.js": {
+   "tests": 16,
+   "names": "087ef92e67be9c34"
+  },
+  "src/tags.test.js": {
+   "tests": 4,
+   "names": "8cb937efa17af7e5"
+  },
+  "src/test/account-isolation-app.test.jsx": {
+   "tests": 13,
+   "names": "b86175de3db495aa"
+  },
+  "src/test/app-shell.test.jsx": {
+   "tests": 7,
+   "names": "e79fd3573a887782"
+  },
+  "src/test/atr-input-integrity-app.test.jsx": {
+   "tests": 15,
+   "names": "06f8ed11c3cd5e45"
+  },
+  "src/test/bundle-freshness.test.js": {
+   "tests": 9,
+   "names": "14c4517702020b78"
+  },
+  "src/test/candle-pack-tool.test.js": {
+   "tests": 5,
+   "names": "43511c2e7df8b402"
+  },
+  "src/test/chart-privacy.test.js": {
+   "tests": 38,
+   "names": "c3bf37b3f4584815"
+  },
+  "src/test/concept-c.test.jsx": {
+   "tests": 11,
+   "names": "89f736e6f0ab5e9e"
+  },
+  "src/test/discipline-guard-app.test.jsx": {
+   "tests": 1,
+   "names": "221142d8030e8baa"
+  },
+  "src/test/download-all-histories.test.jsx": {
+   "tests": 2,
+   "names": "51c4a90bf759d431"
+  },
+  "src/test/eod-csv-review-app.test.jsx": {
+   "tests": 25,
+   "names": "cd3ca16724b58739"
+  },
+  "src/test/erase-app.test.jsx": {
+   "tests": 7,
+   "names": "a05a655dcb91d98c"
+  },
+  "src/test/erase-release-switch.test.js": {
+   "tests": 6,
+   "names": "4918ca53d8cae7fd"
+  },
+  "src/test/fill-verification-app.test.jsx": {
+   "tests": 6,
+   "names": "44225452d78f0e7e"
+  },
+  "src/test/flat-boundary-app.test.jsx": {
+   "tests": 4,
+   "names": "466b56f19d829589"
+  },
+  "src/test/guided-journey.test.jsx": {
+   "tests": 10,
+   "names": "930f741fc96b1c87"
+  },
+  "src/test/import-destination.test.jsx": {
+   "tests": 4,
+   "names": "c83c1b388371ce59"
+  },
+  "src/test/import-off-app.test.jsx": {
+   "tests": 1,
+   "names": "05bf8cb0a0866a69"
+  },
+  "src/test/journal-sync-app.test.jsx": {
+   "tests": 17,
+   "names": "1a46a0e3e8c86998"
+  },
+  "src/test/journal-sync-privacy.test.jsx": {
+   "tests": 3,
+   "names": "11a3260e644b5018"
+  },
+  "src/test/manual-trade-app.test.jsx": {
+   "tests": 1,
+   "names": "732b74dc5057f930"
+  },
+  "src/test/owner-ux-repairs.test.jsx": {
+   "tests": 23,
+   "names": "d8fa67a9b3c9eef1"
+  },
+  "src/test/playbook-privacy.test.js": {
+   "tests": 3,
+   "names": "dfdf386e71ad1031"
+  },
+  "src/test/prod-artifact.test.js": {
+   "tests": 21,
+   "names": "815476e1cc753a20"
+  },
+  "src/test/prodGuard.test.js": {
+   "tests": 5,
+   "names": "038fa2e56f5b3efc"
+  },
+  "src/test/r1-record-preserve-app.test.jsx": {
+   "tests": 16,
+   "names": "26f5039782771855"
+  },
+  "src/test/r1-view-error-app.test.jsx": {
+   "tests": 2,
+   "names": "706880df53cf8617"
+  },
+  "src/test/release-config.test.js": {
+   "tests": 13,
+   "names": "ab17a6b4a94c623a"
+  },
+  "src/test/reset-app.test.jsx": {
+   "tests": 3,
+   "names": "f9b610d08405c337"
+  },
+  "src/test/review-fifo-parity.test.js": {
+   "tests": 2,
+   "names": "26ac70fbd2d06ca5"
+  },
+  "src/test/review-privacy.test.js": {
+   "tests": 162,
+   "names": "cb58dc3136fef999"
+  },
+  "src/test/session-check-app.test.jsx": {
+   "tests": 13,
+   "names": "6e4a4381f62f935c"
+  },
+  "src/test/session-check-v3-app.test.jsx": {
+   "tests": 34,
+   "names": "5b0b37b902015cc9"
+  },
+  "src/test/session-counts-app.test.jsx": {
+   "tests": 23,
+   "names": "75b2e0c4ecc50bed"
+  },
+  "src/test/session-flow-app.test.jsx": {
+   "tests": 23,
+   "names": "05f96119ca0a335f"
+  },
+  "src/test/session-risk-app.test.jsx": {
+   "tests": 6,
+   "names": "8527503419ea918b"
+  },
+  "src/test/session-s6-app.test.jsx": {
+   "tests": 8,
+   "names": "7fe24462a01f933d"
+  },
+  "src/test/session-window-sw3-app.test.jsx": {
+   "tests": 19,
+   "names": "e44f1fef435cdf61"
+  },
+  "src/test/setup-risk-v4-app.test.jsx": {
+   "tests": 9,
+   "names": "a1204aece7571c85"
+  },
+  "src/test/sizing-balance-states-app.test.jsx": {
+   "tests": 21,
+   "names": "78333016d787ef10"
+  },
+  "src/test/sizing-safety-app.test.jsx": {
+   "tests": 5,
+   "names": "8de318788818d74e"
+  },
+  "src/test/stale-history-checksum.test.jsx": {
+   "tests": 4,
+   "names": "a35caf77484aadca"
+  },
+  "src/test/stale-outcome-app.test.jsx": {
+   "tests": 1,
+   "names": "1f52b7b4a01d5876"
+  },
+  "src/test/ti-obs-backup-app.test.jsx": {
+   "tests": 5,
+   "names": "d0ca4b09b3e989a9"
+  },
+  "src/test/v13-gate.test.jsx": {
+   "tests": 9,
+   "names": "f5e45d9dfb098ada"
+  },
+  "src/test/v13-session-persist-app.test.jsx": {
+   "tests": 16,
+   "names": "6853cbb342115c3a"
+  },
+  "src/test/v14-csv-first-app.test.jsx": {
+   "tests": 18,
+   "names": "24d89e2576db40d6"
+  },
+  "src/test/v14-gate.test.js": {
+   "tests": 16,
+   "names": "f0febf8007b844c8"
+  },
+  "src/test/v15-multi-account.test.jsx": {
+   "tests": 8,
+   "names": "9f2a336eee4b41c7"
+  },
+  "src/test/v15-workspace.test.jsx": {
+   "tests": 6,
+   "names": "cbf1e36689f8f10a"
+  },
+  "src/test/v16-patterns-app.test.jsx": {
+   "tests": 12,
+   "names": "3faf8ebe4f4b77c1"
+  },
+  "src/test/v161-daily-workflow.test.jsx": {
+   "tests": 7,
+   "names": "9cfd317098b9d6ad"
+  },
+  "src/test/v17-qa-back.test.jsx": {
+   "tests": 3,
+   "names": "e10bc52f01b7052d"
+  },
+  "src/test/v17-workflow.test.jsx": {
+   "tests": 9,
+   "names": "23fe3b5dc593c2c4"
+  },
+  "src/test/v18-backup-ui.test.jsx": {
+   "tests": 7,
+   "names": "b15197479ed0a0a5"
+  },
+  "src/test/v18-csv-declaration.test.js": {
+   "tests": 10,
+   "names": "5eb6ff4da4d168f4"
+  },
+  "src/test/v18-recovery.test.js": {
+   "tests": 12,
+   "names": "d22ff3e841ec002a"
+  },
+  "src/test/v19-backup-ui.test.jsx": {
+   "tests": 6,
+   "names": "cc3b6207eb0e87d4"
+  },
+  "src/test/v19-loop-app.test.jsx": {
+   "tests": 13,
+   "names": "15c348dc0b3e6257"
+  },
+  "src/test/v20-dashboard-app.test.jsx": {
+   "tests": 24,
+   "names": "47e9d78bb61b08b7"
+  },
+  "src/test/v21-lifecycle-app.test.jsx": {
+   "tests": 4,
+   "names": "09df71559ceeb0a6"
+  },
+  "src/test/v22-workspace-app.test.jsx": {
+   "tests": 5,
+   "names": "7dfbc8408129b101"
+  },
+  "src/test/v221-tools-nav.test.jsx": {
+   "tests": 7,
+   "names": "8ad47e1404de6588"
+  },
+  "src/test/v222-readiness-atr-app.test.jsx": {
+   "tests": 15,
+   "names": "bca03135791732be"
+  },
+  "src/test/v24-intel-app.test.jsx": {
+   "tests": 7,
+   "names": "b441b9586cb27d6d"
+  },
+  "src/test/vix-card.test.jsx": {
+   "tests": 7,
+   "names": "ecbced5bfb3b3194"
+  },
+  "src/test/vix-feed-confirm.test.jsx": {
+   "tests": 1,
+   "names": "c405f1ab6618c00c"
+  },
+  "src/ui/AccountHistories.bundle.test.jsx": {
+   "tests": 5,
+   "names": "499db1e26c2a8293"
+  },
+  "src/ui/AppBoundary.test.jsx": {
+   "tests": 12,
+   "names": "2313ba89d22dac1b"
+  },
+  "src/ui/CloudHistoryPanel.test.jsx": {
+   "tests": 10,
+   "names": "932cee9cacb08537"
+  },
+  "src/ui/CsvConfirmForm.test.jsx": {
+   "tests": 8,
+   "names": "5cdc57aafe1aec5d"
+  },
+  "src/ui/CsvDayConfirm.test.jsx": {
+   "tests": 8,
+   "names": "1fe021d86abeffed"
+  },
+  "src/ui/DayLossesControl.test.jsx": {
+   "tests": 5,
+   "names": "14e375253885c6fb"
+  },
+  "src/ui/DeviceBackup.restore-target.test.jsx": {
+   "tests": 2,
+   "names": "d2c593a0a657acdc"
+  },
+  "src/ui/EraseTradingData.test.jsx": {
+   "tests": 50,
+   "names": "6bf80f2e12c40cfd"
+  },
+  "src/ui/ExecutionPanel.fees.test.jsx": {
+   "tests": 5,
+   "names": "ee225179034ea1bf"
+  },
+  "src/ui/ExecutionPanel.vslab.test.jsx": {
+   "tests": 4,
+   "names": "c720b46448034be4"
+  },
+  "src/ui/FillsBackupNote.test.jsx": {
+   "tests": 3,
+   "names": "684936831840c784"
+  },
+  "src/ui/InfoTip.a11y.test.jsx": {
+   "tests": 2,
+   "names": "3f520315cc83671d"
+  },
+  "src/ui/InfoTip.test.jsx": {
+   "tests": 7,
+   "names": "81f30fc8a846416c"
+  },
+  "src/ui/ManualTradeForm.test.jsx": {
+   "tests": 17,
+   "names": "3e84601621b3fda5"
+  },
+  "src/ui/MemberManagement.test.jsx": {
+   "tests": 19,
+   "names": "6d33ce2cf94e5458"
+  },
+  "src/ui/PaperTrades.focus.test.jsx": {
+   "tests": 3,
+   "names": "6d667e19c938cb07"
+  },
+  "src/ui/PaperTrades.test.jsx": {
+   "tests": 11,
+   "names": "cfe5dd09d99dd43f"
+  },
+  "src/ui/PatternsPanel.evidence.test.jsx": {
+   "tests": 12,
+   "names": "5bf02c5b406faef0"
+  },
+  "src/ui/SizeSuggestion.test.jsx": {
+   "tests": 10,
+   "names": "2718bac75b73a8e8"
+  },
+  "src/ui/TradeChartsPanel.test.jsx": {
+   "tests": 6,
+   "names": "fba24297e9864eba"
+  },
+  "src/ui/TradeCountControl.test.jsx": {
+   "tests": 5,
+   "names": "83d43ffc40dca251"
+  },
+  "src/ui/Verdict.test.jsx": {
+   "tests": 6,
+   "names": "50a6ac0c750ce265"
+  },
+  "src/ui/account-panel-fills.test.jsx": {
+   "tests": 5,
+   "names": "177f362afbfaab73"
+  },
+  "src/ui/auth-screens.test.jsx": {
+   "tests": 27,
+   "names": "7a5a923a747c9970"
+  },
+  "src/ui/cloudSyncStatus.test.jsx": {
+   "tests": 11,
+   "names": "95b9e2a5d9ced991"
+  },
+  "src/ui/desk/desk.test.jsx": {
+   "tests": 19,
+   "names": "3c912a319399e443"
+  },
+  "src/ui/guard/guard-ui.test.jsx": {
+   "tests": 19,
+   "names": "e418c18d14f3ebfa"
+  },
+  "src/ui/guide/ImportReview.test.jsx": {
+   "tests": 19,
+   "names": "c8f35566164cd7bc"
+  },
+  "src/ui/import-off-review-fixes.test.jsx": {
+   "tests": 9,
+   "names": "9ed2a2d769698329"
+  },
+  "src/ui/journal-sync-reset.test.jsx": {
+   "tests": 2,
+   "names": "7e67bac1a7369515"
+  },
+  "src/ui/login-branding.test.jsx": {
+   "tests": 2,
+   "names": "354a3080ad9b7bc4"
+  },
+  "src/ui/priceFormat.test.js": {
+   "tests": 8,
+   "names": "96fecc4a83ad2273"
+  },
+  "src/ui/provenance-disclosure.test.jsx": {
+   "tests": 1,
+   "names": "856cfbd691e0fb2b"
+  },
+  "src/ui/reconcile-panel.test.jsx": {
+   "tests": 3,
+   "names": "7a42d7b5f862212c"
+  },
+  "src/ui/review/ChartAttachments.focus.test.jsx": {
+   "tests": 5,
+   "names": "933db8babe9c9ba1"
+  },
+  "src/ui/review/ChartAttachments.test.jsx": {
+   "tests": 7,
+   "names": "fbe9d24919f978cd"
+  },
+  "src/ui/review/CommissionCalibration.test.jsx": {
+   "tests": 15,
+   "names": "d7e4e880d8133e7a"
+  },
+  "src/ui/review/CoverageSection.test.jsx": {
+   "tests": 3,
+   "names": "97b3308bbc79ebb6"
+  },
+  "src/ui/review/ExecutionIdentity.focus.test.jsx": {
+   "tests": 5,
+   "names": "a5a98843b9ca4f80"
+  },
+  "src/ui/review/FindingsDesk.test.jsx": {
+   "tests": 10,
+   "names": "25a0140bb4c20d7d"
+  },
+  "src/ui/review/HistorySection.test.jsx": {
+   "tests": 7,
+   "names": "c9eb94918f8fda54"
+  },
+  "src/ui/review/LabDaily.test.jsx": {
+   "tests": 6,
+   "names": "90048539bfa55d20"
+  },
+  "src/ui/review/PerformanceSection.test.jsx": {
+   "tests": 9,
+   "names": "3af8ba8056917f2c"
+  },
+  "src/ui/review/PerformanceSmallSample.test.jsx": {
+   "tests": 10,
+   "names": "9c8cc86b0a6b378a"
+  },
+  "src/ui/review/ReportSections.focus.test.jsx": {
+   "tests": 4,
+   "names": "0da7978f155c81f2"
+  },
+  "src/ui/review/RestoreIdentity.test.jsx": {
+   "tests": 7,
+   "names": "933a13a39c9f058c"
+  },
+  "src/ui/review/TradeDetail.test.jsx": {
+   "tests": 6,
+   "names": "5037674f54e53343"
+  },
+  "src/ui/review/TradeDetailChart.test.jsx": {
+   "tests": 15,
+   "names": "35a581ba85e3be60"
+  },
+  "src/ui/review/TradeFocus.plan.test.jsx": {
+   "tests": 9,
+   "names": "7351aaf21b037ffb"
+  },
+  "src/ui/review/TradeFocus.test.jsx": {
+   "tests": 5,
+   "names": "c29f554ac3c5d589"
+  },
+  "src/ui/review/TradeReviewLab.persist.test.jsx": {
+   "tests": 21,
+   "names": "a1e5de4a9d01c90f"
+  },
+  "src/ui/review/TradeReviewLab.test.jsx": {
+   "tests": 47,
+   "names": "de53394a09f63ba1"
+  },
+  "src/ui/review/WeekReview.test.jsx": {
+   "tests": 6,
+   "names": "92a16bb00c2fc1de"
+  },
+  "src/ui/review/chart-attachments-size.test.jsx": {
+   "tests": 3,
+   "names": "ab7bf13859b99568"
+  },
+  "src/ui/review/chart/TradeChart.test.jsx": {
+   "tests": 7,
+   "names": "5d0b1dc8f4771c70"
+  },
+  "src/ui/review/chart/s8-chart-hardening.test.jsx": {
+   "tests": 12,
+   "names": "ce0f70da39d8e3be"
+  },
+  "src/ui/review/copy.test.js": {
+   "tests": 6,
+   "names": "9a15f78df1a62ea2"
+  },
+  "src/ui/review/daily-workflow-ui.test.jsx": {
+   "tests": 14,
+   "names": "517e757e9a8a649f"
+  },
+  "src/ui/review/execution-ui.test.jsx": {
+   "tests": 9,
+   "names": "d30303278ad50103"
+  },
+  "src/ui/review/import-destinations-ui.test.jsx": {
+   "tests": 3,
+   "names": "ad1d3388f940407b"
+  },
+  "src/ui/review/import-discoverability.test.jsx": {
+   "tests": 8,
+   "names": "77d20ee62d57f251"
+  },
+  "src/ui/review/lab-context-accounts.test.jsx": {
+   "tests": 2,
+   "names": "40bb182f91119f12"
+  },
+  "src/ui/review/labDayCounts.test.jsx": {
+   "tests": 4,
+   "names": "cfe03111598473b0"
+  },
+  "src/ui/review/nt-exec-preview-ui.test.jsx": {
+   "tests": 9,
+   "names": "2a7b425a7ff5d777"
+  },
+  "src/ui/review/nt-summary-ui.test.jsx": {
+   "tests": 16,
+   "names": "8e51453a4fe47373"
+  },
+  "src/ui/review/reported-trades-ui.test.jsx": {
+   "tests": 10,
+   "names": "f189c1b71447a469"
+  },
+  "src/ui/review/review-overview-v21.test.jsx": {
+   "tests": 11,
+   "names": "bc2d29e66f3e772b"
+  },
+  "src/ui/review/s7-ideas-ui.test.jsx": {
+   "tests": 10,
+   "names": "0818a0403d91d353"
+  },
+  "src/ui/review/s8-idea-chart.test.jsx": {
+   "tests": 2,
+   "names": "a9dd77c69862de53"
+  },
+  "src/ui/review/syncedHistory.test.jsx": {
+   "tests": 5,
+   "names": "69238f389029bbf1"
+  },
+  "src/ui/review/tabStrip.test.js": {
+   "tests": 10,
+   "names": "f22f5d2458806cbe"
+  },
+  "src/ui/review/v12-release-gate.test.jsx": {
+   "tests": 2,
+   "names": "1b45c7dbc1708801"
+  },
+  "src/ui/review/v12-scope-reconcile.test.jsx": {
+   "tests": 8,
+   "names": "3d4528188d23d6dd"
+  },
+  "src/ui/review/v17-lab.test.jsx": {
+   "tests": 3,
+   "names": "82c03200d19e9472"
+  },
+  "src/ui/review/v23-import-save.test.jsx": {
+   "tests": 1,
+   "names": "4b06659e9c3c4e6a"
+  },
+  "src/ui/review/v23-import-ui.test.jsx": {
+   "tests": 10,
+   "names": "a9e0f56710d94047"
+  },
+  "src/ui/review/workflow-polish-ui.test.jsx": {
+   "tests": 13,
+   "names": "a6c466a83b427895"
+  },
+  "src/ui/sc036.test.jsx": {
+   "tests": 7,
+   "names": "6bc75fe499c533d1"
+  },
+  "src/ui/session/RiskCommandCenter.plan.test.jsx": {
+   "tests": 6,
+   "names": "17b5d180e68661df"
+  },
+  "src/ui/session/SessionDeclaration.test.jsx": {
+   "tests": 13,
+   "names": "346d7052658d1b75"
+  },
+  "src/ui/session/budget-size-ui.test.jsx": {
+   "tests": 5,
+   "names": "99ebbf6a2299ad57"
+  },
+  "src/ui/terminal/terminal.test.jsx": {
+   "tests": 10,
+   "names": "61b17b3003faa2f9"
+  },
+  "src/ui/theme/headerLive.test.js": {
+   "tests": 9,
+   "names": "44cacab9999d60b5"
+  },
+  "src/ui/tooltips.integration.test.jsx": {
+   "tests": 5,
+   "names": "133ef89a35603f64"
+  },
+  "src/ui/ux-refinement.test.jsx": {
+   "tests": 19,
+   "names": "1387c7ae565c7df2"
+  },
+  "src/ui/v13-handoff.test.jsx": {
+   "tests": 6,
+   "names": "184b0f366e702311"
+  },
+  "src/workspace/workspace.test.js": {
+   "tests": 24,
+   "names": "9da5368664665afe"
+  },
+  "tools/erase-emulator/guard.test.js": {
+   "tests": 3,
+   "names": "fe31802efa36ec5a"
+  },
+  "tools/release/accounting.test.js": {
+   "tests": 13,
+   "names": "ee13e8c504187a3a"
+  },
+  "tools/release/advisories.test.js": {
+   "tests": 27,
+   "names": "c9472ea2521f7156"
+  },
+  "tools/release/journey-artifact.test.js": {
+   "tests": 6,
+   "names": "80eb99c6cb0c7667"
+  },
+  "tools/release/manual.test.js": {
+   "tests": 14,
+   "names": "a00ec048cf25d925"
+  },
+  "tools/release/receipts.test.js": {
+   "tests": 12,
+   "names": "6bd65eb35a64ce6f"
+  },
+  "tools/release/suites.test.js": {
+   "tests": 26,
+   "names": "e4e52ca2040c7ba3"
+  },
+  "tools/union/union-core.test.js": {
+   "tests": 22,
+   "names": "e4d4155b83197edc"
+  }
+ },
+ "production-config": {
+  "src/test/production-config.prodtest.jsx": {
+   "tests": 4,
+   "names": "0aa865d0b69b4091"
+  },
+  "src/ui/useCloudSync.prodtest.jsx": {
+   "tests": 6,
+   "names": "86496c174fb79f27"
+  }
+ },
+ "emulator-workspace": {
+  "src/workspace/workspace.emulator.js": {
+   "tests": 11,
+   "names": "93c8c4421c8d6686"
+  }
+ },
+ "emulator-journal": {
+  "src/journal/journalSources.emulator.js": {
+   "tests": 15,
+   "names": "a5f8abf934dbb7c3"
+  },
+  "src/journal/ntJournal.emulator.js": {
+   "tests": 15,
+   "names": "cfb32b869865a91e"
+  }
+ },
+ "emulator-plan": {
+  "src/session/planInstruments.emulator.js": {
+   "tests": 40,
+   "names": "62575c6730f47cb9"
+  }
+ },
+ "emulator-members-rules": {
+  "src/auth/auth.emulator.js": {
+   "tests": 20,
+   "names": "72080937a50bbf7c"
+  },
+  "src/auth/members.emulator.js": {
+   "tests": 8,
+   "names": "55d12705a51c113d"
+  }
+ },
+ "emulator-members-http": {
+  "tools/members-emulator/members.members-http.js": {
+   "tests": 26,
+   "names": "869fdd8159f21883"
+  }
+ },
+ "emulator-cloud": {
+  "src/cloudHistory/cloudHistory.emulator.js": {
+   "tests": 18,
+   "names": "1a9f54755d86c864"
+  },
+  "src/cloudHistory/integrity.emulator.js": {
+   "tests": 12,
+   "names": "e4e258e63d488bb1"
+  }
+ },
+ "emulator-cloud-new-files": {
+  "src/cloudHistory/newFiles.emulator.js": {
+   "tests": 4,
+   "names": "80f7f134354cbd8e"
+  }
+ },
+ "emulator-auth": {
+  "src/auth/auth.emulator.js": {
+   "tests": 20,
+   "names": "72080937a50bbf7c"
+  }
+ },
+ "emulator-erase": {
+  "src/erase/reset.emulator.js": {
+   "tests": 107,
+   "names": "c1d04648ff071485"
+  }
+ },
+ "emulator-reset-functions": {
+  "src/erase/reset.functions-http.js": {
+   "tests": 13,
+   "names": "74bae5a2f75bf66d"
+  }
+ }
+}

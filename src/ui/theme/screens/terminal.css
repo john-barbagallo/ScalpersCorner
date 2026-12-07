@@ -1,0 +1,188 @@
+/* VISUAL-FIRST TERMINAL V2 — the centerpiece visuals: the session tape (Scalper + Review desks), the risk & guard panel,
+   the Performance desk's lead chart with its readout and figure rail, the Review desk's trade focus. Tokens only
+   (Scalpers Blue = --c-accent); no gradients, no glow; every colour also has a shape or word. */
+
+/* ── the centerpiece row: the lead visual and a rail beside it (stacked below 1100px) ── */
+.term-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); align-items: start; margin-bottom: var(--sp-4); }
+.term-row__lead, .term-row__rail { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-4); }
+@media (min-width: 1100px) { .term-row { grid-template-columns: minmax(0, 2.1fr) minmax(19rem, 1fr); gap: var(--sp-5); } }
+@media (min-width: 1500px) { .term-row { grid-template-columns: minmax(0, 2.5fr) minmax(21rem, 1fr); } }
+
+/* the lead visual is the heaviest surface on the desk: a stronger frame and a little more room */
+.term-tape, .db-chart--lead { border-color: var(--c-line-strong); padding: var(--sp-4); }
+.term-tape .db-chart__t, .db-chart--lead .db-chart__t { font-size: var(--fs-xl); }
+.term-tape .db-chart__head { align-items: center; }
+
+/* ── session tape ── */
+.term-tape__wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+@media (min-width: 760px) { .term-tape__wrap { grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem); align-items: start; } }
+.term-tape__svg { display: block; width: 100%; height: auto; }
+.term-tape__svg:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: 4px; }
+.term-win { fill: var(--c-accent); opacity: 0.06; }
+.term-path { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linejoin: round; }
+.term-path__pt { fill: var(--c-accent); stroke: var(--c-surface-1); stroke-width: 1; }
+.term-note { fill: var(--c-muted); font-size: var(--fs-sm); }
+.term-trip__bar { stroke-width: 1; }
+.term-trip.pos .term-trip__bar { fill: var(--c-pos); stroke: var(--c-pos); }
+.term-trip.neg .term-trip__bar { fill: var(--c-neg); stroke: var(--c-neg); }
+.term-trip.zero .term-trip__bar { fill: var(--c-faint); stroke: var(--c-muted); }
+.term-trip--open .term-trip__bar { stroke-dasharray: 3 2; }
+.term-trip.pos .term-trip__dir { fill: var(--c-pos); }
+.term-trip.neg .term-trip__dir { fill: var(--c-neg); }
+.term-trip.zero .term-trip__dir { fill: var(--c-muted); }
+.term-trip--on .term-trip__bar { stroke: var(--c-text); stroke-width: 2; }
+.term-hatch__bg { fill: var(--c-surface-2); }
+.term-hatch__ln { stroke: var(--c-muted); stroke-width: 2; }
+.term-trip.pos .term-hatch__ln { stroke: var(--c-pos); }
+.term-gap path { fill: none; stroke: var(--c-muted); stroke-width: 1.25; }
+.term-gap--rapid path { stroke: var(--c-warn); stroke-width: 2.5; }
+.term-now line { stroke: var(--c-text); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.term-warn { color: var(--c-warn); font-weight: var(--fw-semibold); }
+
+.term-nav { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--c-text); }
+.term-nav__day { min-width: 7.5rem; text-align: center; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.term-nav__acct { font-size: var(--fs-sm); max-width: 12rem; }
+.term-nav .db-navbtn:disabled { opacity: 0.4; cursor: default; }
+
+/* the readout: a dense figure list beside (or under) the drawing */
+.term-read, .db-read { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface-2); font-size: var(--fs-sm); align-self: stretch; }
+.term-read > div, .db-read > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); padding: 6px var(--sp-3); border-top: 1px solid var(--c-line); }
+.term-read > div:first-child, .db-read > div:first-child { border-top: 0; }
+.term-read dt, .db-read dt { color: var(--c-muted); }
+.term-read dd, .db-read dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+.term-read__hero, .db-read__hero { flex-direction: column; align-items: flex-start !important; gap: 2px !important; padding: var(--sp-2) var(--sp-3) !important; }
+.term-read__hero dt, .db-read__hero dt { color: var(--c-text); font-weight: var(--fw-semibold); }
+.term-read__hero dd, .db-read__hero dd { text-align: left; font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
+.term-read__u, .db-read__u { font-size: var(--fs-sm); font-weight: var(--fw-medium, 500); color: var(--c-muted); }
+.term-read__hint dd, .db-read__hint dd { text-align: left; font-weight: normal; color: var(--c-muted); }
+.term-read__act, .db-read__act { justify-content: flex-start !important; }
+.db-read__sub { display: block; font-weight: normal; color: var(--c-muted); font-size: var(--fs-xs); }
+.db-read__warn { color: var(--c-warn); }
+.ex-money.pos, .term-read .pos { color: var(--c-pos); }
+.ex-money.neg, .term-read .neg { color: var(--c-neg); }
+
+/* the designed empty state: a quiet outline of lanes, said to be a placeholder */
+.term-empty { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
+@media (min-width: 760px) { .term-empty { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+.term-empty__art { display: flex; flex-direction: column; gap: 10px; padding: var(--sp-4); border: 1px dashed var(--c-faint); border-radius: var(--r-card); }
+.term-empty__art span { display: block; height: 12px; border-radius: 2px; border: 1px dashed var(--c-faint); }
+.term-empty__t p { margin: 0 0 var(--sp-2); }
+
+/* ── risk & guard ── */
+.term-risk { display: flex; flex-direction: column; gap: var(--sp-2); }
+.term-risk__figs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); border-radius: var(--r-card); overflow: hidden; }
+.term-risk__figs > div { background: var(--c-surface-1); padding: 6px var(--sp-2); min-width: 0; }
+.term-risk__figs dt { font-size: var(--fs-xs); color: var(--c-muted); }
+.term-risk__figs dd { margin: 0; font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.term-risk__total dd { font-size: var(--fs-lg); }
+.term-gauge__track { position: relative; height: 12px; border-radius: 6px; background: var(--c-surface-3); overflow: visible; }
+.term-gauge__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--c-accent); }
+.term-gauge--over .term-gauge__fill { background: var(--c-neg); }
+.term-gauge__mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--c-text); }
+.term-gauge__cap { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); }
+.term-gauge--over .term-gauge__cap b { color: var(--c-neg); }
+.term-risk__empty p { margin: 0 0 var(--sp-1); }
+.term-risk__size { margin: 0; font-size: var(--fs-sm); }
+.term-risk__guard { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--fs-sm); padding-top: var(--sp-2); border-top: 1px solid var(--c-line); }
+.term-risk__gl { font-weight: var(--fw-semibold); margin-right: 2px; }
+.term-chip { display: inline-block; padding: 2px 8px; border-radius: var(--r-pill); background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line); font-size: var(--fs-xs); }
+.term-chip--pause { box-shadow: inset 3px 0 0 var(--c-accent), inset 0 0 0 1px var(--c-line); }
+.term-risk__adv { margin: 0; font-size: var(--fs-xs); }
+.term-risk__go { margin: 0; }
+
+/* ── Performance desk: the lead chart + its readout, and the figure rail ── */
+.db-term { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.db-term__lead, .db-term__rail { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+@media (min-width: 1280px) {
+  .db-term { grid-template-columns: minmax(0, 2.2fr) minmax(18rem, 1fr); }
+  .db .db-term__rail .db-kpis--hero { grid-template-columns: minmax(0, 1fr); }
+  .db .db-term__rail .db-kpis--sec:not(.db-kpis--few) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db .db-term__rail .db-kpis--hero .db-kpi { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--sp-2); }
+  .db .db-term__rail .db-kpis--hero .db-kpi__l { flex: 1 1 auto; }
+  .db .db-term__rail .db-kpis--hero .db-kpi__n { flex: 1 0 100%; }
+}
+.db-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+@media (min-width: 900px) { .db-lead { grid-template-columns: minmax(0, 1fr) minmax(12rem, 14.5rem); align-items: start; } }
+.db-uw { fill: var(--c-neg); fill-opacity: 0.28; stroke: var(--c-neg); stroke-width: 1; }
+.db-axis--pane { fill: var(--c-text); font-weight: var(--fw-semibold); }
+
+/* ── Review desk: trade focus ── */
+.tf { display: flex; flex-direction: column; gap: var(--sp-3); }
+.tf-sel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+@media (min-width: 1000px) { .tf-sel { grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); align-items: start; } }
+.tf-card { background: var(--c-surface-1); border: 1px solid var(--c-line-strong); border-radius: var(--r-card); padding: var(--sp-4); min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.tf-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-1) var(--sp-3); }
+.tf-card__t { margin: 0; font-size: var(--fs-xl); }
+.tf-card__g { font-size: var(--fs-2xl); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.tf-card__g.pos { color: var(--c-pos); } .tf-card__g.neg { color: var(--c-neg); }
+.tf-fills { display: block; width: 100%; height: auto; }
+.tf-fills__entry { stroke: var(--c-accent); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.tf-fills__exit { stroke: var(--c-text); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.tf-fills__path { fill: none; stroke: var(--c-muted); stroke-width: 1; }
+.tf-fills__open { fill: var(--c-accent); }
+.tf-fills__close { fill: var(--c-surface-1); stroke: var(--c-text); stroke-width: 2; }
+.tf-side { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.tf-box { border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface-1); padding: var(--sp-3); font-size: var(--fs-sm); }
+.tf-box h4 { margin: 0 0 var(--sp-1); font-size: var(--fs-md); }
+.tf-box p, .tf-box ul { margin: 0; }
+.tf-box ul { padding-left: 1.1rem; }
+.tf-rel { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 4px; }
+.tf-rel button { text-align: left; }
+.tf-prov { font-size: var(--fs-xs); color: var(--c-muted); margin: 0; }
+
+/* phones: the readouts follow the drawing; the rail stacks */
+@media (max-width: 599px) {
+  .term-tape, .db-chart--lead { padding: var(--sp-3); }
+  .term-tape .db-chart__t, .db-chart--lead .db-chart__t { font-size: var(--fs-lg); }
+  .term-read__hero dd, .db-read__hero dd { font-size: var(--fs-xl); }
+}
+.tf-shots { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.tf-shot { width: 6.5rem; height: auto; max-height: 4.5rem; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--c-line); }
+.tf-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 599px) { .tf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tf-act { margin: 0; }
+.term-tape .db-chart__t, .db-chart--lead .db-chart__t { flex: 1 1 auto; }
+
+/* below the two-column width, the Session Check (its primary action and state) comes first, then the tape, then risk */
+@media (max-width: 1099px) {
+  .term-row__rail { display: contents; }
+  .term-row > .term-row__rail > .tdy-check { order: -1; }
+  .term-row > .term-row__rail > .tdy-review { order: -1; }
+  .term-row > .term-row__lead { order: 0; }
+  .term-row > .term-row__rail > .term-risk { order: 1; }
+}
+.term-read dt, .db-read dt { flex: 0 0 auto; max-width: 55%; }
+.term-read dd, .db-read dd { min-width: 0; overflow-wrap: anywhere; }
+/* 200% text at 320: the day picker wraps under the title, the readout's figure wraps inside its panel (WCAG 1.4.10) */
+.term-tape .db-chart__stamp { max-width: 100%; min-width: 0; }
+.term-nav { flex-wrap: wrap; max-width: 100%; }
+.term-nav__day { min-width: 0; }
+@media (min-width: 600px) { .term-nav__day { min-width: 7.5rem; } }
+.term-read__hero > dd, .db-read__hero > dd { max-width: 100%; overflow-wrap: anywhere; }
+.term-read__u, .db-read__u { display: block; font-size: var(--fs-sm); }
+.term-read__hero > dd, .db-read__hero > dd { min-width: 0; width: 100%; }
+/* the tape's legend and axis breaks; with a readout beside it, the selection sentence is for screen readers only */
+.term-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); font-size: var(--fs-xs); color: var(--c-muted); grid-column: 1 / -1; }
+.term-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.term-legend__sw { display: inline-block; min-width: 14px; height: 10px; border-radius: 2px; font-size: 10px; line-height: 10px; text-align: center; color: var(--c-text); }
+.term-legend__sw--bar { background: var(--c-pos); box-shadow: 6px 0 0 -2px var(--c-neg); width: 14px; }
+.term-legend__sw--open { background: repeating-linear-gradient(45deg, var(--c-surface-2) 0 2px, var(--c-muted) 2px 4px); border: 1px dashed var(--c-muted); }
+.term-legend__sw--gap { height: 6px; border: 2px solid var(--c-warn); border-top: 0; background: transparent; }
+.term-break line { stroke: var(--c-faint); stroke-width: 1; stroke-dasharray: 2 4; }
+.term-tape--readout .db-sel__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.term-tape--readout .db-sel__none { display: none; }
+/* the lead chart: dashed into days with trips not proven (the base line under it is hidden there by the dashes' own gaps) */
+.db-line--part { stroke: var(--c-surface-1); stroke-width: 3; stroke-dasharray: 4 4; }
+.db-axis--note { fill: var(--c-warn); font-weight: var(--fw-semibold); }
+:root[data-theme='light'] .db-axis--note { fill: var(--c-warn); }
+/* jumps to the trade focus land below the Review's sticky save bar (its measured height) */
+#view-panel-lab .tf, #view-panel-lab .tf :is(svg, button, select) { scroll-margin-top: calc(var(--header-live, var(--header-h)) + var(--lab-bar-live, 0px) + var(--sp-3)); }
+.db-empty__art { display: block; width: 100%; height: 7rem; margin-bottom: var(--sp-3); border: 1px dashed var(--c-faint); border-radius: var(--r-card); }
+.db-empty__art path { fill: none; stroke: var(--c-faint); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.db-empty__art line { stroke: var(--c-faint); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.term-gauge { padding-top: 14px; }
+.term-gauge__ml { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 10px; line-height: 1; padding-bottom: 2px; color: var(--c-muted); white-space: nowrap; }
+
+/* after the close the daily review sits in the rail beside the tape: a little wider there */
+@media (min-width: 1100px) { .term-row--after { grid-template-columns: minmax(0, 1.6fr) minmax(24rem, 1fr); } }
+@media (min-width: 1500px) { .term-row--after { grid-template-columns: minmax(0, 1.9fr) minmax(26rem, 1fr); } }

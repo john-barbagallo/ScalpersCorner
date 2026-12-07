@@ -1,0 +1,329 @@
+/* SCALPERS CORNER COMPONENT LAYER — Concept C. Loaded AFTER index.css: the one definition of every shared control.
+   Uses semantic tokens only (src/ui/theme/tokens.css). Screen-specific layout stays in index.css, already on tokens. */
+
+/* ───────────── base ───────────── */
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--c-bg); color: var(--c-text);
+  font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-text); font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;            /* every figure aligns: P&L, prices, counts, times */
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font-family: inherit; font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { line-height: var(--lh-tight); letter-spacing: -0.01em; text-wrap: balance; }
+a { color: var(--c-accent); text-underline-offset: 3px; }
+a:hover { color: var(--c-accent-hover); }
+::selection { background: color-mix(in srgb, var(--c-accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+hr { border: 0; border-top: 1px solid var(--c-line); }
+code, kbd { font-family: var(--font-mono); font-size: 0.9em; background: var(--c-surface-2); border-radius: var(--r-sm); padding: 1px 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; } }
+
+/* ───────────── buttons: secondary (default) · primary · quiet · destructive ───────────── */
+button {
+  --btn-h: var(--h-ctl);
+  display: inline-block; vertical-align: middle;
+  min-height: var(--btn-h); padding: calc((var(--btn-h) - 1.2em - 2px) / 2) var(--sp-4);
+  border: 1px solid var(--c-line-strong); border-radius: var(--r-ctl);
+  background: var(--c-surface-1); color: var(--c-text);
+  font-size: var(--fs-md); font-weight: var(--fw-semibold); line-height: 1.2; text-align: center;
+  cursor: pointer; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+button:hover:not(:disabled):not([aria-disabled='true']) { background: var(--c-surface-2); border-color: var(--c-faint); }
+button:active:not(:disabled) { background: var(--c-surface-3); }
+button:disabled, button[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+
+/* the shared button classes, mapped onto the variants */
+.lab-btn, .sc-link-btn, .sflow__btn, .app__signout, .vix-feed__btn, .erase-btn, .jr-add__btn { margin: 0; }
+.lab-btn { --btn-h: var(--h-ctl-sm); padding-left: var(--sp-3); padding-right: var(--sp-3); font-size: var(--fs-sm); }
+/* Action hierarchy (2026-11-20 audit, docs/cockpit2/UI_ACTION_HIERARCHY.md): PRIMARY = the one next action of a decision
+   region · secondary = the default button · ATTENTION = an unresolved task of the trader's (amber, thick start edge so it is
+   never colour alone) · QUIET = inline navigation / help / Back / Clear · danger = destructive, always behind a confirm.
+   Variant :hover rules carry a `button` type selector so they outrank the base `button:hover:not():not()` rule. */
+button.primary, .lab-btn--go, .lab-btn--primary, .sc-link-btn--go, .sflow__btn--go, .vix-feed__btn--go, .btn-primary {
+  background: var(--c-accent); border-color: var(--c-accent); color: var(--c-on-accent);
+}
+button.primary:hover:not(:disabled):not([aria-disabled='true']), button.lab-btn--go:hover:not(:disabled):not([aria-disabled='true']), button.lab-btn--primary:hover:not(:disabled):not([aria-disabled='true']), button.sc-link-btn--go:hover:not(:disabled):not([aria-disabled='true']),
+button.sflow__btn--go:hover:not(:disabled):not([aria-disabled='true']), button.vix-feed__btn--go:hover:not(:disabled):not([aria-disabled='true']), button.btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--c-accent-hover); border-color: var(--c-accent-hover); color: var(--c-on-accent);
+}
+/* a disabled lead action is plainly unavailable (neutral, like every disabled button) — never a dimmed blue / amber that still
+   reads as the next step */
+:is(button.primary, .lab-btn--go, .lab-btn--primary, .sc-link-btn--go, .sflow__btn--go, .vix-feed__btn--go, .btn-primary, .btn-attn):is(:disabled, [aria-disabled='true']) {
+  background: var(--c-surface-2); border-color: var(--c-line-strong); color: var(--c-muted); border-inline-start-width: 1px;
+}
+.btn-attn { background: var(--c-warn-soft); border-color: var(--c-warn); border-inline-start-width: 4px; color: var(--c-text); }
+button.btn-attn:hover:not(:disabled):not([aria-disabled='true']) { background: color-mix(in srgb, var(--c-warn) 18%, var(--c-warn-soft)); border-color: var(--c-warn); color: var(--c-text); }
+.sc-link-btn, .sflow__btn--quiet, .btn-quiet {
+  background: transparent; border-color: transparent; color: var(--c-accent); padding-left: var(--sp-2); padding-right: var(--sp-2);
+}
+button.sc-link-btn:hover:not(:disabled):not([aria-disabled='true']), button.sflow__btn--quiet:hover:not(:disabled):not([aria-disabled='true']), button.btn-quiet:hover:not(:disabled):not([aria-disabled='true']) { background: var(--c-accent-soft); border-color: transparent; }
+.lab-btn--danger, .app__signout--danger, .erase-btn--all, .btn-danger { color: var(--c-neg); border-color: color-mix(in srgb, var(--c-neg) 55%, transparent); background: transparent; }
+button.lab-btn--danger:hover:not(:disabled):not([aria-disabled='true']), button.app__signout--danger:hover:not(:disabled):not([aria-disabled='true']), button.erase-btn--all:hover:not(:disabled):not([aria-disabled='true']), button.btn-danger:hover:not(:disabled):not([aria-disabled='true']) { background: var(--c-neg-soft); border-color: var(--c-neg); }
+
+@media (max-width: 599px), (pointer: coarse) { button, .lab-btn { --btn-h: var(--h-touch); } }
+
+/* ───────────── fields ───────────── */
+input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']), select, textarea {
+  min-height: var(--h-ctl); padding: 0 var(--sp-3);
+  background: var(--c-bg); color: var(--c-text);
+  border: 1px solid var(--c-line-strong); border-radius: var(--r-ctl);
+  font-size: var(--fs-md); line-height: 1.3;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+textarea { padding: var(--sp-2) var(--sp-3); min-height: 88px; }
+/* control borders >= 3:1: one id of weight (1,0,0) so screen rules setting --border cannot lower it; states below carry the same weight */
+:where(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']), select, textarea):not(#_) { border-color: var(--c-control-border); }
+/* one select look in every engine (and shrinkable: WebKit's native menulist never narrows below its longest option);
+   the chevron is pinned here because screen rules may set the background shorthand */
+select { -webkit-appearance: none; appearance: none; padding-right: var(--sp-6); text-overflow: ellipsis; overflow: hidden;
+  background-image: var(--select-chevron) !important; background-repeat: no-repeat !important; background-position: right 10px center !important; background-size: 14px 14px !important; }
+select[multiple], select[size]:not([size='1']) { background-image: none !important; padding-right: var(--sp-3); }
+input::placeholder, textarea::placeholder { color: var(--c-faint); }
+input:hover:not(:disabled):not(#_), select:hover:not(:disabled):not(#_), textarea:hover:not(:disabled):not(#_) { border-color: var(--c-faint); }
+input:focus:not(#_), select:focus:not(#_), textarea:focus:not(#_) { outline: 2px solid var(--c-focus); outline-offset: 1px; border-color: var(--c-focus); } /* outline, not box-shadow: WebKit's native select draws no box-shadow */
+input:not([type='file']):disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+input[aria-invalid='true']:not(#_), select[aria-invalid='true']:not(#_), textarea[aria-invalid='true']:not(#_) { border-color: var(--c-neg); }
+input[type='checkbox'], input[type='radio'] { width: 18px; height: 18px; accent-color: var(--c-accent); cursor: pointer; flex: none; }
+input[type='file'] { font-size: var(--fs-sm); color: var(--c-muted); max-width: 100%; }
+input[type='file']::file-selector-button { min-height: var(--h-ctl-sm); margin-right: var(--sp-3); padding: 0 var(--sp-3); border: 1px solid var(--c-line-strong); border-radius: var(--r-ctl); background: var(--c-surface-2); color: var(--c-text); font: inherit; font-weight: var(--fw-semibold); cursor: pointer; }
+@media (max-width: 599px), (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']), select { min-height: var(--h-touch); font-size: var(--fs-base); }
+  textarea { font-size: var(--fs-base); }
+}
+label { cursor: default; }
+
+/* ───────────── tabs (WAI-ARIA tablist) and segmented sub-navigation ───────────── */
+.tabs { display: flex; gap: var(--sp-1); }
+.tabs__tab {
+  display: inline-flex; padding-block: 0; align-items: center; gap: var(--sp-2); min-height: var(--h-ctl); padding: 0 var(--sp-3);
+  background: transparent; border: 1px solid transparent; border-radius: var(--r-ctl);
+  color: var(--c-muted); font-size: var(--fs-md); font-weight: var(--fw-semibold); position: relative;
+}
+.tabs__tab:hover:not(:disabled) { color: var(--c-text); background: var(--c-surface-2); border-color: transparent; }
+.tabs__tab--on { color: var(--c-text); }
+.tabs__short { display: none; }
+.tabs__icon { display: inline-flex; }
+.tabs__badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill);
+  background: var(--c-warn); color: var(--c-on-warn); font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 18px; text-align: center;
+}
+/* segmented control: Journal, Insights, More, Lab and research sub-views */
+.more-tabs, .seg-tabs {
+  display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin: 0 0 var(--sp-4);
+  background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: calc(var(--r-ctl) + 3px); max-width: 100%;
+}
+.more-tabs .tabs__tab, .seg-tabs .tabs__tab { min-height: 36px; padding: 0 var(--sp-3); font-size: var(--fs-sm); border-radius: var(--r-ctl); }
+.more-tabs .tabs__tab--on, .seg-tabs .tabs__tab--on, .seg-tabs [aria-pressed='true'] { background: var(--c-surface-1); color: var(--c-text); border-color: var(--c-line); box-shadow: inset 0 -2px 0 var(--c-accent), 0 1px 2px var(--c-shadow); }
+@media (max-width: 599px), (pointer: coarse) { .more-tabs .tabs__tab, .seg-tabs .tabs__tab { min-height: 44px; } }
+
+/* ───────────── app shell: top bar · bottom bar (compact) · rail (>= 600px) ───────────── */
+.app { max-width: 1760px; margin: 0 auto; padding: 0 0 var(--sp-6); } /* Premium Cockpit V1: wide screens get room (was 1440px) */
+.app__header {
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  display: flex; align-items: center; gap: var(--sp-3); min-height: var(--header-h); margin: 0 0 var(--sp-4);
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--c-surface-1) 94%, transparent); border-bottom: 1px solid var(--c-line);
+  backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px);
+}
+.app__title { min-width: 0; display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-base); font-weight: var(--fw-semibold); letter-spacing: -0.005em; white-space: nowrap; }
+.app__mark { width: 24px; height: 24px; border-radius: 7px; background: var(--c-accent); display: inline-grid; place-items: center; flex: none; }
+.app__mark::after { content: ''; width: 9px; height: 9px; border: 2px solid var(--c-on-accent); border-radius: 2px; transform: rotate(45deg); }
+.app__tagline { color: var(--c-faint); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.app__user { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+/* Larger text at phone widths (V1.6 release direction): the brand never runs under the account button. The account
+   controls keep their size; the brand takes the rest of the row and wraps onto a second line when the words do not fit
+   (the header grows; every sticky offset follows its real height via --header-live, set in App.jsx). */
+.app__title { flex: 1 1 auto; white-space: normal; overflow-wrap: break-word; line-height: var(--lh-tight); }
+.app__title > .app__mark { align-self: center; }
+.app__user { flex: none; }
+.app__clock { color: var(--c-muted); font-size: var(--fs-sm); font-weight: var(--fw-semibold); white-space: nowrap; }
+.app__menu-btn { display: inline-flex; align-items: center; padding-block: 0; min-height: 36px; padding: 0 var(--sp-3) 0 var(--sp-2); border-radius: var(--r-pill); gap: var(--sp-2); font-size: var(--fs-sm); }
+.app__menu-btn .app__avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--c-surface-3); color: var(--c-muted); display: inline-grid; place-items: center; font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.app__menu { position: absolute; top: calc(100% + 8px); z-index: var(--z-sheet); width: min(320px, calc(100vw - 32px));
+  background: var(--c-surface-1); border: 1px solid var(--c-line); border-radius: var(--r-card); box-shadow: var(--shadow-overlay); padding: var(--sp-2); display: grid; gap: 2px; }
+.app__menu-head { padding: var(--sp-2) var(--sp-3) var(--sp-3); border-bottom: 1px solid var(--c-line); margin-bottom: var(--sp-1); display: grid; gap: 2px; }
+.app__menu-head b { font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.app__menu-head span { color: var(--c-muted); font-size: var(--fs-xs); }
+.app__menu [role='menuitem'], .app__menu-item { display: flex; align-items: center; padding-block: 0; justify-content: flex-start; width: 100%; border-color: transparent; background: transparent; font-weight: var(--fw-medium); min-height: var(--h-ctl); padding: 0 var(--sp-3); }
+.app__menu [role='menuitem']:hover:not(:disabled) { background: var(--c-surface-2); border-color: transparent; }
+.app__menu-sep { height: 1px; background: var(--c-line); margin: var(--sp-1) 0; }
+.app__menu-theme { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); color: var(--c-muted); }
+.app__menu-theme .seg-tabs { margin: 0; }
+.app__signout-warn { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding: var(--sp-3); margin: 0 0 var(--sp-3); font-size: var(--fs-sm);
+  background: var(--c-warn-soft); border-radius: var(--r-ctl); }
+
+.app-nav { margin: 0; padding: 0; }
+.app-nav__tabs .tabs__tab { flex-direction: column; justify-content: center; gap: 3px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--c-muted); }
+.app-nav__tabs .tabs__tab--on { color: var(--c-accent); }
+.app-nav__tabs .tabs__long { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.app-nav__tabs .tabs__short { display: inline; }
+.app-nav__tabs .tabs__badge { position: absolute; top: 6px; left: calc(50% + 6px); }
+
+/* the view area: every TabPanel and the footer */
+.app > .app-inert > .tabpanel, .app > .app-inert > .footer-note, .app > .app-inert > .erase-lock { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); min-width: 0; }
+
+@media (max-width: 599px) {
+  .app { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .app__tagline, .app__menu-btn .app__menu-label, .app__clock, .app__user > .broker-chip:not(.broker-chip--sim) { display: none; }
+  .app__menu-btn { padding: 0; min-width: var(--h-touch); min-height: var(--h-touch); width: var(--h-touch); justify-content: center; border-radius: 50%; }
+  .app__menu-btn .app__avatar { margin-right: 0; }
+  .app-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-nav);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background: var(--c-surface-1); border-top: 1px solid var(--c-line); }
+  .app-nav__tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+  .app-nav__tabs .tabs__tab { min-height: 58px; padding: 6px 2px; border-radius: 0; }
+  .app-nav__tabs .tabs__tab:hover:not(:disabled) { background: transparent; }
+  .app-nav__tabs .tabs__tab--on::before { content: ''; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--c-accent); }
+}
+@media (min-width: 600px) {
+  .app:has(> .app-inert > .app-nav) { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--sp-5); align-content: start; padding-right: var(--sp-5); }
+  .app__header { grid-column: 1 / -1; margin-right: calc(-1 * var(--sp-5)); }
+  .app > .app-inert > * { grid-column: 2; }
+  .app > .app-inert > .app__header { grid-column: 1 / -1; }
+  .app > .app-inert > .tabpanel, .app > .app-inert > .footer-note, .app > .app-inert > .erase-lock { padding-left: 0; padding-right: 0; }
+  .app-nav { grid-column: 1 !important; grid-row: 2 / span 40; align-self: start; position: sticky; top: var(--header-live, var(--header-h)); height: calc(100dvh - var(--header-live, var(--header-h)));
+    border-right: 1px solid var(--c-line); padding: var(--sp-3) var(--sp-2); }
+  .app-nav__tabs { flex-direction: column; gap: var(--sp-1); }
+  .app-nav__tabs .tabs__tab { min-height: 60px; padding: var(--sp-2) var(--sp-1); }
+  .app-nav__tabs .tabs__tab--on { background: var(--c-accent-soft); box-shadow: inset 3px 0 0 var(--c-accent); }
+}
+@media (min-width: 600px) and (max-height: 500px) { /* phone landscape: a slimmer rail and header */
+  .app-nav { padding-top: var(--sp-1); }
+  .app-nav__tabs .tabs__tab { min-height: 48px; flex-direction: row; gap: 0; }
+  .app-nav__tabs .tabs__tab > span:not(.tabs__icon):not(.tabs__badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .app { grid-template-columns: 64px minmax(0, 1fr); }
+}
+/* 2026-11-14 (Session Check V3 gate): only the CURRENT view looks current. The shared hover fill made the tab under a
+   resting pointer — or, on touch screens, the last tab tapped (hover sticks there) — look like a second selected tab
+   on the rail, and it overrode the selected tab's own tint and accent while hovered. In the primary nav a hover now
+   only brightens an unselected tab's label, on pointer devices only; the selected tab keeps every cue. */
+.app-nav__tabs .tabs__tab:hover:not(:disabled) { background: transparent; color: var(--c-muted); }
+@media (hover: hover) { .app-nav__tabs .tabs__tab:not(.tabs__tab--on):hover:not(:disabled) { color: var(--c-text); } }
+.app-nav__tabs .tabs__tab--on:hover:not(:disabled) { color: var(--c-accent); }
+@media (min-width: 600px) { .app-nav__tabs .tabs__tab--on:hover:not(:disabled) { background: var(--c-accent-soft); } }
+
+/* ───────────── surfaces ───────────── */
+.panel { background: var(--c-surface-1); border-radius: var(--r-card); box-shadow: var(--shadow-card); border-color: var(--c-line); }
+@media (min-width: 900px) { .panel.tdy-sec { padding: var(--sp-4) var(--sp-5); } } /* border: index.css .panel + its state modifiers */
+.panel h2 { font-size: var(--fs-lg); font-weight: var(--fw-semibold); text-transform: none; letter-spacing: -0.005em; color: var(--c-text); }
+.panel h3 { font-weight: var(--fw-semibold); }
+.view-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-4); }
+.view-head h2 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-semibold); letter-spacing: -0.015em; }
+.view-head p { margin: 2px 0 0; color: var(--c-muted); font-size: var(--fs-sm); max-width: 72ch; }
+.footer-note { color: var(--c-faint); font-size: var(--fs-xs); margin-top: var(--sp-5); }
+details > summary { cursor: pointer; }
+details > summary:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+
+/* ───────────── tables ───────────── */
+table { border-collapse: collapse; }
+th { color: var(--c-muted); font-weight: var(--fw-semibold); font-size: var(--fs-xs); }
+th, td { border-color: var(--c-line); }
+tbody tr:hover > td { background: color-mix(in srgb, var(--c-surface-2) 60%, transparent); }
+
+/* ───────────── info tips: >= 24px target (44 on touch), never above the navigation ───────────── */
+.infotip__btn, .lab-tip__btn {
+  --btn-h: 24px; min-width: 24px; min-height: 24px; padding: 0; margin: -4px 0; border: 0; border-radius: 50%; background: transparent;
+  color: var(--c-accent); cursor: help; vertical-align: middle; display: inline-flex; align-items: center; justify-content: center;
+}
+.infotip__btn:hover:not(:disabled), .lab-tip__btn:hover:not(:disabled) { background: var(--c-accent-soft); color: var(--c-accent); border-color: transparent; }
+.lab-tip__btn[aria-expanded='true'] { color: var(--c-text); }
+@media (max-width: 599px), (pointer: coarse) { .infotip__btn, .lab-tip__btn { min-width: var(--h-touch); min-height: var(--h-touch); margin: -10px -6px; } }
+.infotip__pop, .lab-tip__pop {
+  position: fixed; z-index: var(--z-popover); max-width: min(340px, calc(100vw - 24px));
+  background: var(--c-surface-1); color: var(--c-text); border: 1px solid var(--c-line-strong); border-radius: var(--r-ctl);
+  box-shadow: var(--shadow-overlay); padding: var(--sp-3); font-size: var(--fs-sm); line-height: 1.5; font-weight: var(--fw-regular);
+  text-align: left; text-transform: none; letter-spacing: 0; white-space: normal;
+}
+.infotip__pop { display: block; }
+.lab-tip__pop { display: none; }
+.lab-tip__pop--open { display: block; }
+.infotip__title { display: block; color: var(--c-text); font-weight: var(--fw-semibold); font-size: var(--fs-sm); margin-bottom: 2px; }
+
+/* ───────────── status, chips, alerts ───────────── */
+.icon { flex: none; vertical-align: -0.2em; }
+button > .icon:not(:last-child), .tabs__tab > .tabs__icon { margin-right: var(--sp-2); }
+.app-nav__tabs .tabs__tab > .tabs__icon { margin-right: 0; }
+.app__menu-btn .app__avatar { margin-right: var(--sp-2); }
+.app__menu-item .tabs__badge, .app__menu-btn .tabs__badge { margin-left: var(--sp-2); }
+/* V2.2.1: shortcuts to panels inside Accounts & backup — indented under it in the menu, and an "On this page" row on the
+   page itself. Headings they jump to sit below the sticky header (html scroll-padding-top) and take focus. */
+.app__menu-item--sub { padding-left: calc(var(--sp-3) + var(--sp-4)); font-weight: var(--fw-regular, 400); color: var(--c-muted); }
+.app__menu-item--sub:hover, .app__menu-item--sub:focus-visible { color: var(--c-text, inherit); }
+.tools-jump { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
+.tools-jump__lead { color: var(--c-muted); }
+.tools-jump__link { min-height: var(--h-ctl-sm); padding: 0 var(--sp-3); border-radius: var(--r-sm); font-size: var(--fs-sm); }
+@media (max-width: 599px), (pointer: coarse) { .app__menu-item--sub, .tools-jump__link { min-height: var(--h-touch); } }
+:is(#bk-where-h, #mm-title, #ws-h, #acct-h):focus { outline: none; }
+:is(#bk-where-h, #mm-title, #ws-h, #acct-h):focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+.icon--state-pass { color: var(--c-pos); }
+.icon--state-fail { color: var(--c-neg); }
+.icon--state-incomplete, .icon--state-warn { color: var(--c-warn); }
+.icon--state-info { color: var(--c-muted); }
+.broker-chip { border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+[role='alert'] { border-radius: var(--r-ctl); }
+
+/* ───────────── dialogs and sheets ───────────── */
+.td-backdrop, .erase-backdrop { background: var(--c-scrim); }
+.td-dialog, .erase-dialog { border-radius: var(--r-card); box-shadow: var(--shadow-overlay); }
+@media (max-width: 599px) { .td-dialog { border-radius: var(--r-card) var(--r-card) 0 0; } }
+
+/* ───────────── loading and empty ───────────── */
+.skeleton { background: linear-gradient(90deg, var(--c-surface-2), var(--c-surface-3), var(--c-surface-2)); background-size: 200% 100%; border-radius: var(--r-sm); animation: sc-shimmer 1.4s linear infinite; }
+@keyframes sc-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.empty-state { display: grid; gap: var(--sp-2); justify-items: start; padding: var(--sp-5); border: 1px dashed var(--c-line-strong); border-radius: var(--r-card); color: var(--c-muted); }
+
+/* ───────────── visually hidden ───────────── */
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* account menu anchoring */
+.app__menu-wrap { position: relative; }
+.app__menu { right: 0; }
+.app__menu-scrim { position: fixed; inset: 0; z-index: calc(var(--z-sheet) - 1); background: transparent; }
+
+.app__menu-head .broker-chip { justify-self: start; margin-top: var(--sp-1); }
+
+/* progressive disclosure: Lab "Add a CSV", flat-check trade lists */
+.lab-add { margin: var(--sp-3) 0; border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-surface-1); }
+.lab-add > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-ctl); padding: 0 var(--sp-4); font-weight: var(--fw-semibold); color: var(--c-accent); list-style: none; }
+.lab-add > summary::-webkit-details-marker { display: none; }
+.lab-add[open] > summary { border-bottom: 1px solid var(--c-line); }
+.lab-add__hint { color: var(--c-muted); font-weight: var(--fw-regular); font-size: var(--fs-sm); }
+.lab-add > :not(summary) { margin: var(--sp-3); }
+.jsync__check-more > summary { min-height: var(--h-ctl-sm); display: flex; align-items: center; color: var(--c-accent); font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+@media (max-width: 599px) { .lab-add__hint { display: none; } }
+
+/* larger text (rem) and browser zoom: nothing may push the page sideways */
+input:not([type='checkbox']):not([type='radio']), select, textarea { max-width: 100%; min-width: 0; }
+.app-nav__tabs .tabs__short, .app-nav__tabs .tabs__tab > span:not(.tabs__icon):not(.tabs__badge):not(.lab-vh) { font-size: min(var(--fs-xs), max(12px, 3vw)); max-width: 100%; overflow-wrap: anywhere; line-height: 1.15; }
+.lab-local { white-space: normal; }
+.field, label, .field-row-1 > *, .field-row-2 > *, .field-row-3 > * { min-width: 0; }
+.app-nav__tabs .tabs__tab { min-width: 0; overflow: hidden; }
+.app > .app-inert > .tabpanel { overflow-wrap: anywhere; }
+
+/* link-style buttons inside running text: a real inline link, not a 40px control (target: the whole line box, >= 24px) */
+button.ex-link, button.jsync__link, button.lab-link, button.perf-trip-link, button.sc-review-link {
+  --btn-h: auto; display: inline; min-height: 0; padding: 4px 0; border: 0; border-radius: var(--r-sm); background: none;
+  color: var(--c-accent); font: inherit; font-weight: var(--fw-semibold); text-decoration: underline; text-underline-offset: 3px; line-height: inherit; vertical-align: baseline;
+}
+button.ex-link:hover:not(:disabled):not([aria-disabled='true']), button.jsync__link:hover:not(:disabled):not([aria-disabled='true']), button.lab-link:hover:not(:disabled):not([aria-disabled='true']), button.perf-trip-link:hover:not(:disabled):not([aria-disabled='true']), button.sc-review-link:hover:not(:disabled):not([aria-disabled='true']) { background: none; color: var(--c-accent-hover); }
+@media (max-width: 599px), (pointer: coarse) { button.ex-link, button.jsync__link, button.lab-link, button.perf-trip-link, button.sc-review-link { display: inline-block; min-height: var(--h-touch); padding: 10px 0; } }
+.sl-f > select, .sl-f > input:not([type='checkbox']):not([type='radio']), .field > select { width: 100%; } /* WebKit sizes a select to its longest option */
+
+/* focus never hidden under the sticky header or the phone's bottom bar (WCAG 2.4.11) */
+html { scroll-padding-top: calc(var(--header-live, var(--header-h)) + env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 599px) { html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+#view-panel-lab :is(button, input, select, textarea, a, summary) { scroll-margin-top: max(calc(var(--header-live, var(--header-h)) + 72px), calc(var(--lab-bar-live, 0px) + 3em)); }
+/* 2026-11-14 (Session Check V3 gate): the Review's sticky save bar sits under the header (scroll-padding-top above
+   already clears the header). A jump to the importer lands BELOW the bar's measured height (--lab-bar-live, set by
+   trackStickyHeight; 0px when the bar is not stuck) - it had landed under the bar and covered the heading and first
+   labels on a phone. A focused control keeps room for its label above it, also when larger text makes the bar grow. */
+#lab-import, #lab-import-h { scroll-margin-top: calc(var(--lab-bar-live, 0px) + var(--sp-2)); }
+/* the importer's fields: room for a label of several lines above them (320 px with 200 % text) */
+#lab-import :is(input, select) { scroll-margin-top: max(calc(var(--header-live, var(--header-h)) + 72px), calc(var(--lab-bar-live, 0px) + 6em)); }
+/* the account menu button marks the Tools view as "here" (UX M4) */
+.app__menu-btn[aria-current='page'] { background: var(--c-accent-soft); border-color: var(--c-accent); color: var(--c-text); }
+/* Journal / Insights sub-views: one row on phones, scrolling sideways inside the control if needed (UX M3) */
+@media (max-width: 599px) { .seg-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; } .seg-tabs .tabs__tab { flex: 1 0 auto; justify-content: center; } }
+/* Windows high contrast: the native select arrow returns (a11y L1) */
+@media (forced-colors: active) { select { -webkit-appearance: auto; appearance: auto; background-image: none !important; } }

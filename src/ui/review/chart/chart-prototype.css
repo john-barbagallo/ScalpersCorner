@@ -1,0 +1,3 @@
+/* Chart PROTOTYPE styles that are not in the production stylesheet (imported only by the dev chart-preview page). */
+.tc__gap--no-trades rect { fill: rgba(139, 148, 158, 0.08); }
+.tc__gap--no-trades text { fill: var(--muted); font-style: italic; }

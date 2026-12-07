@@ -1,0 +1,12 @@
+{
+  "_note": "CLOUD HISTORY P0 - PROPOSED, NOT WIRED INTO firebase.json, NOT DEPLOYED. Large text fields are never queried: exempt them from automatic single-field indexing (smaller storage, cheaper writes, no index-entry size limits).",
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "chunks", "fieldPath": "data", "indexes": [] },
+    { "collectionGroup": "records", "fieldPath": "json", "indexes": [] },
+    { "collectionGroup": "histories", "fieldPath": "importOrder", "indexes": [] },
+    { "collectionGroup": "histories", "fieldPath": "checkpointJson", "indexes": [] },
+    { "collectionGroup": "histories", "fieldPath": "shapeJson", "indexes": [] },
+    { "collectionGroup": "histories", "fieldPath": "orphanJson", "indexes": [] }
+  ]
+}

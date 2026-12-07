@@ -1,0 +1,5 @@
+{
+  "about": "The owner's time-limited approvals of dependency advisories. One entry: advisory (GHSA id), package, versions (exact), scope (root | functions), reason, approvedBy, approvedOn, expires (90 days at most). Read by tools/release/check-advisories.mjs. Empty = nothing is accepted.",
+  "acceptances": [],
+  "note": "Community edition: ships with NO accepted advisories. Acceptances are a deployment operator's own, time-limited decision for their own build; see SECURITY.md."
+}

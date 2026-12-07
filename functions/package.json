@@ -1,0 +1,19 @@
+{
+  "name": "trading-cockpit-functions",
+  "description": "Trading Cockpit backend — the cockpit's server-side proxy. F0: VIX feed.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  }
+}

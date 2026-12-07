@@ -1,0 +1,157 @@
+{
+ "about": "The tests a suite may leave unexecuted. One entry per test: suite, file, exact full name, reason, evidence, recorded. Read by tools/release/accounting.mjs.",
+ "exclusions": [
+  {
+   "suite": "unit",
+   "file": "src/review/performanceAnalytics.test.js",
+   "test": "performance budget (large synthetic history) BENCH 20,000 trades: one full view under 2 s (run alone: PERF_BENCH=1)",
+   "reason": "a benchmark that must run alone on an idle machine",
+   "evidence": "the 5,000-trade budget test of the same block runs in every suite; the benchmark is run on its own with PERF_BENCH=1",
+   "recorded": "2026-12-02"
+  },
+  {
+   "suite": "emulator-erase",
+   "file": "src/erase/reset.emulator.js",
+   "test": "EMULATOR the real accountFills path (tradovate.fills) after a reset, Tradovate SIMULATED in-process [DORMANT: import off] 286a425: positions unreadable after a sealed reset -> positionsCheck \"unreadable\" (counts never verified); readable + matching -> \"checked\"",
+   "reason": "broker import is OFF (functions/import-policy.js, frozen): the path cannot run",
+   "evidence": "the refusal of the same path is tested in \"EMULATOR §25 import-off\" of the same file and in functions/import-off.test.js",
+   "recorded": "2026-12-02"
+  },
+  {
+   "suite": "emulator-erase",
+   "file": "src/erase/reset.emulator.js",
+   "test": "EMULATOR the real accountFills path (tradovate.fills) after a reset, Tradovate SIMULATED in-process [DORMANT: import off] fills unreadable while sealing -> sealBlocked \"fills-unavailable\" (the attestation path); a later successful poll replaces it",
+   "reason": "broker import is OFF (functions/import-policy.js, frozen): the path cannot run",
+   "evidence": "the refusal of the same path is tested in \"EMULATOR §25 import-off\" of the same file and in functions/import-off.test.js",
+   "recorded": "2026-12-02"
+  },
+  {
+   "suite": "emulator-erase",
+   "file": "src/erase/reset.emulator.js",
+   "test": "EMULATOR the real accountFills path (tradovate.fills) after a reset, Tradovate SIMULATED in-process [DORMANT: import off] the unresolved list leaves the server minimal: time, instrument, side, qty, price, trade date — no ids",
+   "reason": "broker import is OFF (functions/import-policy.js, frozen): the path cannot run",
+   "evidence": "the refusal of the same path is tested in \"EMULATOR §25 import-off\" of the same file and in functions/import-off.test.js",
+   "recorded": "2026-12-02"
+  },
+  {
+   "suite": "emulator-erase",
+   "file": "src/erase/reset.emulator.js",
+   "test": "EMULATOR the real accountFills path (tradovate.fills) after a reset, Tradovate SIMULATED in-process [DORMANT: import off] item D: WRONG owner statement — an overnight position open at the boundary, closed in the next session: mismatch, withheld, visible, counts never verified",
+   "reason": "broker import is OFF (functions/import-policy.js, frozen): the path cannot run",
+   "evidence": "the refusal of the same path is tested in \"EMULATOR §25 import-off\" of the same file and in functions/import-off.test.js",
+   "recorded": "2026-12-02"
+  },
+  {
+   "suite": "emulator-erase",
+   "file": "src/erase/reset.emulator.js",
+   "test": "EMULATOR the real accountFills path (tradovate.fills) after a reset, Tradovate SIMULATED in-process [DORMANT: import off] item D: WRONG owner statement — the position closed in the SEAL session: both fills unresolved (listed), nothing paired, the seal trade date never verified",
+   "reason": "broker import is OFF (functions/import-policy.js, frozen): the path cannot run",
+   "evidence": "the refusal of the same path is tested in \"EMULATOR §25 import-off\" of the same file and in functions/import-off.test.js",
+   "recorded": "2026-12-02"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf reconstruct-v0.1.js equals base except its two header lines and re-pointed imports",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf store-v0.1.js equals base except its two header lines and re-pointed imports",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf performance-v0.1.js equals base except its two header lines and re-pointed imports",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf index-v0.1.js equals base except its two header lines and re-pointed imports",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf ideas-v0.1.js equals base except its two header lines and re-pointed imports",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf reconcile.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf analytics.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf fifo.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf csv.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf time.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf config.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf sha256.js is unchanged since base (shared by both pipelines)",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  },
+  {
+   "suite": "unit",
+   "file": "src/review/acceptance-equivalence.test.js",
+   "test": "reference copies = accepted base 78c3abf package.js equals base except the SC-R1.2 trade-key rule",
+   "reason": "compares a file with commit 78c3abf of the original private history, which the community repository does not contain (it starts from a single source snapshot)",
+   "evidence": "the test skips itself when that commit is absent (git cat-file); the comparison passed in the original repository at the accepted baseline b7a5b62, from which this snapshot was taken",
+   "recorded": "2026-12-06"
+  }
+ ]
+}

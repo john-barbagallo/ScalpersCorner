@@ -1,0 +1,143 @@
+{
+ "_note": "Golden outputs of the frozen exam code (grade.js/stats.js) at main 5632af6, BEFORE Shadow Ledger V2. now=2026-11-19T12:00:00Z. Do not regenerate.",
+ "roundTripCostPoints": 0.996,
+ "costInR_5000_4990": 0.0996,
+ "grades": [
+  [
+   "c5",
+   {
+    "valid": true,
+    "abandoned": true,
+    "risk": 8,
+    "grossR": -1,
+    "costR": 0.1245,
+    "netR": -1.1245
+   },
+   null,
+   false,
+   true
+  ],
+  [
+   "c4",
+   {
+    "valid": false,
+    "abandoned": true,
+    "risk": 5,
+    "grossR": 0,
+    "costR": 0,
+    "netR": 0
+   },
+   null,
+   false,
+   true
+  ],
+  [
+   "c3",
+   {
+    "valid": true,
+    "abandoned": false,
+    "risk": 2.25,
+    "grossR": 4.555555555555555,
+    "costR": 0.44266666666666665,
+    "netR": 4.112888888888889
+   },
+   4810.25,
+   false,
+   false
+  ],
+  [
+   "c2",
+   {
+    "valid": true,
+    "abandoned": false,
+    "risk": 4.25,
+    "grossR": -1.3529411764705883,
+    "costR": 0.2343529411764706,
+    "netR": -1.587294117647059
+   },
+   5016,
+   true,
+   false
+  ],
+  [
+   "c1",
+   {
+    "valid": true,
+    "abandoned": false,
+    "risk": 10,
+    "grossR": 1.25,
+    "costR": 0.0996,
+    "netR": 1.1504
+   },
+   5012.5,
+   false,
+   false
+  ]
+ ],
+ "stats": {
+  "n": 3,
+  "nOpen": 1,
+  "expR": 1.2253315904139432,
+  "totalNet": 3.6759947712418297,
+  "netMinusTop3": 0,
+  "top3": 3.6759947712418297,
+  "equity": [
+   {
+    "ts": 1000,
+    "cum": 1.1504,
+    "netR": 1.1504,
+    "setupTag": "VAL reject"
+   },
+   {
+    "ts": 2000,
+    "cum": -0.4368941176470589,
+    "netR": -1.587294117647059,
+    "setupTag": ""
+   },
+   {
+    "ts": 3000,
+    "cum": 3.6759947712418297,
+    "netR": 4.112888888888889,
+    "setupTag": "P1-exhaustion-reversion"
+   }
+  ],
+  "runningMin": -0.4368941176470589,
+  "perTag": {
+   "P1-exhaustion-reversion": {
+    "n": 1,
+    "netR": 4.112888888888889
+   },
+   "discretionary": {
+    "n": 1,
+    "netR": -1.587294117647059
+   },
+   "VAL reject": {
+    "n": 1,
+    "netR": 1.1504
+   }
+  },
+  "openWorst": -1.1245,
+  "worstCaseCum": 2.5514947712418294,
+  "killed": false,
+  "distToKill": 18.67599477124183,
+  "worstCaseDistToKill": 17.551494771241828,
+  "toInterim": 47,
+  "toFinal": 97,
+  "daysToDeadline": 163,
+  "passCriteriaMet": false,
+  "verdictReady": false,
+  "verdict": "accumulating",
+  "invalidCount": 1
+ },
+ "makeCallEventNQ": {
+  "kind": "call",
+  "instrument": "MES",
+  "direction": "long",
+  "entry": 1,
+  "stop": 0,
+  "target": null,
+  "timeExit": "",
+  "setupTag": "",
+  "reason": "a"
+ }
+}

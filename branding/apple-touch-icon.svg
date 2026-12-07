@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Scalpers Corner (full-bleed Apple touch icon source)</title>
+  <!-- Same design, geometry and colours as public/favicon.svg, full-bleed: iOS applies its own rounded mask,
+       so the background fills the square and the border (which the mask would clip unevenly) is omitted.
+       Rendered to public/apple-touch-icon.png at 180x180; this file itself is not served. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10203A"/>
+      <stop offset="1" stop-color="#060E1C"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4AA6FF"/>
+      <stop offset="1" stop-color="#0A5BFF"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BCC8DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" fill="url(#bg)"/>
+  <g fill="url(#blue)">
+    <rect x="6" y="12" width="2" height="16"/>
+    <rect x="4" y="16" width="6" height="10" rx="0.5"/>
+  </g>
+  <g fill="url(#silver)">
+    <rect x="14" y="8" width="2" height="18"/>
+    <rect x="12" y="12" width="6" height="10" rx="0.5"/>
+  </g>
+  <g fill="url(#blue)">
+    <rect x="22" y="4" width="2" height="20"/>
+    <rect x="20" y="8" width="6" height="12" rx="0.5"/>
+  </g>
+</svg>

@@ -1,0 +1,991 @@
+{
+ "decisions": {
+  "ideas": {
+   "I1": {
+    "id": "I1",
+    "tripKeys": [
+     "Eval A|ESH6|900000000104|900000000105",
+     "Eval A|ESH6|900000000106|900000000107",
+     "Eval A|ESH6|900000000108|900000000110"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   },
+   "I2": {
+    "id": "I2",
+    "tripKeys": [
+     "Eval A|ESH6|900000000114|900000000115",
+     "Eval A|ESH6|900000000116|900000000117"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   },
+   "I3": {
+    "id": "I3",
+    "tripKeys": [
+     "Eval A|ESH6|900000000101|900000000103"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   },
+   "I4": {
+    "id": "I4",
+    "tripKeys": [
+     "Eval A|ESH6|900000000111|900000000112"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   },
+   "I5": {
+    "id": "I5",
+    "tripKeys": [
+     "Eval A|ESH6|900000000112|900000000113"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   },
+   "I6": {
+    "id": "I6",
+    "tripKeys": [
+     "Eval A|ESH6|900000000118|900000000119"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   },
+   "I7": {
+    "id": "I7",
+    "tripKeys": [
+     "Eval A|MESH6|900000000124|900000000125"
+    ],
+    "note": "",
+    "setupTag": "",
+    "thesis": "",
+    "intendedTarget": "",
+    "referenceLevel": ""
+   }
+  },
+  "nextIdeaNo": 8,
+  "tripNotes": {
+   "Eval A|ESH6|900000000104|900000000105": {
+    "plannedStop": 5008
+   }
+  }
+ },
+ "external": {
+  "reportRows": null,
+  "reportGrossCents": null,
+  "reportFeesCents": 12345,
+  "reportNote": "",
+  "dayFeesCents": {
+   "2026-03-03": 500
+  }
+ },
+ "analytics": {
+  "overview": {
+   "n": 10,
+   "wins": 6,
+   "losses": 4,
+   "scratches": 0,
+   "winRate": 0.6,
+   "totalCents": 233000,
+   "avgCents": 23300,
+   "sumWinsCents": 280500,
+   "sumLossesCents": -47500,
+   "avgWinCents": 46750,
+   "avgLossCents": -11875,
+   "winLossRatio": 3.9368421052631577,
+   "profitFactor": 5.905263157894737,
+   "largestWinCents": 150000,
+   "largestLossCents": -15000,
+   "building": true,
+   "tradingDays": 3,
+   "fees": {
+    "mode": "report",
+    "feesCents": 12345,
+    "knownDays": 1,
+    "days": 3
+   },
+   "netCents": 220655,
+   "feesPctOfGross": 0.05298283261802575,
+   "winnersToCoverLosses": 1,
+   "topWinnerShareOfWins": 0.5347593582887701,
+   "worstDayDrawdownCents": 30000,
+   "confirmedIdeas": 7,
+   "largestLosingIdea": {
+    "id": "I2",
+    "grossCents": -30000,
+    "attempts": 2
+   },
+   "unreviewedTrips": 0
+  },
+  "daily": [
+   {
+    "day": "2026-03-03",
+    "calendarDaysEt": [
+     "2026-03-02",
+     "2026-03-03"
+    ],
+    "grossCents": 112500,
+    "feesCents": 500,
+    "netCents": 112000,
+    "sourceRows": 8,
+    "roundTrips": 6,
+    "confirmedIdeas": 4,
+    "wins": 4,
+    "losses": 2,
+    "scratches": 0,
+    "points": [
+     {
+      "ms": 1772495400000,
+      "cumCents": 30000,
+      "tripKey": "Eval A|ESH6|900000000101|900000000103"
+     },
+     {
+      "ms": 1772550450000,
+      "cumCents": 20000,
+      "tripKey": "Eval A|ESH6|900000000104|900000000105"
+     },
+     {
+      "ms": 1772550720000,
+      "cumCents": 12500,
+      "tripKey": "Eval A|ESH6|900000000106|900000000107"
+     },
+     {
+      "ms": 1772552400000,
+      "cumCents": 87500,
+      "tripKey": "Eval A|ESH6|900000000108|900000000110"
+     },
+     {
+      "ms": 1772565000000,
+      "cumCents": 97500,
+      "tripKey": "Eval A|ESH6|900000000111|900000000112"
+     },
+     {
+      "ms": 1772566200000,
+      "cumCents": 112500,
+      "tripKey": "Eval A|ESH6|900000000112|900000000113"
+     }
+    ],
+    "highCents": 112500,
+    "lowCents": 0,
+    "drawdownCents": 17500,
+    "recoveryFromLowCents": 112500,
+    "closeCents": 112500,
+    "tripKeys": [
+     "Eval A|ESH6|900000000101|900000000103",
+     "Eval A|ESH6|900000000104|900000000105",
+     "Eval A|ESH6|900000000106|900000000107",
+     "Eval A|ESH6|900000000108|900000000110",
+     "Eval A|ESH6|900000000111|900000000112",
+     "Eval A|ESH6|900000000112|900000000113"
+    ]
+   },
+   {
+    "day": "2026-03-09",
+    "calendarDaysEt": [
+     "2026-03-08",
+     "2026-03-09"
+    ],
+    "grossCents": 120000,
+    "feesCents": null,
+    "netCents": null,
+    "sourceRows": 3,
+    "roundTrips": 3,
+    "confirmedIdeas": 2,
+    "wins": 1,
+    "losses": 2,
+    "scratches": 0,
+    "points": [
+     {
+      "ms": 1773008400000,
+      "cumCents": -15000,
+      "tripKey": "Eval A|ESH6|900000000114|900000000115"
+     },
+     {
+      "ms": 1773008880000,
+      "cumCents": -30000,
+      "tripKey": "Eval A|ESH6|900000000116|900000000117"
+     },
+     {
+      "ms": 1773066600000,
+      "cumCents": 120000,
+      "tripKey": "Eval A|ESH6|900000000118|900000000119"
+     }
+    ],
+    "highCents": 120000,
+    "lowCents": -30000,
+    "drawdownCents": 30000,
+    "recoveryFromLowCents": 150000,
+    "closeCents": 120000,
+    "tripKeys": [
+     "Eval A|ESH6|900000000114|900000000115",
+     "Eval A|ESH6|900000000116|900000000117",
+     "Eval A|ESH6|900000000118|900000000119"
+    ]
+   },
+   {
+    "day": "2026-03-10",
+    "calendarDaysEt": [
+     "2026-03-10"
+    ],
+    "grossCents": 500,
+    "feesCents": null,
+    "netCents": null,
+    "sourceRows": 1,
+    "roundTrips": 1,
+    "confirmedIdeas": 1,
+    "wins": 1,
+    "losses": 0,
+    "scratches": 0,
+    "points": [
+     {
+      "ms": 1773155040000,
+      "cumCents": 500,
+      "tripKey": "Eval A|MESH6|900000000124|900000000125"
+     }
+    ],
+    "highCents": 500,
+    "lowCents": 0,
+    "drawdownCents": 0,
+    "recoveryFromLowCents": 500,
+    "closeCents": 500,
+    "tripKeys": [
+     "Eval A|MESH6|900000000124|900000000125"
+    ]
+   }
+  ],
+  "ideas": [
+   {
+    "id": "I3",
+    "direction": "long",
+    "symbol": "ESH6",
+    "tradingDay": "2026-03-03",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|ESH6|900000000101|900000000103",
+      "grossCents": 30000,
+      "entryMs": 1772494200000,
+      "exitMs": 1772495400000,
+      "qty": 2,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 1,
+    "missingTrips": 0,
+    "firstResultCents": 30000,
+    "laterResultsCents": [],
+    "firstWinAttempt": 1,
+    "lossesBeforeFirstWinCents": 0,
+    "noWinner": false,
+    "grossCents": 30000,
+    "totalLossCents": 0,
+    "worstCumulativeCents": 0,
+    "finalRecovered": null,
+    "plannedRiskCents": null,
+    "attemptsWithPlannedStop": 0,
+    "ideaTripKeys": [
+     "Eval A|ESH6|900000000101|900000000103"
+    ]
+   },
+   {
+    "id": "I1",
+    "direction": "long",
+    "symbol": "ESH6",
+    "tradingDay": "2026-03-03",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|ESH6|900000000104|900000000105",
+      "grossCents": -10000,
+      "entryMs": 1772550300000,
+      "exitMs": 1772550450000,
+      "qty": 1,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": 10000,
+      "r": -1,
+      "stopIssue": null
+     },
+     {
+      "n": 2,
+      "tripKey": "Eval A|ESH6|900000000106|900000000107",
+      "grossCents": -7500,
+      "entryMs": 1772550600000,
+      "exitMs": 1772550720000,
+      "qty": 1,
+      "gapMinFromPrev": 2.5,
+      "prevWasLoss": true,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     },
+     {
+      "n": 3,
+      "tripKey": "Eval A|ESH6|900000000108|900000000110",
+      "grossCents": 75000,
+      "entryMs": 1772551200000,
+      "exitMs": 1772552400000,
+      "qty": 2,
+      "gapMinFromPrev": 8,
+      "prevWasLoss": true,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 3,
+    "missingTrips": 0,
+    "firstResultCents": -10000,
+    "laterResultsCents": [
+     -7500,
+     75000
+    ],
+    "firstWinAttempt": 3,
+    "lossesBeforeFirstWinCents": -17500,
+    "noWinner": false,
+    "grossCents": 57500,
+    "totalLossCents": -17500,
+    "worstCumulativeCents": -17500,
+    "finalRecovered": true,
+    "plannedRiskCents": 10000,
+    "attemptsWithPlannedStop": 1,
+    "ideaTripKeys": [
+     "Eval A|ESH6|900000000104|900000000105",
+     "Eval A|ESH6|900000000106|900000000107",
+     "Eval A|ESH6|900000000108|900000000110"
+    ]
+   },
+   {
+    "id": "I4",
+    "direction": "short",
+    "symbol": "ESH6",
+    "tradingDay": "2026-03-03",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|ESH6|900000000111|900000000112",
+      "grossCents": 10000,
+      "entryMs": 1772564700000,
+      "exitMs": 1772565000000,
+      "qty": 1,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 1,
+    "missingTrips": 0,
+    "firstResultCents": 10000,
+    "laterResultsCents": [],
+    "firstWinAttempt": 1,
+    "lossesBeforeFirstWinCents": 0,
+    "noWinner": false,
+    "grossCents": 10000,
+    "totalLossCents": 0,
+    "worstCumulativeCents": 0,
+    "finalRecovered": null,
+    "plannedRiskCents": null,
+    "attemptsWithPlannedStop": 0,
+    "ideaTripKeys": [
+     "Eval A|ESH6|900000000111|900000000112"
+    ]
+   },
+   {
+    "id": "I5",
+    "direction": "long",
+    "symbol": "ESH6",
+    "tradingDay": "2026-03-03",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|ESH6|900000000112|900000000113",
+      "grossCents": 15000,
+      "entryMs": 1772565000000,
+      "exitMs": 1772566200000,
+      "qty": 1,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 1,
+    "missingTrips": 0,
+    "firstResultCents": 15000,
+    "laterResultsCents": [],
+    "firstWinAttempt": 1,
+    "lossesBeforeFirstWinCents": 0,
+    "noWinner": false,
+    "grossCents": 15000,
+    "totalLossCents": 0,
+    "worstCumulativeCents": 0,
+    "finalRecovered": null,
+    "plannedRiskCents": null,
+    "attemptsWithPlannedStop": 0,
+    "ideaTripKeys": [
+     "Eval A|ESH6|900000000112|900000000113"
+    ]
+   },
+   {
+    "id": "I2",
+    "direction": "short",
+    "symbol": "ESH6",
+    "tradingDay": "2026-03-09",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|ESH6|900000000114|900000000115",
+      "grossCents": -15000,
+      "entryMs": 1773008100000,
+      "exitMs": 1773008400000,
+      "qty": 1,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     },
+     {
+      "n": 2,
+      "tripKey": "Eval A|ESH6|900000000116|900000000117",
+      "grossCents": -15000,
+      "entryMs": 1773008700000,
+      "exitMs": 1773008880000,
+      "qty": 1,
+      "gapMinFromPrev": 5,
+      "prevWasLoss": true,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 2,
+    "missingTrips": 0,
+    "firstResultCents": -15000,
+    "laterResultsCents": [
+     -15000
+    ],
+    "firstWinAttempt": null,
+    "lossesBeforeFirstWinCents": -30000,
+    "noWinner": true,
+    "grossCents": -30000,
+    "totalLossCents": -30000,
+    "worstCumulativeCents": -30000,
+    "finalRecovered": false,
+    "plannedRiskCents": null,
+    "attemptsWithPlannedStop": 0,
+    "ideaTripKeys": [
+     "Eval A|ESH6|900000000114|900000000115",
+     "Eval A|ESH6|900000000116|900000000117"
+    ]
+   },
+   {
+    "id": "I6",
+    "direction": "short",
+    "symbol": "ESH6",
+    "tradingDay": "2026-03-09",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|ESH6|900000000118|900000000119",
+      "grossCents": 150000,
+      "entryMs": 1773064800000,
+      "exitMs": 1773066600000,
+      "qty": 3,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 1,
+    "missingTrips": 0,
+    "firstResultCents": 150000,
+    "laterResultsCents": [],
+    "firstWinAttempt": 1,
+    "lossesBeforeFirstWinCents": 0,
+    "noWinner": false,
+    "grossCents": 150000,
+    "totalLossCents": 0,
+    "worstCumulativeCents": 0,
+    "finalRecovered": null,
+    "plannedRiskCents": null,
+    "attemptsWithPlannedStop": 0,
+    "ideaTripKeys": [
+     "Eval A|ESH6|900000000118|900000000119"
+    ]
+   },
+   {
+    "id": "I7",
+    "direction": "long",
+    "symbol": "MESH6",
+    "tradingDay": "2026-03-10",
+    "attempts": [
+     {
+      "n": 1,
+      "tripKey": "Eval A|MESH6|900000000124|900000000125",
+      "grossCents": 500,
+      "entryMs": 1773154920000,
+      "exitMs": 1773155040000,
+      "qty": 1,
+      "gapMinFromPrev": null,
+      "prevWasLoss": null,
+      "riskCents": null,
+      "r": null,
+      "stopIssue": null
+     }
+    ],
+    "attemptCount": 1,
+    "missingTrips": 0,
+    "firstResultCents": 500,
+    "laterResultsCents": [],
+    "firstWinAttempt": 1,
+    "lossesBeforeFirstWinCents": 0,
+    "noWinner": false,
+    "grossCents": 500,
+    "totalLossCents": 0,
+    "worstCumulativeCents": 0,
+    "finalRecovered": null,
+    "plannedRiskCents": null,
+    "attemptsWithPlannedStop": 0,
+    "ideaTripKeys": [
+     "Eval A|MESH6|900000000124|900000000125"
+    ]
+   }
+  ],
+  "ideaSummary": {
+   "ideas": 7,
+   "multiAttemptIdeas": 2,
+   "attempts": 10,
+   "firstAttemptLossCents": -25000,
+   "lossesBeforeFirstWinCents": -47500,
+   "ideasWithWinner": 6,
+   "avgAttemptsToFirstWin": 1.3333333333333333,
+   "ideasNeverWon": 1,
+   "ideasWithPriorLoss": 2,
+   "ideasFinalAttemptRecovered": 1,
+   "worstIdeaDownsideCents": -30000,
+   "grossCents": 233000,
+   "building": true
+  },
+  "attempts": [
+   {
+    "key": "1",
+    "label": "First attempt",
+    "ideas": 7,
+    "n": 7,
+    "wins": 5,
+    "losses": 2,
+    "scratches": 0,
+    "winRate": 0.7142857142857143,
+    "totalCents": 180500,
+    "avgCents": 25785.714285714286,
+    "sumWinsCents": 205500,
+    "sumLossesCents": -25000,
+    "avgWinCents": 41100,
+    "avgLossCents": -12500,
+    "winLossRatio": 3.288,
+    "profitFactor": 8.22,
+    "largestWinCents": 150000,
+    "largestLossCents": -15000,
+    "building": true
+   },
+   {
+    "key": "2",
+    "label": "Second attempt",
+    "ideas": 2,
+    "n": 2,
+    "wins": 0,
+    "losses": 2,
+    "scratches": 0,
+    "winRate": 0,
+    "totalCents": -22500,
+    "avgCents": -11250,
+    "sumWinsCents": 0,
+    "sumLossesCents": -22500,
+    "avgWinCents": null,
+    "avgLossCents": -11250,
+    "winLossRatio": null,
+    "profitFactor": 0,
+    "largestWinCents": null,
+    "largestLossCents": -15000,
+    "building": true
+   },
+   {
+    "key": "3+",
+    "label": "Third or later",
+    "ideas": 1,
+    "n": 1,
+    "wins": 1,
+    "losses": 0,
+    "scratches": 0,
+    "winRate": 1,
+    "totalCents": 75000,
+    "avgCents": 75000,
+    "sumWinsCents": 75000,
+    "sumLossesCents": 0,
+    "avgWinCents": 75000,
+    "avgLossCents": null,
+    "winLossRatio": null,
+    "profitFactor": null,
+    "largestWinCents": 75000,
+    "largestLossCents": null,
+    "building": true
+   }
+  ],
+  "reentry": {
+   "n": 3,
+   "medianGapMin": 5,
+   "buckets": [
+    {
+     "key": "lt2",
+     "label": "< 2 min",
+     "ideas": 0,
+     "n": 0,
+     "wins": 0,
+     "losses": 0,
+     "scratches": 0,
+     "winRate": null,
+     "totalCents": 0,
+     "avgCents": null,
+     "sumWinsCents": 0,
+     "sumLossesCents": 0,
+     "avgWinCents": null,
+     "avgLossCents": null,
+     "winLossRatio": null,
+     "profitFactor": null,
+     "largestWinCents": null,
+     "largestLossCents": null,
+     "building": true
+    },
+    {
+     "key": "2to5",
+     "label": "2–5 min",
+     "ideas": 1,
+     "n": 1,
+     "wins": 0,
+     "losses": 1,
+     "scratches": 0,
+     "winRate": 0,
+     "totalCents": -7500,
+     "avgCents": -7500,
+     "sumWinsCents": 0,
+     "sumLossesCents": -7500,
+     "avgWinCents": null,
+     "avgLossCents": -7500,
+     "winLossRatio": null,
+     "profitFactor": 0,
+     "largestWinCents": null,
+     "largestLossCents": -7500,
+     "building": true
+    },
+    {
+     "key": "5to15",
+     "label": "5–15 min",
+     "ideas": 2,
+     "n": 2,
+     "wins": 1,
+     "losses": 1,
+     "scratches": 0,
+     "winRate": 0.5,
+     "totalCents": 60000,
+     "avgCents": 30000,
+     "sumWinsCents": 75000,
+     "sumLossesCents": -15000,
+     "avgWinCents": 75000,
+     "avgLossCents": -15000,
+     "winLossRatio": 5,
+     "profitFactor": 5,
+     "largestWinCents": 75000,
+     "largestLossCents": -15000,
+     "building": true
+    },
+    {
+     "key": "ge15",
+     "label": "≥ 15 min",
+     "ideas": 0,
+     "n": 0,
+     "wins": 0,
+     "losses": 0,
+     "scratches": 0,
+     "winRate": null,
+     "totalCents": 0,
+     "avgCents": null,
+     "sumWinsCents": 0,
+     "sumLossesCents": 0,
+     "avgWinCents": null,
+     "avgLossCents": null,
+     "winLossRatio": null,
+     "profitFactor": null,
+     "largestWinCents": null,
+     "largestLossCents": null,
+     "building": true
+    }
+   ]
+  },
+  "timeOfDay": {
+   "byWindow": [
+    {
+     "key": "A",
+     "label": "A · Morning",
+     "n": 5,
+     "wins": 3,
+     "losses": 2,
+     "scratches": 0,
+     "winRate": 0.6,
+     "totalCents": 208000,
+     "avgCents": 41600,
+     "sumWinsCents": 225500,
+     "sumLossesCents": -17500,
+     "avgWinCents": 75166.66666666667,
+     "avgLossCents": -8750,
+     "winLossRatio": 8.59047619047619,
+     "profitFactor": 12.885714285714286,
+     "largestWinCents": 150000,
+     "largestLossCents": -10000,
+     "building": true
+    },
+    {
+     "key": "B",
+     "label": "B · Afternoon",
+     "n": 2,
+     "wins": 2,
+     "losses": 0,
+     "scratches": 0,
+     "winRate": 1,
+     "totalCents": 25000,
+     "avgCents": 12500,
+     "sumWinsCents": 25000,
+     "sumLossesCents": 0,
+     "avgWinCents": 12500,
+     "avgLossCents": null,
+     "winLossRatio": null,
+     "profitFactor": null,
+     "largestWinCents": 15000,
+     "largestLossCents": null,
+     "building": true
+    },
+    {
+     "key": "C",
+     "label": "C · Evening",
+     "n": 3,
+     "wins": 1,
+     "losses": 2,
+     "scratches": 0,
+     "winRate": 0.3333333333333333,
+     "totalCents": 0,
+     "avgCents": 0,
+     "sumWinsCents": 30000,
+     "sumLossesCents": -30000,
+     "avgWinCents": 30000,
+     "avgLossCents": -15000,
+     "winLossRatio": 2,
+     "profitFactor": 1,
+     "largestWinCents": 30000,
+     "largestLossCents": -15000,
+     "building": true
+    },
+    {
+     "key": "outside",
+     "label": "Outside named windows",
+     "n": 0,
+     "wins": 0,
+     "losses": 0,
+     "scratches": 0,
+     "winRate": null,
+     "totalCents": 0,
+     "avgCents": null,
+     "sumWinsCents": 0,
+     "sumLossesCents": 0,
+     "avgWinCents": null,
+     "avgLossCents": null,
+     "winLossRatio": null,
+     "profitFactor": null,
+     "largestWinCents": null,
+     "largestLossCents": null,
+     "building": true
+    }
+   ],
+   "byHour": [
+    {
+     "hour": 10,
+     "label": "10:00–10:59 ET",
+     "n": 4,
+     "wins": 2,
+     "losses": 2,
+     "scratches": 0,
+     "winRate": 0.5,
+     "totalCents": 207500,
+     "avgCents": 51875,
+     "sumWinsCents": 225000,
+     "sumLossesCents": -17500,
+     "avgWinCents": 112500,
+     "avgLossCents": -8750,
+     "winLossRatio": 12.857142857142858,
+     "profitFactor": 12.857142857142858,
+     "largestWinCents": 150000,
+     "largestLossCents": -10000,
+     "building": true
+    },
+    {
+     "hour": 11,
+     "label": "11:00–11:59 ET",
+     "n": 1,
+     "wins": 1,
+     "losses": 0,
+     "scratches": 0,
+     "winRate": 1,
+     "totalCents": 500,
+     "avgCents": 500,
+     "sumWinsCents": 500,
+     "sumLossesCents": 0,
+     "avgWinCents": 500,
+     "avgLossCents": null,
+     "winLossRatio": null,
+     "profitFactor": null,
+     "largestWinCents": 500,
+     "largestLossCents": null,
+     "building": true
+    },
+    {
+     "hour": 14,
+     "label": "14:00–14:59 ET",
+     "n": 2,
+     "wins": 2,
+     "losses": 0,
+     "scratches": 0,
+     "winRate": 1,
+     "totalCents": 25000,
+     "avgCents": 12500,
+     "sumWinsCents": 25000,
+     "sumLossesCents": 0,
+     "avgWinCents": 12500,
+     "avgLossCents": null,
+     "winLossRatio": null,
+     "profitFactor": null,
+     "largestWinCents": 15000,
+     "largestLossCents": null,
+     "building": true
+    },
+    {
+     "hour": 18,
+     "label": "18:00–18:59 ET",
+     "n": 3,
+     "wins": 1,
+     "losses": 2,
+     "scratches": 0,
+     "winRate": 0.3333333333333333,
+     "totalCents": 0,
+     "avgCents": 0,
+     "sumWinsCents": 30000,
+     "sumLossesCents": -30000,
+     "avgWinCents": 30000,
+     "avgLossCents": -15000,
+     "winLossRatio": 2,
+     "profitFactor": 1,
+     "largestWinCents": 30000,
+     "largestLossCents": -15000,
+     "building": true
+    }
+   ]
+  },
+  "streaks": {
+   "maxLength": 2,
+   "streaks": [
+    {
+     "day": "2026-03-03",
+     "length": 2,
+     "lossCents": -17500,
+     "tripKeys": [
+      "Eval A|ESH6|900000000104|900000000105",
+      "Eval A|ESH6|900000000106|900000000107"
+     ]
+    },
+    {
+     "day": "2026-03-09",
+     "length": 2,
+     "lossCents": -30000,
+     "tripKeys": [
+      "Eval A|ESH6|900000000114|900000000115",
+      "Eval A|ESH6|900000000116|900000000117"
+     ]
+    }
+   ]
+  },
+  "afterResult": [
+   {
+    "key": "loss",
+    "label": "Next trade after a losing trade",
+    "medianGapMin": 6.5,
+    "avgQty": 1.75,
+    "sizedUp": 2,
+    "n": 4,
+    "wins": 2,
+    "losses": 2,
+    "scratches": 0,
+    "winRate": 0.5,
+    "totalCents": 202500,
+    "avgCents": 50625,
+    "sumWinsCents": 225000,
+    "sumLossesCents": -22500,
+    "avgWinCents": 112500,
+    "avgLossCents": -11250,
+    "winLossRatio": 10,
+    "profitFactor": 10,
+    "largestWinCents": 150000,
+    "largestLossCents": -15000,
+    "building": true
+   },
+   {
+    "key": "win",
+    "label": "Next trade after a winning trade",
+    "medianGapMin": 205,
+    "avgQty": 1,
+    "sizedUp": 0,
+    "n": 3,
+    "wins": 2,
+    "losses": 1,
+    "scratches": 0,
+    "winRate": 0.6666666666666666,
+    "totalCents": 15000,
+    "avgCents": 5000,
+    "sumWinsCents": 25000,
+    "sumLossesCents": -10000,
+    "avgWinCents": 12500,
+    "avgLossCents": -10000,
+    "winLossRatio": 1.25,
+    "profitFactor": 2.5,
+    "largestWinCents": 15000,
+    "largestLossCents": -10000,
+    "building": true
+   }
+  ]
+ }
+}

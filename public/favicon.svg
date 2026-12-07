@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Scalpers Corner</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10203A"/>
+      <stop offset="1" stop-color="#060E1C"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4AA6FF"/>
+      <stop offset="1" stop-color="#0A5BFF"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#BCC8DA"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" fill="url(#bg)" stroke="#2A78F0" stroke-width="1.5"/>
+  <g fill="url(#blue)">
+    <rect x="6" y="12" width="2" height="16"/>
+    <rect x="4" y="16" width="6" height="10" rx="0.5"/>
+  </g>
+  <g fill="url(#silver)">
+    <rect x="14" y="8" width="2" height="18"/>
+    <rect x="12" y="12" width="6" height="10" rx="0.5"/>
+  </g>
+  <g fill="url(#blue)">
+    <rect x="22" y="4" width="2" height="20"/>
+    <rect x="20" y="8" width="6" height="12" rx="0.5"/>
+  </g>
+</svg>

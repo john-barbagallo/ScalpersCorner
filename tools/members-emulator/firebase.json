@@ -1,0 +1,8 @@
+{
+  "firestore": { "rules": ".out/current.rules" },
+  "functions": [{ "source": ".out/functions", "codebase": "default", "runtime": "nodejs22", "ignore": ["node_modules", ".git", "*.log", ".secret.local", ".env.local"] }],
+  "emulators": {
+    "functions": { "port": 5201 }, "firestore": { "port": 8286 }, "auth": { "port": 9399 },
+    "ui": { "enabled": false }, "logging": { "port": 4799 }, "hub": { "port": 4699 }, "singleProjectMode": true
+  }
+}

@@ -1,0 +1,135 @@
+/* V1.5 screen layer: Today (TodayView.jsx). Semantic tokens only (src/ui/theme/tokens.css).
+   Three parts: Current state (context strip + Session Check) | Needs you · Recent result · Journal & review.
+   Phone: one column, the Session Check action near the top. Desktop: two columns, never stretched phone cards. */
+
+.tdy { display: flex; flex-direction: column; gap: var(--sp-4); max-width: 72rem; }
+
+/* ── context strip: no surface, quiet ── */
+.today-session.tdy-ctx { display: flex; flex-direction: column; gap: var(--sp-2); grid-column: auto; }
+.tdy-ctx__line { margin: 0; font-size: var(--fs-md); color: var(--c-muted); }
+.tdy-ctx__line b { color: var(--c-text); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.tdy-ctx__clock { color: var(--c-text); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.tdy-ctx__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.tdy-ctx__note { font-size: var(--fs-sm); color: var(--c-muted); }
+.tdy-ctx__note--warn { color: var(--c-warn); }
+@media (min-width: 600px) { .tdy-ctx__clock { display: none; } } /* the header shows the ET clock from 600px up */
+
+.tdy-muted { color: var(--c-muted); font-size: var(--fs-sm); }
+.tdy-pos { color: var(--c-pos); }
+.tdy-neg { color: var(--c-neg); }
+
+/* ── grid: state | result + actions ── */
+.tdy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+@media (min-width: 900px) { .tdy-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-5); } }
+.tdy-col { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+
+.tdy-sec { display: flex; flex-direction: column; gap: var(--sp-3); }
+.tdy-sec > * { margin: 0; }
+.tdy-eyebrow, .panel h2.tdy-eyebrow { font-size: var(--fs-sm); letter-spacing: 0; text-transform: none; color: var(--c-muted); font-weight: var(--fw-semibold); margin: 0; } /* Premium Cockpit V1: sentence case */
+
+/* ── Session Check ── */
+.tdy-check { border-left: 3px solid var(--c-line); }
+.tdy-check--complete { border-left-color: var(--c-pos); }
+.tdy-check--incomplete { border-left-color: var(--c-warn); }
+.tdy-check--failed { border-left-color: var(--c-neg); }
+.panel h2.tdy-check__state { font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: 0; text-transform: none; margin: 0; line-height: 1.2; }
+.tdy-check--complete .tdy-check__state { color: var(--c-pos); }
+.tdy-check--incomplete .tdy-check__state { color: var(--c-warn); }
+.tdy-check--failed .tdy-check__state { color: var(--c-neg); }
+.tdy-check__blocker { font-size: var(--fs-md); color: var(--c-text); line-height: 1.45; }
+.tdy-cta { align-self: flex-start; min-height: 44px; padding: var(--sp-2) var(--sp-5); font-size: var(--fs-md); }
+@media (max-width: 599px) { .tdy-cta { align-self: stretch; } }
+.tdy-steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); }
+.tdy-step { font-size: var(--fs-sm); color: var(--c-text); display: inline-flex; align-items: center; }
+.tdy-step__icon { display: inline-flex; margin-right: var(--sp-1); }
+.tdy-step--pass .tdy-step__icon { color: var(--c-pos); }
+.tdy-step--fail .tdy-step__icon { color: var(--c-neg); }
+.tdy-step--incomplete .tdy-step__icon { color: var(--c-warn); }
+.tdy-advisory { font-size: var(--fs-xs); color: var(--c-faint); border-top: 1px solid var(--c-line); padding-top: var(--sp-2); }
+
+/* ── V1.6.1 Daily trading review: three stages, ONE primary action (the suggested next step), the rest outlined ── */
+.tdy-review { gap: var(--sp-4); }
+.tdy-review__head { display: flex; flex-direction: column; gap: var(--sp-1); }
+.panel h2.tdy-review__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); letter-spacing: 0; text-transform: none; margin: 0; line-height: 1.25; color: var(--c-text); }
+.tdy-review__sub { margin: 0; }
+.tdy-stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tdy-stage { display: grid; grid-template-columns: 2rem minmax(0, 1fr); grid-template-areas: 'n t' '. b'; gap: var(--sp-2) var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--c-line); }
+.tdy-stage__n { grid-area: n; } .tdy-stage__t { grid-area: t; } .tdy-stage__body { grid-area: b; }
+@media (max-width: 599px) { .tdy-stage { grid-template-areas: 'n t' 'b b'; } }
+.tdy-stage:first-child { border-top: 0; padding-top: 0; }
+.tdy-stage__n { width: 2rem; height: 2rem; border-radius: var(--r-pill); display: inline-grid; place-items: center; font-weight: var(--fw-bold); font-size: var(--fs-md);
+  color: var(--c-muted); border: 1px solid var(--c-line-strong); background: var(--c-surface-1); font-variant-numeric: tabular-nums; }
+.tdy-stage--done .tdy-stage__n { color: var(--c-pos); border-color: color-mix(in srgb, var(--c-pos) 55%, transparent); }
+.tdy-stage--now .tdy-stage__n { color: var(--c-on-accent); background: var(--c-accent); border-color: var(--c-accent); }
+.tdy-stage__body { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.tdy-stage__body > * { margin: 0; }
+.panel h3.tdy-stage__t, .tdy-stage__t { font-size: var(--fs-lg); font-weight: var(--fw-semibold); line-height: 1.3; margin: 0; color: var(--c-text); overflow-wrap: anywhere; }
+.tdy-stage__line { font-size: var(--fs-md); color: var(--c-text); overflow-wrap: anywhere; }
+.tdy-stage__line b { font-weight: var(--fw-semibold); }
+.tdy-stage__line--warn, .tdy-stage__hint { color: var(--c-warn); }
+.tdy-stage__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.tdy-act { min-height: 44px; }
+.tdy-act--quiet { background: transparent; color: var(--c-accent); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding-left: var(--sp-2); padding-right: var(--sp-2); }
+button.tdy-act--quiet:hover:not(:disabled):not([aria-disabled='true']) { background: var(--c-accent-soft); border-color: transparent; color: var(--c-accent); }
+@media (max-width: 599px) { .tdy-stage--now .tdy-stage__acts > .primary { flex: 1 1 100%; } }
+
+/* the day's result, per account label */
+.tdy-day { display: flex; flex-direction: column; gap: var(--sp-1); }
+.tdy-day + .tdy-day { border-top: 1px dashed var(--c-line); padding-top: var(--sp-3); margin-top: var(--sp-1); }
+.tdy-day__head { font-size: var(--fs-md); color: var(--c-text); overflow-wrap: anywhere; }
+.tdy-day__gross { font-size: var(--fs-3xl); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+.tdy-day__meta { font-size: var(--fs-md); color: var(--c-muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tdy-day__meta b { color: var(--c-text); font-weight: var(--fw-semibold); }
+.tdy-day__meta b.tdy-pos { color: var(--c-pos); } .tdy-day__meta b.tdy-neg { color: var(--c-neg); }
+.tdy-day .tdy-stage__acts { margin-top: var(--sp-1); }
+.tdy-prov { font-size: var(--fs-xs); color: var(--c-csv); display: inline-flex; align-items: flex-start; gap: var(--sp-2); }
+.tdy-prov__dot { width: 8px; height: 8px; margin-top: 0.35em; border-radius: var(--r-pill); background: var(--c-csv); flex: none; }
+.tdy-result__warn { margin: 0; font-size: var(--fs-sm); color: var(--c-warn); }
+
+/* the discipline note: the owner's own words */
+.tdy-note { display: flex; flex-direction: column; gap: var(--sp-1); }
+.tdy-note + .tdy-note { border-top: 1px dashed var(--c-line); padding-top: var(--sp-2); }
+.tdy-note__text { margin: 0; font-size: var(--fs-md); color: var(--c-text); overflow-wrap: anywhere; }
+.tdy-note__last { font-size: var(--fs-sm); color: var(--c-text); overflow-wrap: anywhere; }
+.tdy-note__two { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); border-top: 1px dashed var(--c-line); padding-top: var(--sp-2); }
+
+/* the next session: one quiet line under the review */
+.tdy-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-3); border-top: 1px solid var(--c-line); padding-top: var(--sp-3); font-size: var(--fs-md); }
+.tdy-next__text { min-width: 0; flex: 1 1 12rem; overflow-wrap: anywhere; }
+.tdy-link { min-height: 44px; }
+
+/* unsaved review work: a warning at the top (it can be lost) */
+.tdy-alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-3); border: 1px solid color-mix(in srgb, var(--c-warn) 55%, transparent); border-left-width: 3px;
+  border-radius: var(--r-ctl); background: var(--c-warn-soft); color: var(--c-text); font-size: var(--fs-md); }
+.tdy-alert__text { min-width: 0; flex: 1 1 12rem; }
+
+/* ── Data maintenance: compact rows below the workflow ── */
+.tdy-upkeep__list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.tdy-upkeep__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--c-line); font-size: var(--fs-md); color: var(--c-text); }
+.tdy-upkeep__row:first-child { border-top: 0; padding-top: 0; }
+.tdy-upkeep__text { min-width: 0; flex: 1 1 10rem; }
+.panel .tdy-upkeep__note { font-size: var(--fs-xs); }
+
+/* ── Journal & review ── */
+.tdy-tools__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); font-size: var(--fs-md); color: var(--c-text); }
+.tdy-tools__label { min-width: 0; }
+.tdy-tools__btns { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.tdy-tools__btns > button { min-height: 44px; }
+.tdy-log__status { min-height: 1.2em; font-size: var(--fs-sm); color: var(--c-pos); }
+.tdy-log__status:empty { min-height: 0; }
+.tdy-log__status--error { color: var(--c-neg); }
+.tdy-tools .today-perf { color: var(--c-muted); font-size: var(--fs-sm); }
+
+/* V1.7 the observation worth a look first, under the day's result */
+.tdy-day__find { margin: 0; font-size: var(--fs-md); color: var(--c-text); overflow-wrap: anywhere; border-left: 2px solid var(--c-accent); padding-left: var(--sp-2); }
+.tdy-day__find-k { font-weight: var(--fw-semibold); }
+
+/* First-run welcome (WelcomePanel.jsx) */
+.welcome { margin-bottom: var(--sp-3); border-color: var(--c-accent); }
+.panel h2.welcome__title { font-size: var(--fs-xl); font-weight: var(--fw-bold); letter-spacing: 0; text-transform: none; margin: 0 0 var(--sp-2); line-height: 1.25; color: var(--c-text); outline: none; }
+.welcome__line { margin: 0 0 var(--sp-2); }
+.welcome__steps { margin: 0 0 var(--sp-3); padding-left: 1.4em; display: grid; gap: var(--sp-2); line-height: 1.5; }
+.welcome__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.welcome__acts > button { min-height: 44px; }
+.welcome-resume { margin: 0 0 var(--sp-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); }
